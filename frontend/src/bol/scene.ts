@@ -20,6 +20,21 @@ const COTE = 0.42;
 const [BAS_MIN, BAS_MAX] = [0.35, 1.35];
 const [ZOOM_MIN, ZOOM_MAX] = [0.7, 3];
 
+type Cadre = { x0: number; x1: number; y0: number; y1: number };
+/** La place que prend un nom, à droite ou à gauche de son point. */
+export function cadre(x: number, y: number, large: number, cote: "droite" | "gauche"): Cadre {
+  const x0 = cote === "droite" ? x + 14 : x - 14 - large;
+  return { x0, x1: x0 + large, y0: y - 17, y1: y + 17 };
+}
+/** De quel côté écrire un nom sans sortir de la scène ni couvrir un autre nom ; null s'il n'y a pas de place. */
+export function placer(x: number, y: number, large: number, L: number, poses: Cadre[]): "droite" | "gauche" | null {
+  for (const cote of ["droite", "gauche"] as const) {
+    const c = cadre(x, y, large, cote);
+    if (c.x0 >= 5 && c.x1 <= L - 5 && !poses.some((p) => c.x0 < p.x1 && c.x1 > p.x0 && c.y0 < p.y1 && c.y1 > p.y0)) return cote;
+  }
+  return null;
+}
+
 /** Passé la limite, le geste résiste comme un élastique, et la vue revient quand on lâche. */
 export function elastique(v: number, min: number, max: number, jeu: number): number {
   if (v < min) return min - ((min - v) * jeu) / (min - v + jeu);
@@ -207,10 +222,15 @@ export function installer({ toile, scene, plat, mode, choisi, surChoix }: Option
     if (bouge) reveiller();
   }
 
-  /** Les étiquettes sont de vrais boutons HTML, posés sur le point de l'objet qu'ils nomment. */
+  /**
+   * Les étiquettes sont de vrais boutons HTML, posés sur le point de l'objet qu'ils nomment.
+   * Deux noms ne se couvrent jamais : le moins important passe de l'autre côté du point, ou s'efface et ne garde que lui.
+   */
   function etiqueter() {
     const petit = L < 560;
-    for (const b of scene.querySelectorAll<HTMLElement>("[data-ancre]")) {
+    const rang = (b: HTMLElement) => (b.dataset.ancre === aime ? 0 : b.classList.contains("est-remplace") ? 1 : 2);
+    const poses: Cadre[] = [];
+    for (const b of [...scene.querySelectorAll<HTMLElement>("[data-ancre]")].sort((m, n) => rang(m) - rang(n))) {
       const a = actuel.ancres.get(b.dataset.ancre!);
       if (!a) {
         b.style.visibility = "hidden";
@@ -221,12 +241,14 @@ export function installer({ toile, scene, plat, mode, choisi, surChoix }: Option
       v.project(cam);
       const x = ((v.x + 1) / 2) * L;
       const y = ((1 - v.y) / 2) * H;
-      b.classList.toggle("est-discret", petit && b.dataset.ancre !== aime && (aime !== null || !b.classList.contains("est-remplace")));
-      const large = b.offsetWidth;
-      const retourne = x + large - 22 > L - 5;
-      b.classList.toggle("est-retourne", retourne);
-      b.style.transform = `translate(${(retourne ? x - large + 22 : x - 22).toFixed(1)}px, ${(y - 22).toFixed(1)}px)`;
-      b.style.visibility = x < 5 || x > L - 5 || y < 5 || y > H - 5 ? "hidden" : "visible";
+      const dedans = x >= 5 && x <= L - 5 && y >= 5 && y <= H - 5;
+      const nom = b.querySelector<HTMLElement>(".etiquette__nom")!.offsetWidth;
+      const cote = petit && rang(b) > (aime === null ? 1 : 0) ? null : placer(x, y, nom, L, poses);
+      if (cote && dedans) poses.push(cadre(x, y, nom, cote));
+      b.classList.toggle("est-discret", !cote);
+      b.classList.toggle("est-retourne", cote === "gauche");
+      b.style.transform = `translate(${(cote === "gauche" ? x - nom - 14 : x - 22).toFixed(1)}px, ${(y - 22).toFixed(1)}px)`;
+      b.style.visibility = dedans ? "visible" : "hidden";
     }
   }
 

@@ -1,5 +1,5 @@
 import { filtrer, type Option } from "../composants/Menu";
-import { rebond, elastique as retenir } from "../bol/scene";
+import { cadre, elastique as retenir, placer, rebond } from "../bol/scene";
 import { DECORS, PRODUITS } from "../bol/plats";
 import { ETIQUETTES } from "../bol/etiquettes";
 import type { Plat } from "../lib/api";
@@ -67,6 +67,12 @@ describe("les gestes", () => {
 });
 
 describe("le bol", () => {
+  it("deux noms ne se couvrent jamais", () => {
+    const poses = [cadre(200, 100, 90, "droite")];
+    expect(placer(200, 300, 90, 800, poses)).toBe("droite");
+    expect(placer(210, 120, 90, 800, poses)).toBe("gauche");
+    expect(placer(60, 110, 200, 300, poses)).toBeNull();
+  });
   it("chaque plat a son décor et des étiquettes qui existent dans la recette", () => {
     expect(Object.keys(DECORS).sort()).toEqual(reponses.plats.map((p) => p.id).sort());
     const lignes = new Set(thieb.ingredients.map((l) => l.id));

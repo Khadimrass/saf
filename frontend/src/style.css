@@ -1649,6 +1649,13 @@ main {
   }
 }
 
+/* Tablette, ou fenêtre étroite : le bol a la place d'être plus grand */
+@media (min-width: 600px) and (max-width: 899px) {
+  .scene {
+    height: clamp(360px, 56dvh, 560px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
