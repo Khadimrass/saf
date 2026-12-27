@@ -39,8 +39,9 @@ def test_rang_compte_les_egalites():
 
 def test_le_modele_trouve_des_paires_jamais_vues(g):
     toutes = paires()
-    mesures, ind, w = construire.entrainer(g, toutes[::2] + toutes[1::4], toutes[3::8], toutes[3::4])
-    assert mesures["saf"]["mrr"] > mesures["contexte"]["mrr"]
+    connues, inconnues = toutes[::2] + toutes[1::4], toutes[3::4]
+    mesures, _, _ = construire.entrainer(g, connues, toutes[3::8], inconnues + toutes[::4])
+    assert mesures["saf"]["mrr"] > mesures["frequence"]["mrr"]
     assert mesures["saf_nouvelles"]["paires"] == len(toutes[3::4])
     assert mesures["saf_nouvelles"]["mrr"] > mesures["frequence_nouvelles"]["mrr"]
 
