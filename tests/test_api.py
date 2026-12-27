@@ -36,7 +36,7 @@ def test_recherche_par_nom():
 
 def test_methode():
     r = client.get("/api/methode").json()
-    assert r["poids"]["roles"] + r["poids"]["modele"] == 1
+    assert r["bonus"]["modele"] < r["bonus"]["publie"]
     assert "rangs" not in (r["modele"] or {})
 
 

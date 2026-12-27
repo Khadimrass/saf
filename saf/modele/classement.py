@@ -2,6 +2,9 @@
 
 L'idée apprise en route : deux ingrédients qui vont souvent ensemble (sauce de poisson et citronnelle) ne se remplacent pas.
 Le graphe seul les confond. On apprend donc, sur de vraies paires de remplacement, combien vaut chaque indice.
+
+Point de comparaison à battre : la fréquence. « Le plus souvent, à la place du beurre, on met de la margarine » est déjà
+une très bonne règle, et la première version de ce modèle faisait moins bien qu'elle.
 """
 
 from __future__ import annotations
@@ -16,9 +19,10 @@ from scipy.sparse import csr_matrix
 from .graphe import Graphe, idf, normer, vecteurs
 
 INDICES = [
-    "déjà vu : s vers c",
-    "déjà vu : c vers s",
-    "c sert souvent de remplaçant",
+    "remplacements déjà vus",
+    "remplacements vus dans l'autre sens",
+    "remplaçants des produits voisins",
+    "remplaçants des produits au nom proche",
     "mêmes remplacements",
     "mêmes recettes",
     "vont ensemble",
@@ -27,19 +31,26 @@ INDICES = [
     "même dernier mot",
 ]
 Paire = tuple[int, int]
+VOISINS = 30
 
 
 class Indices:
-    """Les neuf indices, pour un ingrédient donné face à tous les autres."""
+    """Les indices, pour un ingrédient donné face à tous les autres.
 
-    def __init__(self, g: Graphe, paires: list[Paire], dim: int = 96):
+    Les comptages sont lissés comme dans un modèle de langue : log(n(s, c) + mu * p(c)). Sans paire connue,
+    il reste la fréquence générale du remplaçant ; avec beaucoup de paires, elle ne compte presque plus.
+    """
+
+    def __init__(self, g: Graphe, paires: list[Paire], dim: int = 96, mu: float = 0.5):
         n = len(g.noms)
         vus = Counter(paires)
         a, b = (np.array(x) for x in zip(*vus, strict=True))
         w = np.array(list(vus.values()), dtype=np.float32)
         self.vus = csr_matrix((w, (a, b)), shape=(n, n))
         self.inverse = self.vus.T.tocsr()
-        self.cible = np.log1p(np.asarray(self.vus.sum(axis=0)).ravel())
+        frequence = np.asarray(self.vus.sum(axis=0)).ravel()
+        self.cible = np.log1p(frequence)
+        self.fond = mu * (frequence + 0.05) / (frequence.sum() + 0.05 * n)
         lies = self.vus + self.inverse
         lies.data = np.log1p(lies.data)
         self.sub = vecteurs(lies, min(dim, min(lies.shape) - 2))
@@ -54,27 +65,43 @@ class Indices:
         sac = csr_matrix(
             (np.ones(len(lignes), dtype=np.float32), (lignes, [vocab[m] for x in mots for m in set(x)])), shape=(n, len(vocab))
         )
-        self.mots = csr_matrix(normer(sac.toarray()))
-        dernier = np.array([vocab[x[-1]] if x else -1 - i for i, x in enumerate(mots)])
-        self.dernier = dernier
+        self.mots = csr_matrix(normer(idf(sac).toarray()))
+        self.dernier = np.array([vocab[x[-1]] if x else -1 - i for i, x in enumerate(mots)])
+        # Répartition des remplaçants de chaque ingrédient, pour la prêter à ses voisins
+        total = np.maximum(np.asarray(self.vus.sum(axis=1)).ravel(), 1)
+        self.part = csr_matrix(self.vus.multiply(1 / total[:, None]))
+        self.connus = (np.asarray(self.vus.sum(axis=1)).ravel() > 0).astype(np.float32)
+
+    def _prete(self, s: int, proche: np.ndarray) -> np.ndarray:
+        """Ce que les cuisiniers mettent à la place des ingrédients les plus proches de s."""
+        proche = np.maximum(proche, 0) * self.connus
+        proche[s] = 0
+        garde = np.argpartition(-proche, min(VOISINS, len(proche) - 1))[:VOISINS]
+        poids = np.zeros_like(proche)
+        poids[garde] = proche[garde] ** 2
+        somme = poids.sum()
+        return np.log((self.part.T @ poids) / somme + self.fond) if somme > 0 else np.log(self.fond)
 
     def de(self, s: int) -> np.ndarray:
+        ctx, sub = self.ctx @ self.ctx[s], self.sub @ self.sub[s]
+        mots = (self.mots @ self.mots[s].T).toarray().ravel()
         return np.column_stack(
             [
-                np.log1p(self.vus[s].toarray().ravel()),
-                np.log1p(self.inverse[s].toarray().ravel()),
-                self.cible,
-                self.sub @ self.sub[s],
-                self.ctx @ self.ctx[s],
+                np.log(self.vus[s].toarray().ravel() + self.fond),
+                np.log(self.inverse[s].toarray().ravel() + self.fond),
+                self._prete(s, ctx),
+                self._prete(s, mots),
+                sub,
+                ctx,
                 self.g.recettes[s].toarray().ravel(),
                 (self.comp @ self.comp[s].T).toarray().ravel(),
-                (self.mots @ self.mots[s].T).toarray().ravel(),
+                mots,
                 (self.dernier == self.dernier[s]).astype(np.float32),
             ]
         ).astype(np.float32)
 
 
-def apprendre(ind: Indices, paires: list[Paire], l2: float = 1e-3, maximum: int = 1500) -> np.ndarray:
+def apprendre(ind: Indices, paires: list[Paire], l2: float = 1e-3, maximum: int = 2500) -> np.ndarray:
     """Poids des indices : on maximise la probabilité du vrai remplaçant parmi tous les ingrédients (softmax)."""
     par_source: dict[int, Counter] = {}
     for s, c in paires:

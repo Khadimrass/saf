@@ -79,18 +79,24 @@ def entrainer(g: Graphe, train: list[Paire], val: list[Paire], test: list[Paire]
     melange = np.random.default_rng(0).permutation(len(train))
     coupe = int(len(train) * 0.8)
     a, b = ([train[i] for i in part] for part in (melange[:coupe], melange[coupe:]))
-    partiel = Indices(g, a)
-    essais = {l2: apprendre(partiel, b, l2) for l2 in (1e-4, 1e-3, 1e-2)}
-    notes = {l2: mesurer(lambda s, w=w: partiel.de(s) @ w, val)["mrr"] for l2, w in essais.items()}
-    w = essais[max(notes, key=notes.get)]
-    final = Indices(g, train)
+    essais = []
+    for mu in (0.1, 0.5, 2.0):
+        partiel = Indices(g, a, mu=mu)
+        for l2 in (1e-4, 1e-2):
+            w = apprendre(partiel, b, l2)
+            note = mesurer(lambda s, p=partiel, w=w: p.de(s) @ w, val)["mrr"]
+            print(f"mu={mu} l2={l2} : MRR {note} sur la validation")
+            essais.append((note, mu, w))
+    _, mu, w = max(essais, key=lambda e: e[0])
+    final = Indices(g, train, mu=mu)
     vues = set(train)
     nouvelles = [p for p in test if p not in vues]
     mesures = {
         "contexte": mesurer(lambda s: final.ctx @ final.ctx[s], test),
-        "composes": mesurer(lambda s: final.de(s)[:, 6], test),
+        "composes": mesurer(lambda s: (final.comp @ final.comp[s].T).toarray().ravel(), test),
         "frequence": mesurer(lambda s: final.vus[s].toarray().ravel() + 1e-3 * final.cible, test),
         "saf": mesurer(lambda s: final.de(s) @ w, test),
+        "frequence_paires_nouvelles": mesurer(lambda s: final.vus[s].toarray().ravel() + 1e-3 * final.cible, nouvelles),
         "saf_paires_nouvelles": mesurer(lambda s: final.de(s) @ w, nouvelles),
     }
     return mesures, final, w

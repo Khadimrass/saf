@@ -59,7 +59,7 @@ def ingredients():
 def methode():
     """De quoi vérifier : les poids du calcul, les mesures du modèle et les sources."""
     return {
-        "poids": {"roles": moteur.POIDS_ROLES, "modele": moteur.POIDS_MODELE, "publie": moteur.BONUS_PUBLIE},
+        "bonus": {"modele": moteur.BONUS_MODELE, "publie": moteur.BONUS_PUBLIE, "rang_connu": moteur.RANG_CONNU},
         "modele": {k: v for k, v in donnees.modele().items() if k != "rangs"} or None,
         "especes": [{"nom": n, **e} for n, e in sorted(donnees.especes().items())],
         "publies": [

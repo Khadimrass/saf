@@ -58,6 +58,13 @@ def test_le_modele_departage(monkeypatch):
     assert noms(["thiof"])[0] == ["daurade"]
 
 
+def test_le_modele_n_ecarte_personne(monkeypatch):
+    """Il classe la daurade 6085e pour remplacer un mérou : c'est qu'il ne connaît pas ces poissons, pas qu'elle est mauvaise."""
+    avant = {tuple(c.ids): c.note for c in moteur.remplacants(["thiof"])}
+    monkeypatch.setattr(donnees, "modele", lambda: {"rangs": {"thiof": {"bar": 3004, "daurade": 6085}}})
+    assert {tuple(c.ids): c.note for c in moteur.remplacants(["thiof"])} == avant
+
+
 def test_expliquer_dit_ce_que_le_calcul_a_trouve():
     texte = moteur.expliquer(moteur.remplacants(["netetou"])[0])
     assert texte.startswith("Tu gardes le goût fermenté")

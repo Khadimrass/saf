@@ -3,7 +3,8 @@
 Trois questions, dans l'ordre :
 1. Le même produit se vend-il ici sous un autre nom ? Si oui, il n'y a rien à remplacer.
 2. Sinon, quel produit vendu ici joue le même rôle dans le plat ? On compare ce que chacun apporte (sel, fermenté, mer...).
-3. À rôle égal, lequel les cuisiniers utilisent-ils vraiment comme remplaçant ? C'est la note du modèle (saf/modele).
+3. À rôle égal, lequel les cuisiniers utilisent-ils vraiment comme remplaçant ? C'est le coup de pouce du modèle (saf/modele).
+   Il connaît bien les ingrédients courants et mal les autres : il peut donc aider un candidat, jamais l'écarter.
 """
 
 from __future__ import annotations
@@ -36,12 +37,12 @@ NOMS_ROLES = {
     "vegetal": "le goût de légume",
     "viande": "la viande",
 }
-POIDS_ROLES, POIDS_MODELE, BONUS_PUBLIE = 0.75, 0.25, 0.15
+BONUS_MODELE, BONUS_PUBLIE = 0.1, 0.15
+RANG_CONNU = 100  # au-delà, le modèle n'a rien vu d'utile : on ne tient pas compte de son avis
 SURPLUS = 0.3  # ce qu'un remplaçant ajoute sans qu'on le demande compte contre lui
 COUT_DUO = 0.08  # à résultat proche, un seul produit vaut mieux que deux
 COUT_ALLERGENE = 0.03  # à résultat égal, celui qui n'ajoute pas d'allergène passe devant
 MINIMUM_ABSENT, MINIMUM_VENDU = 0.5, 0.6  # en dessous, on préfère dire qu'on n'a pas de bon remplaçant
-VOCABULAIRE = 6653  # ingrédients de FlavorGraph, parmi lesquels le modèle classe
 
 
 @dataclass
@@ -80,9 +81,9 @@ def _rang(de: list[str], vers: str) -> int | None:
     return min(trouves) if trouves else None
 
 
-def _note_rang(rang: int) -> float:
-    """Le premier vaut 1, le dernier 0, sur une échelle logarithmique : passer de 1 à 10 compte autant que de 100 à 1000."""
-    return max(0.0, 1 - math.log(rang) / math.log(VOCABULAIRE))
+def _coup_de_pouce(rang: int | None) -> float:
+    """Premier : le bonus entier. Dixième : la moitié. Centième ou plus loin : rien."""
+    return BONUS_MODELE * max(0.0, 1 - math.log(rang) / math.log(RANG_CONNU)) if rang else 0.0
 
 
 def _publie(de: list[str], vers: list[str]) -> dict | None:
@@ -109,8 +110,13 @@ def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -
         roles, garde, perd, ajoute = comparer(voulu, _reunir([c["roles"] for c in groupe]))
         publie = _publie(ids, noms)
         rang = _rang(ids, noms[0]) if len(noms) == 1 else None
-        note = roles if rang is None else POIDS_ROLES * roles + POIDS_MODELE * _note_rang(rang)
-        note += (BONUS_PUBLIE if publie else 0) - COUT_DUO * (len(noms) - 1) - COUT_ALLERGENE * len(nouveaux_allergenes(ids, noms))
+        note = (
+            roles
+            + _coup_de_pouce(rang)
+            + (BONUS_PUBLIE if publie else 0)
+            - COUT_DUO * (len(noms) - 1)
+            - COUT_ALLERGENE * len(nouveaux_allergenes(ids, noms))
+        )
         p = publie or {}
         return Choix(noms, round(min(1.0, note), 3), garde, perd, ajoute, rang, p.get("sources", []), p.get("quantite"), p.get("unite"))
 
