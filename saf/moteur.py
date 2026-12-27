@@ -118,7 +118,7 @@ def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -
             - COUT_ALLERGENE * len(nouveaux_allergenes(ids, noms))
         )
         p = publie or {}
-        return Choix(noms, round(min(1.0, note), 3), garde, perd, ajoute, rang, p.get("sources", []), p.get("quantite"), p.get("unite"))
+        return Choix(noms, round(note, 3), garde, perd, ajoute, rang, p.get("sources", []), p.get("quantite"), p.get("unite"))
 
     seuls = [juger((c,)) for c in candidats]
     if any(vendu_ici(i) for i in ids):
