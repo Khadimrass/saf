@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { Action, Bascule } from "../composants/Boutons";
 import { Icone } from "../composants/Icone";
 import { image } from "../lib/api";
-import { articles, usePlat } from "../lib/donnees";
+import { type Article, articles, usePlat, usePrevoir } from "../lib/donnees";
 import { elastique } from "../lib/glisser";
 import { panier, RIEN, usePanier } from "../lib/panier";
 import { dire, peutDire } from "../lib/voix";
@@ -29,6 +29,11 @@ export function Marche() {
   const voulu = params.get("produit");
   const place = Math.max(0, voulu ? liste.findIndex((a) => a.produit.id === voulu) : liste.findIndex((a) => !tenus.includes(a.produit.id)));
   const a = liste[place];
+  const absents = (x: Article) => {
+    const l = plat!.ingredients.find((i) => i.id === x.ligne)!;
+    return l.remplacant ? l.remplacant.produits.map((p) => p.id) : [x.produit.id];
+  };
+  usePrevoir(id, a ? [...(sans[id] ?? RIEN).filter((i) => !absents(a).includes(i)), ...absents(a)] : null);
 
   // Le vendeur n'en a pas : dès que le serveur a répondu, on montre ce qu'il propose à la place
   useEffect(() => {
@@ -64,9 +69,8 @@ export function Marche() {
   };
   const absent = () => {
     setAvis({ texte: "Je cherche autre chose...", avant: [tenus, sans[id] ?? RIEN], produit: p.id });
-    const l = plat!.ingredients.find((x) => x.id === a.ligne)!;
-    setCherche(l.id);
-    panier.absent(id, l.remplacant ? l.remplacant.produits.map((x) => x.id) : [p.id], true);
+    setCherche(a.ligne);
+    panier.absent(id, absents(a), true);
   };
 
   function glisser(e: PointerEvent) {

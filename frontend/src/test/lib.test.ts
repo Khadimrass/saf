@@ -3,7 +3,7 @@ import { cadre, elastique as retenir, placer, rebond } from "../bol/scene";
 import { DECORS, PRODUITS } from "../bol/plats";
 import { ETIQUETTES } from "../bol/etiquettes";
 import type { Plat } from "../lib/api";
-import { articles } from "../lib/donnees";
+import { articles, retirer } from "../lib/donnees";
 import { elastique } from "../lib/glisser";
 import { panier } from "../lib/panier";
 import reponses from "./reponses.json";
@@ -38,6 +38,21 @@ describe("la liste de courses", () => {
     const duo = kandja.ingredients.find((l) => (l.remplacant?.produits.length ?? 0) > 1)!;
     const ids = articles(kandja).map((a) => a.produit.id);
     for (const p of duo.remplacant!.produits) expect(ids).toContain(p.id);
+  });
+});
+
+describe("sans réseau, quand le marché n'en a pas", () => {
+  const ligne = (p: Plat, id: string) => p.ingredients.find((l) => l.id === id)!;
+  it("propose la même chose que le serveur", () => {
+    const serveur = ligne(reponses.thieb_sans_sauce as unknown as Plat, "guedj");
+    const ici = ligne(retirer(thieb, ["sauce_poisson"]), "guedj");
+    expect(ici.remplacant!.nom).toBe(serveur.remplacant!.nom);
+    expect(ici.ecartes).toEqual(serveur.ecartes);
+  });
+  it("remplace aussi un produit d'ici, et le dit quand il n'y a plus rien", () => {
+    expect(ligne(retirer(thieb, ["manioc"]), "manioc").remplacant!.nom).toBe("pomme de terre");
+    expect(ligne(retirer(thieb, ["manioc", "pomme_de_terre"]), "manioc").statut).toBe("introuvable");
+    expect(ligne(retirer(thieb, ["manioc"]), "chou")).toBe(ligne(thieb, "chou"));
   });
 });
 

@@ -1,17 +1,59 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { aAcheter, lireIngredients, lirePlat, lirePlats, type Plat, type Produit } from "./api";
 import { RIEN, usePanier } from "./panier";
 
 export const usePlats = () => useQuery({ queryKey: ["plats"], queryFn: lirePlats });
 export const useIngredients = () => useQuery({ queryKey: ["ingredients"], queryFn: lireIngredients });
 
+/**
+ * Sans réseau au fond du magasin, on peut quand même dire « il n'y en a pas » :
+ * les choix suivants de chaque ingrédient sont déjà dans le plat affiché.
+ */
+export function retirer(p: Plat, manque: string[]): Plat {
+  const absent = (x: { id: string }) => manque.includes(x.id);
+  return {
+    ...p,
+    ingredients: p.ingredients.map((l) => {
+      if (!aAcheter(l).some(absent)) return l;
+      const [premier, ...reste] = l.autres.filter((c) => !c.produits.some(absent));
+      const base = { ...l, ici: null, preuve: null, ecartes: manque.filter((m) => [...aAcheter(l), ...l.autres.flatMap((c) => c.produits)].some((x) => x.id === m)) };
+      return premier
+        ? { ...base, statut: "remplace" as const, remplacant: premier, quantite: premier.quantite, autres: reste }
+        : { ...base, statut: "introuvable" as const, remplacant: undefined, autres: [] };
+    }),
+  };
+}
+
+const demander = (id: string, personnes: number, manque: string[]) =>
+  queryOptions({
+    queryKey: ["plat", id, personnes, manque],
+    queryFn: async () => {
+      try {
+        return await lirePlat(id, personnes, manque);
+      } catch (e) {
+        if (!manque.length) throw e;
+        return retirer(await lirePlat(id, personnes, []), manque);
+      }
+    },
+  });
+
+/** Demande d'avance ce que Saf proposerait si le marché n'avait pas ce produit : le bouton répond alors tout de suite. */
+export function usePrevoir(id: string, manque: string[] | null) {
+  const { personnes } = usePanier();
+  const client = useQueryClient();
+  const cle = manque?.join();
+  useEffect(() => {
+    if (cle) void client.prefetchQuery(demander(id, personnes, cle.split(",")));
+  }, [client, id, personnes, cle]);
+}
+
 /** Le plat pour le nombre de personnes choisi, sans les produits que le marché n'avait pas. */
 export function usePlat(id: string) {
   const { personnes, sans } = usePanier();
   const manque = sans[id] ?? RIEN;
   return useQuery({
-    queryKey: ["plat", id, personnes, manque],
-    queryFn: () => lirePlat(id, personnes, manque),
+    ...demander(id, personnes, manque),
     // En changeant le nombre de personnes, l'ancien plat reste affiché ; en changeant de plat, non
     placeholderData: (avant, requete) => (requete?.queryKey[1] === id ? keepPreviousData(avant) : undefined),
   });
