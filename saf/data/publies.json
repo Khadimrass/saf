@@ -1,0 +1,74 @@
+[
+ {
+  "de": "guedj",
+  "vers": [
+   "sauce_poisson"
+  ],
+  "quantite": 0.625,
+  "unite": "c. à soupe",
+  "sources": [
+   {
+    "titre": "Explore Parts Unknown, Thiebou Jenn",
+    "url": "https://explorepartsunknown.com/senegal/thiebou-jenn/"
+   },
+   {
+    "titre": "Southern Foodways Alliance",
+    "url": "https://www.southernfoodways.org/?p=39059"
+   }
+  ]
+ },
+ {
+  "de": "yet",
+  "vers": [
+   "sauce_poisson"
+  ],
+  "quantite": 0.625,
+  "unite": "c. à soupe",
+  "sources": [
+   {
+    "titre": "Explore Parts Unknown, Thiebou Jenn",
+    "url": "https://explorepartsunknown.com/senegal/thiebou-jenn/"
+   }
+  ]
+ },
+ {
+  "de": "netetou",
+  "vers": [
+   "miso"
+  ],
+  "sources": [
+   {
+    "titre": "Wikipedia, Sumbala : comparable au miso",
+    "url": "https://en.wikipedia.org/wiki/Sumbala"
+   }
+  ]
+ },
+ {
+  "de": "riz_brise",
+  "vers": [
+   "riz_jasmin"
+  ],
+  "quantite": 100,
+  "unite": "g",
+  "sources": [
+   {
+    "titre": "Explore Parts Unknown, Thiebou Jenn",
+    "url": "https://explorepartsunknown.com/senegal/thiebou-jenn/"
+   }
+  ]
+ },
+ {
+  "de": "lait_caille",
+  "vers": [
+   "yaourt"
+  ],
+  "quantite": 125,
+  "unite": "g",
+  "sources": [
+   {
+    "titre": "Afrik.com, Thiakry ou dégué",
+    "url": "https://www.afrik.com/thiakry-ou-degue"
+   }
+  ]
+ }
+]

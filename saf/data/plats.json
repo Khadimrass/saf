@@ -1,0 +1,653 @@
+[
+ {
+  "id": "thieb",
+  "nom": "Thiéboudienne",
+  "wolof": "Ceebu jën",
+  "minutes": 120,
+  "ingredients": [
+   {
+    "ids": [
+     "thiof"
+    ],
+    "quantite": 225.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "guedj",
+     "yet"
+    ],
+    "quantite": 15.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "netetou"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "riz_brise"
+    ],
+    "quantite": 100.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "gombo"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "manioc"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "chou"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "aubergine"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "carotte"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "citron_vert"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "concentre_tomate"
+    ],
+    "quantite": 40.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "tamarin"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "persil"
+    ],
+    "quantite": 0.25,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 30.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Pile le persil, l’ail et un peu de piment. Entaille le poisson, farcis-le, puis fais-le dorer.",
+    "ingredients": [
+     "thiof",
+     "persil",
+     "ail"
+    ]
+   },
+   {
+    "texte": "Dans la même huile, fais revenir l’oignon et le concentré de tomate jusqu’à ce qu’il fonce.",
+    "ingredients": [
+     "oignon",
+     "concentre_tomate"
+    ]
+   },
+   {
+    "texte": "Mouille largement. Ajoute {guedj}, les légumes les plus durs d’abord, puis le poisson.",
+    "ingredients": [
+     "guedj",
+     "manioc",
+     "carotte"
+    ]
+   },
+   {
+    "texte": "Retire les légumes et le poisson cuits. Délaye {netetou} et le tamarin dans le bouillon.",
+    "ingredients": [
+     "netetou",
+     "tamarin"
+    ]
+   },
+   {
+    "texte": "Cuis le riz dans ce bouillon, couvert, à feu doux. Laisse accrocher le fond : c’est le xooñ.",
+    "ingredients": [
+     "riz_brise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "yassa",
+  "nom": "Yassa au poulet",
+  "wolof": "Yaasa ginaar",
+  "minutes": 90,
+  "ingredients": [
+   {
+    "ids": [
+     "poulet"
+    ],
+    "quantite": 250.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 1.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "citron"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "moutarde"
+    ],
+    "quantite": 1.0,
+    "unite": "c. à soupe"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "olives"
+    ],
+    "quantite": 20.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "laurier"
+    ],
+    "quantite": 0.5,
+    "unite": "feuille"
+   },
+   {
+    "ids": [
+     "vinaigre"
+    ],
+    "quantite": 0.5,
+    "unite": "c. à soupe"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 20.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "riz_brise"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais mariner le poulet avec le citron, la moutarde, l’ail et les oignons émincés, deux heures au frais.",
+    "ingredients": [
+     "citron",
+     "moutarde",
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Sors le poulet de la marinade et fais-le bien griller, au four ou à la poêle.",
+    "ingredients": [
+     "poulet"
+    ]
+   },
+   {
+    "texte": "Fais fondre les oignons de la marinade à feu doux, sans les brûler, une bonne demi-heure.",
+    "ingredients": [
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Remets le poulet, le reste de marinade, le laurier et le piment entier. Laisse mijoter à couvert.",
+    "ingredients": [
+     "laurier",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Ajoute les olives à la fin et sers avec le riz.",
+    "ingredients": [
+     "olives",
+     "riz_brise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mafe",
+  "nom": "Mafé",
+  "wolof": "Maafe",
+  "minutes": 100,
+  "ingredients": [
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 175.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "pate_arachide"
+    ],
+    "quantite": 45.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "concentre_tomate"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "carotte"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "patate_douce"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "chou"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "laurier"
+    ],
+    "quantite": 0.5,
+    "unite": "feuille"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 15.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "riz_brise"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais dorer la viande dans l’huile, puis ajoute l’oignon et l’ail.",
+    "ingredients": [
+     "boeuf",
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Ajoute le concentré de tomate et laisse-le foncer quelques minutes.",
+    "ingredients": [
+     "concentre_tomate"
+    ]
+   },
+   {
+    "texte": "Délaye la pâte d’arachide dans un bol d’eau chaude, puis verse-la dans la marmite.",
+    "ingredients": [
+     "pate_arachide"
+    ]
+   },
+   {
+    "texte": "Ajoute les légumes et le piment entier. Laisse mijoter jusqu’à ce que l’huile remonte.",
+    "ingredients": [
+     "carotte",
+     "patate_douce",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Sers avec le riz.",
+    "ingredients": [
+     "riz_brise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kandja",
+  "nom": "Soupou kandja",
+  "wolof": "Suppu kànja",
+  "minutes": 80,
+  "ingredients": [
+   {
+    "ids": [
+     "gombo"
+    ],
+    "quantite": 125.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "huile_palme"
+    ],
+    "quantite": 30.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "kethiakh"
+    ],
+    "quantite": 40.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "netetou"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "guedj",
+     "yet"
+    ],
+    "quantite": 15.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 100.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "riz_brise"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Cuis la viande dans de l’eau avec l’oignon jusqu’à ce qu’elle soit tendre.",
+    "ingredients": [
+     "boeuf",
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Coupe les gombos très fin ou pile-les : c’est ce qui lie la sauce.",
+    "ingredients": [
+     "gombo"
+    ]
+   },
+   {
+    "texte": "Ajoute les gombos, {guedj} et {netetou}. Remue souvent.",
+    "ingredients": [
+     "guedj",
+     "netetou"
+    ]
+   },
+   {
+    "texte": "Ajoute {kethiakh} émietté et le piment entier.",
+    "ingredients": [
+     "kethiakh",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Verse {huile_palme} en fin de cuisson et sers avec du riz blanc.",
+    "ingredients": [
+     "huile_palme",
+     "riz_brise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thiakry",
+  "nom": "Thiakry",
+  "wolof": "Cakri",
+  "minutes": 40,
+  "ingredients": [
+   {
+    "ids": [
+     "semoule_mil"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "lait_caille"
+    ],
+    "quantite": 125.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "sucre"
+    ],
+    "quantite": 20.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "raisins_secs"
+    ],
+    "quantite": 15.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "muscade"
+    ],
+    "quantite": 0.25,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "vanille"
+    ],
+    "quantite": 0.25,
+    "unite": "sachet"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Cuis {semoule_mil}, égoutte et laisse refroidir complètement.",
+    "ingredients": [
+     "semoule_mil"
+    ]
+   },
+   {
+    "texte": "Fouette {lait_caille} avec le sucre, la vanille et la muscade.",
+    "ingredients": [
+     "lait_caille",
+     "sucre",
+     "muscade"
+    ]
+   },
+   {
+    "texte": "Mélange les deux, ajoute les raisins et laisse au frais au moins une heure.",
+    "ingredients": [
+     "raisins_secs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bissap",
+  "nom": "Jus de bissap",
+  "wolof": "Ndoxu bisaab",
+  "minutes": 30,
+  "ingredients": [
+   {
+    "ids": [
+     "bissap"
+    ],
+    "quantite": 12.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "sucre"
+    ],
+    "quantite": 35.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "menthe"
+    ],
+    "quantite": 0.1,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Rince les fleurs, puis fais-les bouillir dix minutes dans 300 ml d’eau par personne.",
+    "ingredients": [
+     "bissap"
+    ]
+   },
+   {
+    "texte": "Coupe le feu, ajoute la menthe et le gingembre, et laisse infuser vingt minutes.",
+    "ingredients": [
+     "menthe",
+     "gingembre"
+    ]
+   },
+   {
+    "texte": "Filtre, sucre pendant que c’est chaud et sers très froid.",
+    "ingredients": [
+     "sucre"
+    ]
+   }
+  ]
+ }
+]
