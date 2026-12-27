@@ -4,7 +4,8 @@ L'idée apprise en route : deux ingrédients qui vont souvent ensemble (sauce de
 Le graphe seul les confond. On apprend donc, sur de vraies paires de remplacement, combien vaut chaque indice.
 
 Point de comparaison à battre : la fréquence. « Le plus souvent, à la place du beurre, on met de la margarine » est déjà
-une très bonne règle, et la première version de ce modèle faisait moins bien qu'elle.
+une très bonne règle, et les deux premières versions de ce modèle faisaient moins bien qu'elle (27,0 et 28,6 de MRR contre 29,6).
+La version retenue garde donc cette règle pour les remplacements déjà vus, et n'apprend que ce qu'elle ne sait pas : les autres.
 """
 
 from __future__ import annotations
@@ -102,10 +103,11 @@ class Indices:
 
 
 def apprendre(ind: Indices, paires: list[Paire], l2: float = 1e-3, maximum: int = 2500) -> np.ndarray:
-    """Poids des indices : on maximise la probabilité du vrai remplaçant parmi tous les ingrédients (softmax)."""
+    """Poids des indices : on maximise la probabilité du vrai remplaçant parmi les ingrédients jamais vus à cette place (softmax)."""
     par_source: dict[int, Counter] = {}
     for s, c in paires:
-        par_source.setdefault(s, Counter())[c] += 1
+        if ind.vus[s, c] == 0:
+            par_source.setdefault(s, Counter())[c] += 1
     sources = sorted(par_source, key=lambda s: -sum(par_source[s].values()))[:maximum]
     blocs = [(ind.de(s), s, np.array(list(par_source[s])), np.array(list(par_source[s].values()), dtype=np.float64)) for s in sources]
     total = sum(w.sum() for *_, w in blocs)
@@ -115,6 +117,7 @@ def apprendre(ind: Indices, paires: list[Paire], l2: float = 1e-3, maximum: int 
         for x, s, c, n in blocs:
             z = (x @ w.astype(np.float32)).astype(np.float64)
             z[s] = -np.inf
+            z[ind.vus[s].indices] = -np.inf
             haut = z.max()
             p = np.exp(z - haut)
             somme = p.sum()
@@ -123,6 +126,18 @@ def apprendre(ind: Indices, paires: list[Paire], l2: float = 1e-3, maximum: int 
         return perte / total + l2 * float(w @ w), grad / total + 2 * l2 * w
 
     return minimize(cout, np.zeros(len(INDICES)), jac=True, method="L-BFGS-B", options={"maxiter": 80}).x
+
+
+def frequence(ind: Indices, s: int) -> np.ndarray:
+    """La règle simple : le remplaçant vu le plus souvent, puis le plus courant en général."""
+    return ind.vus[s].toarray().ravel() + 1e-3 * ind.cible
+
+
+def noter(ind: Indices, w: np.ndarray, s: int) -> np.ndarray:
+    """La règle simple pour les remplacements déjà vus, le modèle pour tous les autres."""
+    x = ind.de(s) @ w
+    vus = ind.vus[s].toarray().ravel()
+    return np.where(vus > 0, x.max() + 1 + frequence(ind, s), x)
 
 
 def rang(notes: np.ndarray, s: int, c: int) -> int:

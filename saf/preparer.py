@@ -12,6 +12,18 @@ PLURIEL = {"pièce": "pièces", "gousse": "gousses", "botte": "bottes", "feuille
 MEME_POIDS = {"morceaux", "amidon", "vegetal", "acide", "piquant", "fondant", "gras"}
 
 
+# Comment la quantité se dit au comptoir. Une cuillère ou un sachet ne se demande pas : on achète le flacon.
+AU_COMPTOIR = {"g": "gram", "pièce": "tane", "botte": "demet", "gousse": "diş"}
+A_VIDER = {"thiof", "bar", "daurade"}
+
+
+def demande(ident: str, par_personne: float, unite: str, personnes: int) -> str | None:
+    if unite not in AU_COMPTOIR:
+        return None
+    n = round(par_personne * personnes / 50) * 50 or 50 if unite == "g" else math.ceil(par_personne * personnes)
+    return f"{n} {AU_COMPTOIR[unite]} istiyorum." + (" Temizler misiniz?" if ident in A_VIDER else "")
+
+
 def quantite(par_personne: float, unite: str, personnes: int) -> str:
     """Arrondie au pas de l'unité, vers le haut pour ce qui s'achète à la pièce."""
     brut, pas = par_personne * personnes, PAS[unite]
@@ -27,7 +39,7 @@ def majuscule_turque(s: str) -> str:
     return ("İ" if s[0] == "i" else s[0].upper()) + s[1:]
 
 
-def _produit(ident: str) -> dict:
+def _produit(ident: str, comptoir: str | None = None) -> dict:
     """Ce qu'il faut savoir pour demander un produit au marché."""
     i = donnees.ingredients()[ident]
     lieu = donnees.LIEUX.get(i["lieu"] or "")
@@ -38,6 +50,7 @@ def _produit(ident: str) -> dict:
         "turc": i["turc"],
         "phrase": f"{majuscule_turque(i['turc'])} var mı?" if i["turc"] else None,
         "traduction": f"Avez-vous {i['article']} ?",
+        "demande": comptoir,
         "rare": i["dispo"] == "cherche",
         "lieu": {"id": i["lieu"], **lieu} if lieu else None,
         "allergenes": i["allergenes"],
@@ -46,14 +59,14 @@ def _produit(ident: str) -> dict:
 
 def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
     tous = donnees.ingredients()
-    produits = [_produit(i) for i in c.ids]
     premier = tous[c.ids[0]]["roles"]
+    combien = None
     if c.quantite:
-        q = quantite(c.quantite, c.unite, personnes)
+        combien = (c.quantite, c.unite, personnes)
     elif any(n >= 2 and premier.get(r, 0) >= 2 for r, n in moteur.profil(de).items() if r in MEME_POIDS):
-        q = quantite(ligne["quantite"], ligne["unite"], personnes)
-    else:
-        q = None
+        combien = (ligne["quantite"], ligne["unite"], personnes)
+    q = quantite(*combien) if combien else None
+    produits = [_produit(i, demande(i, *combien) if combien and n == 0 else None) for n, i in enumerate(c.ids)]
     return {
         "produits": produits,
         "nom": " et ".join(p["nom"] for p in produits),
@@ -62,7 +75,7 @@ def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
         "garde": [moteur.NOMS_ROLES[r] for r in c.garde],
         "perd": [moteur.NOMS_ROLES[r] for r in c.perd],
         "nouveaux_allergenes": moteur.nouveaux_allergenes(de, c.ids),
-        "rang_modele": c.rang_modele,
+        "deja_vu": c.deja_vu,
         "sources": c.sources,
         "quantite": (f"{q}, {produits[1]['nom']} à ajouter peu à peu" if q and len(produits) > 1 else q) or "peu à peu, en goûtant",
     }
@@ -78,40 +91,29 @@ def _preuve(ident: str) -> str | None:
     return f"Même espèce : {i['espece']}" + (", nom turc vérifié sur GBIF" if connu else "")
 
 
-def ligne(l: dict, personnes: int, sauf: set[str] | None = None) -> dict:
-    """Un ingrédient du plat, et ce qu'il devient ici."""
+def ligne(l: dict, personnes: int, manque: set[str]) -> dict:
+    """Un ingrédient du plat, et ce qu'il devient ici. `manque` : les produits que le marché n'avait pas."""
     tous, ids = donnees.ingredients(), l["ids"]
-    pays = " et ".join(tous[i]["nom"] for i in ids)
-    choix = [_choix(c, ids, l, personnes) for c in moteur.remplacants(ids, sauf=sauf)]
+    choix = [_choix(c, ids, l, personnes) for c in moteur.remplacants(ids, sauf=manque)]
+    connus = {*ids, *(i for c in moteur.remplacants(ids, limite=9) for i in c.ids)}
     base = {
         "id": ids[0],
         "ids": ids,
-        "pays": pays,
+        "pays": " et ".join(tous[i]["nom"] for i in ids),
         "wolof": tous[ids[0]]["wolof"],
         "quantite_pays": quantite(l["quantite"], l["unite"], personnes),
-    }
-    if all(moteur.vendu_ici(i) for i in ids):
-        p = _produit(ids[0])
-        change = p["turc"].lower() != tous[ids[0]]["nom"].lower()
-        return {
-            **base,
-            "statut": "autre_nom" if change else "pareil",
-            "ici": p,
-            "quantite": base["quantite_pays"],
-            "preuve": _preuve(ids[0]),
-            "autres": choix,
-        }
-    if not choix:
-        return {**base, "statut": "introuvable", "ici": None, "quantite": base["quantite_pays"], "preuve": None, "autres": []}
-    return {
-        **base,
-        "statut": "remplace",
+        "ecartes": sorted(manque & connus),
         "ici": None,
-        "remplacant": choix[0],
-        "quantite": choix[0]["quantite"],
         "preuve": None,
-        "autres": choix[1:],
     }
+    if all(moteur.vendu_ici(i) for i in ids) and not manque & set(ids):
+        p = _produit(ids[0], demande(ids[0], l["quantite"], l["unite"], personnes))
+        change = p["turc"].lower() != tous[ids[0]]["nom"].lower()
+        statut = "autre_nom" if change else "pareil"
+        return {**base, "statut": statut, "ici": p, "quantite": base["quantite_pays"], "preuve": _preuve(ids[0]), "autres": choix}
+    if not choix:
+        return {**base, "statut": "introuvable", "quantite": base["quantite_pays"], "autres": []}
+    return {**base, "statut": "remplace", "remplacant": choix[0], "quantite": choix[0]["quantite"], "autres": choix[1:]}
 
 
 def _etape(e: dict, lignes: dict[str, dict]) -> dict:
@@ -126,11 +128,11 @@ def _etape(e: dict, lignes: dict[str, dict]) -> dict:
     return {"ici": ici, "pays": pays, "ingredients": e["ingredients"]}
 
 
-def plat(ident: str, personnes: int = 4) -> dict | None:
+def plat(ident: str, personnes: int = 4, manque: set[str] | None = None) -> dict | None:
     p = donnees.plats().get(ident)
     if not p:
         return None
-    lignes = [ligne(l, personnes) for l in p["ingredients"]]
+    lignes = [ligne(l, personnes, manque or set()) for l in p["ingredients"]]
     par_id = {l["id"]: l for l in lignes}
     return {
         "id": p["id"],

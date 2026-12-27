@@ -51,3 +51,9 @@ def test_majuscule_turque():
 def test_resume_annonce_ce_qui_est_rare():
     assert "À chercher un peu plus : thiof" in preparer.plat("thieb")["resume"]
     assert preparer.plat("bissap")["resume"] == "Rien à remplacer : tout se trouve en Turquie."
+
+
+def test_demande_au_comptoir():
+    assert preparer.demande("thiof", 225, "g", 4) == "900 gram istiyorum. Temizler misiniz?"
+    assert preparer.demande("persil", 0.25, "botte", 4) == "1 demet istiyorum."
+    assert preparer.demande("huile", 30, "ml", 4) is None

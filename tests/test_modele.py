@@ -37,11 +37,18 @@ def test_rang_compte_les_egalites():
     assert classement.rang(np.array([9.0, 1.0, 3.0, 2.0]), 0, 2) == 1
 
 
-def test_le_modele_bat_le_contexte_seul(g):
+def test_le_modele_trouve_des_paires_jamais_vues(g):
     toutes = paires()
-    mesures, _, _ = construire.entrainer(g, toutes[::2] + toutes[1::4], toutes[3::8], toutes[3::4])
+    mesures, ind, w = construire.entrainer(g, toutes[::2] + toutes[1::4], toutes[3::8], toutes[3::4])
     assert mesures["saf"]["mrr"] > mesures["contexte"]["mrr"]
-    assert mesures["saf_paires_nouvelles"]["paires"] == len(toutes[3::4])
+    assert mesures["saf_nouvelles"]["paires"] == len(toutes[3::4])
+    assert mesures["saf_nouvelles"]["mrr"] > mesures["frequence_nouvelles"]["mrr"]
+
+
+def test_un_remplacement_deja_vu_reste_devant(g):
+    ind = classement.Indices(g, [(0, 7), (0, 7), (0, 12), (1, 2), (3, 4)])
+    notes = classement.noter(ind, np.ones(len(classement.INDICES)), 0)
+    assert list(np.argsort(-notes)[:2]) == [7, 12]
 
 
 class _Piege:

@@ -15,7 +15,7 @@ import httpx
 import numpy as np
 
 from .. import donnees
-from .classement import INDICES, Indices, Paire, apprendre, mesurer
+from .classement import INDICES, Indices, Paire, apprendre, frequence, mesurer, noter
 from .graphe import SOURCE, Graphe, charger
 
 SUBS = "https://dl.fbaipublicfiles.com/gismo"
@@ -60,18 +60,23 @@ def _paires(brut: bytes, vocab: _Vocabulaire, g: Graphe) -> list[Paire]:
     return out
 
 
-def rangs_utiles(g: Graphe, noter) -> dict[str, dict[str, int]]:
-    """Pour chaque ingrédient de Saf présent dans le graphe, le rang de chaque produit vendu ici."""
+def pour_saf(g: Graphe, ind: Indices, w: np.ndarray) -> tuple[dict[str, dict[str, int]], dict[str, dict[str, int]]]:
+    """Pour chaque ingrédient de Saf présent dans le graphe : le rang de chaque produit vendu ici, et combien de fois on l'a vu servir."""
     tous = [i for i in donnees.ingredients().values() if i["noeud"] in g.index]
-    out: dict[str, dict[str, int]] = {}
+    rangs: dict[str, dict[str, int]] = {}
+    vus: dict[str, dict[str, int]] = {}
     for i in tous:
         s = g.index[i["noeud"]]
-        notes = noter(s)
+        notes = noter(ind, w, s)
         notes[s] = -np.inf
         place = np.empty(len(notes), dtype=int)
         place[np.argsort(-notes, kind="stable")] = np.arange(1, len(notes) + 1)
-        out[i["id"]] = {j["id"]: int(place[g.index[j["noeud"]]]) for j in tous if j["id"] != i["id"] and j["noeud"] != i["noeud"]}
-    return out
+        autres = [(j["id"], g.index[j["noeud"]]) for j in tous if j["dispo"] != "absent" and j["noeud"] != i["noeud"]]
+        rangs[i["id"]] = {j: int(place[c]) for j, c in autres}
+        fois = {j: int(ind.vus[s, c]) for j, c in autres if ind.vus[s, c] > 0}
+        if fois:
+            vus[i["id"]] = fois
+    return rangs, vus
 
 
 def entrainer(g: Graphe, train: list[Paire], val: list[Paire], test: list[Paire]) -> tuple[dict, Indices, np.ndarray]:
@@ -84,7 +89,7 @@ def entrainer(g: Graphe, train: list[Paire], val: list[Paire], test: list[Paire]
         partiel = Indices(g, a, mu=mu)
         for l2 in (1e-4, 1e-2):
             w = apprendre(partiel, b, l2)
-            note = mesurer(lambda s, p=partiel, w=w: p.de(s) @ w, val)["mrr"]
+            note = mesurer(lambda s, p=partiel, w=w: noter(p, w, s), val)["mrr"]
             print(f"mu={mu} l2={l2} : MRR {note} sur la validation")
             essais.append((note, mu, w))
     _, mu, w = max(essais, key=lambda e: e[0])
@@ -94,10 +99,10 @@ def entrainer(g: Graphe, train: list[Paire], val: list[Paire], test: list[Paire]
     mesures = {
         "contexte": mesurer(lambda s: final.ctx @ final.ctx[s], test),
         "composes": mesurer(lambda s: (final.comp @ final.comp[s].T).toarray().ravel(), test),
-        "frequence": mesurer(lambda s: final.vus[s].toarray().ravel() + 1e-3 * final.cible, test),
-        "saf": mesurer(lambda s: final.de(s) @ w, test),
-        "frequence_paires_nouvelles": mesurer(lambda s: final.vus[s].toarray().ravel() + 1e-3 * final.cible, nouvelles),
-        "saf_paires_nouvelles": mesurer(lambda s: final.de(s) @ w, nouvelles),
+        "frequence": mesurer(lambda s: frequence(final, s), test),
+        "saf": mesurer(lambda s: noter(final, w, s), test),
+        "frequence_nouvelles": mesurer(lambda s: frequence(final, s), nouvelles),
+        "saf_nouvelles": mesurer(lambda s: noter(final, w, s), nouvelles),
     }
     return mesures, final, w
 
@@ -110,12 +115,14 @@ def main() -> None:
     print(f"{len(g.noms)} ingrédients, {len(train)} paires pour apprendre, {len(val)} pour régler, {len(test)} pour mesurer")
     mesures, ind, w = entrainer(g, train, val, test)
     print(json.dumps(mesures, indent=1))
+    rangs, vus = pour_saf(g, ind, w)
     sortie = {
         "date": date.today().isoformat(),
         "paires": {"apprendre": len(train), "regler": len(val), "mesurer": len(test)},
         "mesures": mesures,
         "poids": dict(zip(INDICES, (round(float(x), 3) for x in w), strict=True)),
-        "rangs": rangs_utiles(g, lambda s: ind.de(s) @ w),
+        "rangs": rangs,
+        "vus": vus,
     }
     (donnees.DATA / "modele.json").write_text(json.dumps(sortie, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 

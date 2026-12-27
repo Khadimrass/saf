@@ -49,3 +49,23 @@ def test_site(tmp_path, monkeypatch):
     assert "Saf" in client.get("/courses").text
     assert "immutable" in client.get("/assets/a.js").headers["cache-control"]
     assert "non" not in client.get("/%2e%2e/secret.txt").text
+
+
+def test_le_marche_n_en_a_pas():
+    """Sans sauce de poisson, l'anchois prend sa place, dans la liste comme dans les étapes."""
+    p = client.get("/api/plats/thieb", params={"sans": ["sauce_poisson"]}).json()
+    guedj = p["ingredients"][1]
+    assert guedj["remplacant"]["nom"] == "anchois au sel"
+    assert guedj["ecartes"] == ["sauce_poisson"]
+    assert "des filets d’anchois" in p["etapes"][2]["ici"]
+
+
+def test_un_produit_du_marche_peut_manquer():
+    p = client.get("/api/plats/thieb", params={"sans": ["thiof"]}).json()
+    assert p["ingredients"][0]["statut"] == "remplace"
+    assert p["ingredients"][0]["remplacant"]["quantite"] == "900 g"
+
+
+def test_rien_ne_remplace_le_gombo():
+    p = client.get("/api/plats/kandja", params={"sans": ["gombo"]}).json()
+    assert p["ingredients"][0]["statut"] == "introuvable"

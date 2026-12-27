@@ -53,6 +53,7 @@ class Choix:
     perd: list[str]
     ajoute: list[str]
     rang_modele: int | None = None
+    deja_vu: int = 0  # combien de fois des cuisiniers ont raconté avoir fait ce remplacement
     sources: list[dict] = field(default_factory=list)
     quantite: float | None = None
     unite: str | None = None
@@ -79,6 +80,11 @@ def _rang(de: list[str], vers: str) -> int | None:
     rangs = donnees.modele().get("rangs", {})
     trouves = [rangs[d][vers] for d in de if vers in rangs.get(d, {})]
     return min(trouves) if trouves else None
+
+
+def _deja_vu(de: list[str], vers: str) -> int:
+    vus = donnees.modele().get("vus", {})
+    return max((vus.get(d, {}).get(vers, 0) for d in de), default=0)
 
 
 def _coup_de_pouce(rang: int | None) -> float:
@@ -110,6 +116,7 @@ def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -
         roles, garde, perd, ajoute = comparer(voulu, _reunir([c["roles"] for c in groupe]))
         publie = _publie(ids, noms)
         rang = _rang(ids, noms[0]) if len(noms) == 1 else None
+        vu = _deja_vu(ids, noms[0]) if len(noms) == 1 else 0
         note = (
             roles
             + _coup_de_pouce(rang)
@@ -118,7 +125,7 @@ def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -
             - COUT_ALLERGENE * len(nouveaux_allergenes(ids, noms))
         )
         p = publie or {}
-        return Choix(noms, round(note, 3), garde, perd, ajoute, rang, p.get("sources", []), p.get("quantite"), p.get("unite"))
+        return Choix(noms, round(note, 3), garde, perd, ajoute, rang, vu, p.get("sources", []), p.get("quantite"), p.get("unite"))
 
     seuls = [juger((c,)) for c in candidats]
     if any(vendu_ici(i) for i in ids):

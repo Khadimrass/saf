@@ -14,6 +14,7 @@ from . import donnees, moteur, preparer
 RACINE = Path(__file__).resolve().parent.parent
 WEB_DIR = Path(os.environ.get("WEB_DIR", RACINE / "frontend" / "dist"))
 PERSONNES = Query(4, ge=1, le=12)
+SANS = Query([], max_length=30, description="Produits que le marché n'avait pas")
 
 app = FastAPI(title="Saf", version="1.0")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -37,8 +38,8 @@ def plats():
 
 
 @app.get("/api/plats/{ident}")
-def plat(ident: str, personnes: int = PERSONNES):
-    p = preparer.plat(ident, personnes)
+def plat(ident: str, personnes: int = PERSONNES, sans: list[str] = SANS):
+    p = preparer.plat(ident, personnes, set(sans))
     if not p:
         raise HTTPException(404, "Ce plat n'est pas encore dans Saf.")
     return p
@@ -60,7 +61,7 @@ def methode():
     """De quoi vérifier : les poids du calcul, les mesures du modèle et les sources."""
     return {
         "bonus": {"modele": moteur.BONUS_MODELE, "publie": moteur.BONUS_PUBLIE, "rang_connu": moteur.RANG_CONNU},
-        "modele": {k: v for k, v in donnees.modele().items() if k != "rangs"} or None,
+        "modele": {k: v for k, v in donnees.modele().items() if k not in ("rangs", "vus")} or None,
         "especes": [{"nom": n, **e} for n, e in sorted(donnees.especes().items())],
         "publies": [
             {
