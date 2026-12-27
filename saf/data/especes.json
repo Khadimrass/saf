@@ -1,0 +1,601 @@
+{
+ "Abelmoschus esculentus": {
+  "trouve": true,
+  "gbif": 3152707,
+  "nom_accepte": "Abelmoschus esculentus",
+  "noms": {
+   "fr": [
+    "Abelmosch comestible, Gombo",
+    "Abelmosch comestible, Lalo, Gombo, Okra",
+    "Gombo",
+    "gombo",
+    "okra"
+   ],
+   "tr": [
+    "bamya"
+   ]
+  }
+ },
+ "Allium cepa": {
+  "trouve": true,
+  "gbif": 2857697,
+  "nom_accepte": "Allium cepa",
+  "noms": {
+   "fr": [
+    "Ail oignon, Oignon, Échalote",
+    "Echalote",
+    "Oignon",
+    "Oignon, Ail oignon",
+    "ail oignon",
+    "ognon commun",
+    "oignon",
+    "Échalote"
+   ],
+   "tr": [
+    "Sogan",
+    "soğan"
+   ]
+  }
+ },
+ "Allium sativum": {
+  "trouve": true,
+  "gbif": 2856681,
+  "nom_accepte": "Allium sativum",
+  "noms": {
+   "fr": [
+    "Ail",
+    "Ail commun",
+    "Ail cultivé",
+    "Ail cultivé, Ail",
+    "Ail, Ail commun, Ail cultivé, Ail rocambole",
+    "ail",
+    "ail blanc",
+    "ail cultivé"
+   ],
+   "tr": [
+    "Sarmisak disi",
+    "Sarmısak",
+    "sarımsak"
+   ]
+  }
+ },
+ "Arachis hypogaea": {
+  "trouve": true,
+  "gbif": 5353770,
+  "nom_accepte": "Arachis hypogaea",
+  "noms": {
+   "fr": [
+    "Arachide",
+    "Arachide hypogée, Cacahuète, Pois de terre, Pistache de terre",
+    "Arachide souterraine",
+    "Arachide souterraine, Pistache, Arachide, Cacahouète, Cacahuète, Pistache de terre",
+    "arachide",
+    "cacahuète",
+    "pinotte",
+    "pistache de terre"
+   ],
+   "tr": [
+    "Yerfistigi",
+    "yer fıstığı"
+   ]
+  }
+ },
+ "Brassica oleracea": {
+  "trouve": true,
+  "gbif": 3042845,
+  "nom_accepte": "Brassica oleracea",
+  "noms": {
+   "fr": [
+    "Chou",
+    "Chou commun",
+    "Chou maraîcher",
+    "Chou potager, Chou commun, Chou sauvage",
+    "Chou potager, Chou, Chou-fleur, Chou de Bruxelles",
+    "Chou potager, Chou-fleur, Chou de Bruxelles",
+    "Chou sauvage",
+    "chou",
+    "chou potager"
+   ],
+   "tr": [
+    "Lahana/Karnabahar/Brokoli",
+    "karnabahar",
+    "lahana"
+   ]
+  }
+ },
+ "Capsicum annuum": {
+  "trouve": true,
+  "gbif": 2932944,
+  "nom_accepte": "Capsicum annuum",
+  "noms": {
+   "fr": [
+    "Paprika",
+    "Piment",
+    "Piment annuel",
+    "Piment annuel, Gros piment, Paprika, Piment salade, Poivron",
+    "Piment annuel, Piment ornemental, Piment doux",
+    "Piment doux",
+    "Piment ornemental",
+    "Poivron",
+    "piment annuel",
+    "poivron"
+   ],
+   "tr": [
+    "Biber"
+   ]
+  }
+ },
+ "Capsicum chinense": {
+  "trouve": true,
+  "gbif": 2932942,
+  "nom_accepte": "Capsicum chinense",
+  "noms": {
+   "fr": [
+    "Piment",
+    "Piment habanero"
+   ]
+  }
+ },
+ "Cenchrus americanus": {
+  "trouve": true,
+  "gbif": 5828197,
+  "nom_accepte": "Cenchrus americanus",
+  "noms": {
+   "fr": [
+    "Cenchrus d'Amérique, Cenchrus en épi, Pennisétum glauque",
+    "mil",
+    "mil africain",
+    "millet perle",
+    "millet à chandelles",
+    "petit mil"
+   ],
+   "tr": [
+    "Hint darısı"
+   ]
+  }
+ },
+ "Citrus aurantiifolia": {
+  "trouve": true,
+  "gbif": 3190164,
+  "nom_accepte": "Citrus aurantiifolia",
+  "noms": {
+   "fr": [
+    "Citron galet, Citron vert, Lime, Limettier, Limettier acide",
+    "Citron à punch",
+    "Limettier, Citron vert, Lime acide",
+    "citron vert",
+    "citronnier gallet",
+    "lime acid",
+    "limettier",
+    "limettier des Antilles",
+    "limettier mexicain",
+    "pomme d'Adam"
+   ]
+  }
+ },
+ "Citrus limon": {
+  "trouve": true,
+  "gbif": 7647136,
+  "nom_accepte": "Citrus limon",
+  "noms": {
+   "fr": [
+    "citron",
+    "citronnier",
+    "citronnier de Canton",
+    "citronnier de Meyer",
+    "jaune orange",
+    "limette d'Italie",
+    "limette douce de Tunesie",
+    "limettier Rangpur",
+    "limettier doux",
+    "limonette",
+    "limonier"
+   ]
+  }
+ },
+ "Cucurbita pepo": {
+  "trouve": true,
+  "gbif": 2874508,
+  "nom_accepte": "Cucurbita pepo",
+  "noms": {
+   "fr": [
+    "Citrouille iroquoise",
+    "Courge",
+    "Courge pépon",
+    "Courge pépon, Courge, Citrouille iroquoise, Courgette, Pâtisson",
+    "Courge pépon, Giraumon, Citrouille du pays, Patisson",
+    "Courgette",
+    "Giraumon",
+    "Potiron",
+    "citrouille",
+    "courge pepon",
+    "courge pépon"
+   ],
+   "tr": [
+    "Sakız Kabağı"
+   ]
+  }
+ },
+ "Cymbium": {
+  "trouve": true,
+  "gbif": 1,
+  "nom_accepte": "Animalia",
+  "noms": {
+   "fr": [
+    "Animaux",
+    "animaux"
+   ]
+  }
+ },
+ "Daucus carota": {
+  "trouve": true,
+  "gbif": 3034742,
+  "nom_accepte": "Daucus carota",
+  "noms": {
+   "fr": [
+    "Carotte commune",
+    "Carotte commune, Carotte",
+    "Carotte sauvage",
+    "Carotte sauvage, Carotte commune, Daucus carotte",
+    "Carottes",
+    "Carottes communes",
+    "Daucus carotte",
+    "carotte",
+    "carotte potagère",
+    "carotte sauvage",
+    "dauce carotte"
+   ],
+   "tr": [
+    "Havuç",
+    "Yabani Havuç"
+   ]
+  }
+ },
+ "Dicentrarchus labrax": {
+  "trouve": true,
+  "gbif": 2394622,
+  "nom_accepte": "Dicentrarchus labrax",
+  "noms": {
+   "fr": [
+    "Bar",
+    "Bar Franc",
+    "Bar commun",
+    "Bar européen",
+    "Bar, Bar commun",
+    "Bog",
+    "Brigue",
+    "Drelique",
+    "Gutgareo",
+    "Loubas Negre",
+    "Loubas negre",
+    "Loubine",
+    "Loup",
+    "Loup de mer",
+    "Loupassou",
+    "Lubin",
+    "Luvassu",
+    "Perche de mer",
+    "Pigne",
+    "bar",
+    "bar commun",
+    "bar européen",
+    "bar, loup",
+    "loup"
+   ],
+   "tr": [
+    "Bayağı levrek",
+    "Deniz Levreği",
+    "Levrek",
+    "Levrek baligi",
+    "levrek",
+    "Çizgili mercan"
+   ]
+  }
+ },
+ "Elaeis guineensis": {
+  "trouve": true,
+  "gbif": 2731882,
+  "nom_accepte": "Elaeis guineensis",
+  "noms": {
+   "fr": [
+    "Palmier a Huile",
+    "Palmier à huile",
+    "palmier à huile",
+    "palmier à huile d'Afrique"
+   ]
+  }
+ },
+ "Epinephelus aeneus": {
+  "trouve": true,
+  "gbif": 2388415,
+  "nom_accepte": "Epinephelus aeneus",
+  "noms": {
+   "fr": [
+    "Mérou",
+    "Mérou Blanc",
+    "Mérou blanc",
+    "Mérou bronzé",
+    "Serran d'airain",
+    "mérou blanc"
+   ],
+   "tr": [
+    "Beyaz Lahos",
+    "Lahoz",
+    "lahoz"
+   ],
+   "wo": [
+    "Thiof"
+   ]
+  }
+ },
+ "Hibiscus sabdariffa": {
+  "trouve": true,
+  "gbif": 3152582,
+  "nom_accepte": "Hibiscus sabdariffa",
+  "noms": {
+   "fr": [
+    "Groseille",
+    "Oseille de Guinée",
+    "oseille de Guinée",
+    "roselle"
+   ]
+  }
+ },
+ "Ipomoea batatas": {
+  "trouve": true,
+  "gbif": 2928551,
+  "nom_accepte": "Ipomoea batatas",
+  "noms": {
+   "fr": [
+    "Batate",
+    "Ipomée patate",
+    "Ipomée patate, Patate douce, Batate, Patate",
+    "Patate douce"
+   ]
+  }
+ },
+ "Laurus nobilis": {
+  "trouve": true,
+  "gbif": 3034015,
+  "nom_accepte": "Laurus nobilis",
+  "noms": {
+   "fr": [
+    "Laurier noble",
+    "Laurier noble, Laurier-sauce",
+    "Laurier sauce",
+    "Laurier-sauce",
+    "laurier"
+   ],
+   "tr": [
+    "Akdeniz defnesi",
+    "defne"
+   ]
+  }
+ },
+ "Manihot esculenta": {
+  "trouve": true,
+  "gbif": 3060998,
+  "nom_accepte": "Manihot esculenta",
+  "noms": {}
+ },
+ "Mentha spicata": {
+  "trouve": true,
+  "gbif": 2927175,
+  "nom_accepte": "Mentha spicata",
+  "noms": {
+   "fr": [
+    "Menthe Verte",
+    "Menthe en Grappe",
+    "Menthe en grappe",
+    "Menthe en épi",
+    "Menthe en épi, Menthe verte",
+    "Menthe verte",
+    "baume",
+    "menthe en épi",
+    "menthe en épis",
+    "menthe verte",
+    "menthe à épis"
+   ]
+  }
+ },
+ "Myristica fragrans": {
+  "trouve": true,
+  "gbif": 5406817,
+  "nom_accepte": "Myristica fragrans",
+  "noms": {
+   "fr": [
+    "Muscadier",
+    "Muscadier odorant",
+    "muscadier",
+    "muscadier commun",
+    "noix muscade"
+   ],
+   "tr": [
+    "Küçük hindistan cevizi",
+    "besbase",
+    "masis"
+   ]
+  }
+ },
+ "Oryza sativa": {
+  "trouve": true,
+  "gbif": 2703459,
+  "nom_accepte": "Oryza sativa",
+  "noms": {
+   "fr": [
+    "Riz",
+    "Riz asiatique",
+    "Riz cultivé, Riz",
+    "riz"
+   ],
+   "tr": [
+    "Pirinc",
+    "Pirinç",
+    "esmer pirinç",
+    "çeltik"
+   ]
+  }
+ },
+ "Parkia biglobosa": {
+  "trouve": true,
+  "gbif": 5348812,
+  "nom_accepte": "Parkia biglobosa",
+  "noms": {
+   "fr": [
+    "arbre à farine",
+    "mimosa pourpre",
+    "néré"
+   ]
+  }
+ },
+ "Petroselinum crispum": {
+  "trouve": true,
+  "gbif": 7828157,
+  "nom_accepte": "Petroselinum crispum",
+  "noms": {
+   "fr": [
+    "Persil",
+    "Persil commun",
+    "Persil crépu, Persil commun, Persil cultivé",
+    "Persil cultivé",
+    "persil",
+    "persil cultivé"
+   ],
+   "tr": [
+    "Maydanos"
+   ]
+  }
+ },
+ "Scomber scombrus": {
+  "trouve": true,
+  "gbif": 2374149,
+  "nom_accepte": "Scomber scombrus",
+  "noms": {
+   "fr": [
+    "Maquereau Commun",
+    "Maquereau commun",
+    "maquereau",
+    "maquereau bleu",
+    "maquereau commun"
+   ],
+   "tr": [
+    "Uskumru",
+    "uskumru"
+   ]
+  }
+ },
+ "Solanum melongena": {
+  "trouve": true,
+  "gbif": 2930617,
+  "nom_accepte": "Solanum melongena",
+  "noms": {
+   "fr": [
+    "Aubergine",
+    "Aubergine, Marignan",
+    "Bringelle, Aubergine, Soulier vernis",
+    "aubergine",
+    "béringène",
+    "melongène",
+    "mélongène"
+   ],
+   "tr": [
+    "Patlican"
+   ]
+  }
+ },
+ "Solanum tuberosum": {
+  "trouve": true,
+  "gbif": 2930262,
+  "nom_accepte": "Solanum tuberosum",
+  "noms": {
+   "fr": [
+    "Morelle tubéreuse, Pomme de terre",
+    "Patate",
+    "Pomme de terre",
+    "Pomme de terre, Morelle tubéreuse",
+    "patate",
+    "pomme de terre",
+    "pommes-de-terre"
+   ],
+   "tr": [
+    "Patates"
+   ]
+  }
+ },
+ "Sparus aurata": {
+  "trouve": true,
+  "gbif": 2392508,
+  "nom_accepte": "Sparus aurata",
+  "noms": {
+   "fr": [
+    "Daurade",
+    "Daurade Royale",
+    "Dorade",
+    "Dorade Royale",
+    "Dorade royale",
+    "daurade royale",
+    "dorade royale"
+   ],
+   "tr": [
+    "Cipura",
+    "cipura"
+   ]
+  }
+ },
+ "Tamarindus indica": {
+  "trouve": true,
+  "gbif": 2975768,
+  "nom_accepte": "Tamarindus indica",
+  "noms": {
+   "fr": [
+    "Tamarin d'Inde",
+    "Tamarin d'Inde, Tamarin des bas, Tamarin, Tamarin pays, Tamarinier",
+    "Tamarinier",
+    "tamarin",
+    "tamarindier",
+    "tamarinier"
+   ],
+   "tr": [
+    "demirhindi"
+   ]
+  }
+ },
+ "Vitis vinifera": {
+  "trouve": true,
+  "gbif": 5372392,
+  "nom_accepte": "Vitis vinifera",
+  "noms": {
+   "fr": [
+    "Lambrusque",
+    "Vigne",
+    "Vigne Sauvage",
+    "Vigne cultivée",
+    "Vigne cultivée, Vigne",
+    "Vigne d'Europe",
+    "Vigne, La Vigne",
+    "vigne",
+    "vigne cultivée"
+   ],
+   "tr": [
+    "Asma",
+    "üzüm"
+   ]
+  }
+ },
+ "Zingiber officinale": {
+  "trouve": true,
+  "gbif": 2757280,
+  "nom_accepte": "Zingiber officinale",
+  "noms": {
+   "fr": [
+    "Gingembre",
+    "Gingembre officinal",
+    "Gingembre officinal, Gingembre, Démon de minuit",
+    "gingembre"
+   ],
+   "tr": [
+    "zencefil"
+   ]
+  }
+ }
+}
