@@ -1,0 +1,118 @@
+"""Entraîne le modèle, le mesure sur des paires jamais vues, et écrit saf/data/modele.json.
+
+Lancer : python -m saf.modele.construire (environ dix minutes, sans carte graphique)
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import pickle
+import time
+from datetime import date
+
+import httpx
+import numpy as np
+
+from .. import donnees
+from .classement import INDICES, Indices, Paire, apprendre, mesurer
+from .graphe import SOURCE, Graphe, charger
+
+SUBS = "https://dl.fbaipublicfiles.com/gismo"
+
+
+class _Vocabulaire:
+    """Remplace la classe du projet GISMo : on n'a besoin que de ses deux dictionnaires."""
+
+
+class _Lecteur(pickle.Unpickler):
+    """Un fichier pickle peut exécuter du code : on n'accepte que la classe attendue."""
+
+    def find_class(self, module, name):
+        if name == "Vocabulary":
+            return _Vocabulaire
+        raise pickle.UnpicklingError(f"Objet refusé : {module}.{name}")
+
+
+def _telecharger(c: httpx.Client, url: str) -> bytes:
+    for essai in range(3):
+        try:
+            r = c.get(url)
+            r.raise_for_status()
+            return r.content
+        except httpx.HTTPError:
+            if essai == 2:
+                raise
+            time.sleep(5)
+    raise AssertionError
+
+
+def _paires(brut: bytes, vocab: _Vocabulaire, g: Graphe) -> list[Paire]:
+    out = []
+    for ex in _Lecteur(io.BytesIO(brut)).load():
+        noms = []
+        for m in ex["subs"][:2]:
+            groupe = vocab.idx2word.get(vocab.word2idx.get(m, -1), [m])
+            noms.append(groupe[0] if isinstance(groupe, list) else groupe)
+        a, b = (g.index.get(n) for n in noms)
+        if a is not None and b is not None and a != b:
+            out.append((a, b))
+    return out
+
+
+def rangs_utiles(g: Graphe, noter) -> dict[str, dict[str, int]]:
+    """Pour chaque ingrédient de Saf présent dans le graphe, le rang de chaque produit vendu ici."""
+    tous = [i for i in donnees.ingredients().values() if i["noeud"] in g.index]
+    out: dict[str, dict[str, int]] = {}
+    for i in tous:
+        s = g.index[i["noeud"]]
+        notes = noter(s)
+        notes[s] = -np.inf
+        place = np.empty(len(notes), dtype=int)
+        place[np.argsort(-notes, kind="stable")] = np.arange(1, len(notes) + 1)
+        out[i["id"]] = {j["id"]: int(place[g.index[j["noeud"]]]) for j in tous if j["id"] != i["id"] and j["noeud"] != i["noeud"]}
+    return out
+
+
+def entrainer(g: Graphe, train: list[Paire], val: list[Paire], test: list[Paire]) -> tuple[dict, Indices, np.ndarray]:
+    # Les comptages viennent de 80 % des paires et les poids des 20 % restants : sinon chaque paire se reconnaîtrait elle-même.
+    melange = np.random.default_rng(0).permutation(len(train))
+    coupe = int(len(train) * 0.8)
+    a, b = ([train[i] for i in part] for part in (melange[:coupe], melange[coupe:]))
+    partiel = Indices(g, a)
+    essais = {l2: apprendre(partiel, b, l2) for l2 in (1e-4, 1e-3, 1e-2)}
+    notes = {l2: mesurer(lambda s, w=w: partiel.de(s) @ w, val)["mrr"] for l2, w in essais.items()}
+    w = essais[max(notes, key=notes.get)]
+    final = Indices(g, train)
+    vues = set(train)
+    nouvelles = [p for p in test if p not in vues]
+    mesures = {
+        "contexte": mesurer(lambda s: final.ctx @ final.ctx[s], test),
+        "composes": mesurer(lambda s: final.de(s)[:, 6], test),
+        "frequence": mesurer(lambda s: final.vus[s].toarray().ravel() + 1e-3 * final.cible, test),
+        "saf": mesurer(lambda s: final.de(s) @ w, test),
+        "saf_paires_nouvelles": mesurer(lambda s: final.de(s) @ w, nouvelles),
+    }
+    return mesures, final, w
+
+
+def main() -> None:
+    with httpx.Client(timeout=120, follow_redirects=True) as c:
+        g = charger(_telecharger(c, f"{SOURCE}/nodes_191120.csv").decode(), _telecharger(c, f"{SOURCE}/edges_191120.csv").decode())
+        vocab = _Lecteur(io.BytesIO(_telecharger(c, f"{SUBS}/vocab_ingrs.pkl"))).load()
+        train, val, test = (_paires(_telecharger(c, f"{SUBS}/{n}_comments_subs.pkl"), vocab, g) for n in ("train", "val", "test"))
+    print(f"{len(g.noms)} ingrédients, {len(train)} paires pour apprendre, {len(val)} pour régler, {len(test)} pour mesurer")
+    mesures, ind, w = entrainer(g, train, val, test)
+    print(json.dumps(mesures, indent=1))
+    sortie = {
+        "date": date.today().isoformat(),
+        "paires": {"apprendre": len(train), "regler": len(val), "mesurer": len(test)},
+        "mesures": mesures,
+        "poids": dict(zip(INDICES, (round(float(x), 3) for x in w), strict=True)),
+        "rangs": rangs_utiles(g, lambda s: ind.de(s) @ w),
+    }
+    (donnees.DATA / "modele.json").write_text(json.dumps(sortie, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

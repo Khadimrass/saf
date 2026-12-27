@@ -1,0 +1,32 @@
+name: Modèle
+
+# Réentraîne le modèle de remplacement et revérifie les noms d'espèces. À la main : ces données ne bougent presque pas.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev,modele]"
+      - run: python -m saf.modele.especes
+      - run: python -m saf.modele.construire
+      - run: pytest -q
+      - name: Enregistrer les résultats
+        run: |
+          git config user.name "Khadim Dieye"
+          git config user.email "khadimd978@gmail.com"
+          git add saf/data
+          git diff --cached --quiet || git commit -m "Modèle entraîné et noms d'espèces vérifiés"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
