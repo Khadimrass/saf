@@ -1,0 +1,53 @@
+import pytest
+
+from saf import donnees, preparer
+
+
+@pytest.mark.parametrize("ident", list(donnees.plats()))
+def test_chaque_plat_est_complet(ident):
+    p = preparer.plat(ident, 4)
+    assert p["ingredients"] and p["etapes"]
+    ids = {i for l in p["ingredients"] for i in l["ids"]}
+    for l in p["ingredients"]:
+        assert l["statut"] != "introuvable", l["pays"]
+        assert l["quantite"]
+    for e in p["etapes"]:
+        assert "{" not in e["ici"] + e["pays"], "un ingrédient de l'étape n'est pas dans la liste"
+        assert set(e["ingredients"]) <= ids
+
+
+def test_les_etapes_suivent_les_remplacements():
+    etape = preparer.plat("thieb")["etapes"][2]
+    assert "de la sauce de poisson" in etape["ici"]
+    assert "du guedj et du yét" in etape["pays"]
+
+
+def test_riz_brise_change_seulement_de_nom():
+    riz = next(l for l in preparer.plat("thieb")["ingredients"] if l["id"] == "riz_brise")
+    assert riz["statut"] == "autre_nom"
+    assert riz["ici"]["phrase"] == "Kırık pirinç var mı?"
+
+
+@pytest.mark.parametrize(
+    ("par_personne", "unite", "personnes", "attendu"),
+    [
+        (225, "g", 4, "900 g"),
+        (0.625, "c. à soupe", 4, "2,5 c. à soupe"),
+        (0.25, "pièce", 4, "1 pièce"),
+        (0.25, "pièce", 1, "0,5 pièce"),
+        (1, "gousse", 4, "4 gousses"),
+        (0.25, "pincée", 1, "1 pincée"),
+    ],
+)
+def test_quantite(par_personne, unite, personnes, attendu):
+    assert preparer.quantite(par_personne, unite, personnes) == attendu
+
+
+def test_majuscule_turque():
+    assert preparer.majuscule_turque("ince bulgur") == "İnce bulgur"
+    assert preparer.majuscule_turque("çipura") == "Çipura"
+
+
+def test_resume_annonce_ce_qui_est_rare():
+    assert "À chercher un peu plus : thiof" in preparer.plat("thieb")["resume"]
+    assert preparer.plat("bissap")["resume"] == "Rien à remplacer : tout se trouve en Turquie."
