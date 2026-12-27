@@ -1,0 +1,32 @@
+[project]
+name = "saf"
+version = "1.0.0"
+description = "Cuisiner un plat du pays avec les courses d'ici : noms au marché, remplaçants et quantités"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115", "uvicorn[standard]>=0.32"]
+
+[project.optional-dependencies]
+modele = ["numpy>=2", "scipy>=1.14", "httpx>=0.27"]
+dev = ["pytest>=8", "ruff>=0.7", "httpx>=0.27", "numpy>=2", "scipy>=1.14"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["saf*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "E741", "B008"]

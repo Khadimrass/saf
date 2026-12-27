@@ -1,0 +1,158 @@
+"""Le moteur de remplacement.
+
+Trois questions, dans l'ordre :
+1. Le même produit se vend-il ici sous un autre nom ? Si oui, il n'y a rien à remplacer.
+2. Sinon, quel produit vendu ici joue le même rôle dans le plat ? On compare ce que chacun apporte (sel, fermenté, mer...).
+3. À rôle égal, lequel les cuisiniers utilisent-ils vraiment comme remplaçant ? C'est la note du modèle (saf/modele).
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from itertools import combinations
+
+from . import donnees
+
+NOMS_ROLES = {
+    "sel": "le sel",
+    "fermente": "le goût fermenté",
+    "mer": "le goût de la mer",
+    "corse": "la profondeur du bouillon",
+    "fume": "le goût fumé",
+    "morceaux": "les morceaux à mâcher",
+    "acide": "l’acidité",
+    "amer": "la pointe d’amertume",
+    "piquant": "le piquant",
+    "sucre": "le sucré",
+    "gras": "le gras",
+    "parfum": "le parfum",
+    "couleur": "la couleur",
+    "liant": "la sauce liée",
+    "amidon": "le féculent",
+    "collant": "le côté collant",
+    "perles": "les petites perles",
+    "fondant": "le fondant",
+    "vegetal": "le goût de légume",
+    "viande": "la viande",
+}
+POIDS_ROLES, POIDS_MODELE, BONUS_PUBLIE = 0.75, 0.25, 0.15
+SURPLUS = 0.3  # ce qu'un remplaçant ajoute sans qu'on le demande compte contre lui
+COUT_DUO = 0.08  # à résultat proche, un seul produit vaut mieux que deux
+COUT_ALLERGENE = 0.03  # à résultat égal, celui qui n'ajoute pas d'allergène passe devant
+MINIMUM_ABSENT, MINIMUM_VENDU = 0.5, 0.6  # en dessous, on préfère dire qu'on n'a pas de bon remplaçant
+VOCABULAIRE = 6653  # ingrédients de FlavorGraph, parmi lesquels le modèle classe
+
+
+@dataclass
+class Choix:
+    ids: list[str]
+    note: float
+    garde: list[str]
+    perd: list[str]
+    ajoute: list[str]
+    rang_modele: int | None = None
+    sources: list[dict] = field(default_factory=list)
+    quantite: float | None = None
+    unite: str | None = None
+
+
+def _reunir(profils: list[dict[str, int]]) -> dict[str, int]:
+    """Deux produits ensemble apportent, pour chaque rôle, le plus fort des deux."""
+    return {r: max(p.get(r, 0) for p in profils) for p in profils for r in p}
+
+
+def comparer(voulu: dict[str, int], offert: dict[str, int]) -> tuple[float, list[str], list[str], list[str]]:
+    """Part des rôles couverts, moins ce qui est en trop. Renvoie aussi ce qui est gardé, perdu et ajouté."""
+    total = sum(voulu.values())
+    couvert = sum(min(n, offert.get(r, 0)) for r, n in voulu.items())
+    trop = sum(max(0, n - voulu.get(r, 0)) for r, n in offert.items())
+    par_force = sorted(voulu, key=lambda r: -voulu[r])
+    garde = [r for r in par_force if offert.get(r, 0) >= max(1, voulu[r] - 1)]
+    perd = [r for r in par_force if r not in garde]
+    ajoute = [r for r, n in offert.items() if n >= 2 and voulu.get(r, 0) == 0]
+    return max(0.0, (couvert - SURPLUS * trop) / total), garde, perd, ajoute
+
+
+def _rang(de: list[str], vers: str) -> int | None:
+    rangs = donnees.modele().get("rangs", {})
+    trouves = [rangs[d][vers] for d in de if vers in rangs.get(d, {})]
+    return min(trouves) if trouves else None
+
+
+def _note_rang(rang: int) -> float:
+    """Le premier vaut 1, le dernier 0, sur une échelle logarithmique : passer de 1 à 10 compte autant que de 100 à 1000."""
+    return max(0.0, 1 - math.log(rang) / math.log(VOCABULAIRE))
+
+
+def _publie(de: list[str], vers: list[str]) -> dict | None:
+    return next((p for p in donnees.publies() if p["de"] in de and p["vers"] == vers), None)
+
+
+def vendu_ici(ident: str) -> bool:
+    return donnees.ingredients()[ident]["dispo"] != "absent"
+
+
+def profil(ids: list[str]) -> dict[str, int]:
+    return _reunir([donnees.ingredients()[i]["roles"] for i in ids])
+
+
+def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -> list[Choix]:
+    """Les meilleurs remplaçants vendus en Turquie pour un ingrédient (ou deux qui jouent le même rôle)."""
+    tous = donnees.ingredients()
+    voulu = profil(ids)
+    ecartes = set(ids) | (sauf or set())
+    candidats = [c for c in tous.values() if c["dispo"] != "absent" and c["id"] not in ecartes and set(c["roles"]) & set(voulu)]
+
+    def juger(groupe: tuple[dict, ...]) -> Choix:
+        noms = [c["id"] for c in groupe]
+        roles, garde, perd, ajoute = comparer(voulu, _reunir([c["roles"] for c in groupe]))
+        publie = _publie(ids, noms)
+        rang = _rang(ids, noms[0]) if len(noms) == 1 else None
+        note = roles if rang is None else POIDS_ROLES * roles + POIDS_MODELE * _note_rang(rang)
+        note += (BONUS_PUBLIE if publie else 0) - COUT_DUO * (len(noms) - 1) - COUT_ALLERGENE * len(nouveaux_allergenes(ids, noms))
+        p = publie or {}
+        return Choix(noms, round(min(1.0, note), 3), garde, perd, ajoute, rang, p.get("sources", []), p.get("quantite"), p.get("unite"))
+
+    seuls = [juger((c,)) for c in candidats]
+    if any(vendu_ici(i) for i in ids):
+        # Le produit existe ici, il manque seulement chez ce vendeur : on n'accepte qu'un remplaçant sans surprise.
+        if set(voulu) == {"parfum"}:
+            return []  # l'ail et la menthe parfument tous les deux, mais l'un ne remplace pas l'autre
+        surs = [c for c in seuls if c.note >= MINIMUM_VENDU and not c.ajoute and not any(voulu[r] == 3 for r in c.perd)]
+        return sorted(surs, key=lambda c: (-c.note, c.ids))[:limite]
+    choix = [c for c in seuls if c.note >= MINIMUM_ABSENT]
+    # Un duo n'est proposé que si aucun produit seul ne suffit : l'huile de palme rouge, c'est du gras et de la couleur.
+    if not choix or max(c.note for c in choix) < 0.7:
+        utiles = sorted(seuls, key=lambda c: -c.note)[:12]
+        # Le premier du duo est celui qui porte le rôle principal
+        principal = max(voulu, key=lambda r: voulu[r])
+        duos = [
+            juger(tuple(sorted((tous[a.ids[0]], tous[b.ids[0]]), key=lambda c: -c["roles"].get(principal, 0))))
+            for a, b in combinations(utiles, 2)
+        ]
+        choix += sorted((d for d in duos if d.note >= MINIMUM_ABSENT), key=lambda c: (-c.note, c.ids))[:1]
+    return sorted(choix, key=lambda c: (-c.note, c.ids))[:limite]
+
+
+def nouveaux_allergenes(de: list[str], vers: list[str]) -> list[str]:
+    tous = donnees.ingredients()
+    avant = {a for i in de for a in tous[i]["allergenes"]}
+    return sorted({a for i in vers for a in tous[i]["allergenes"]} - avant)
+
+
+def phrase_roles(roles: list[str]) -> str:
+    noms = [NOMS_ROLES[r] for r in roles]
+    return noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1] if noms else ""
+
+
+def expliquer(choix: Choix) -> str:
+    """La phrase affichée est construite à partir des rôles : elle ne peut pas dire autre chose que le calcul."""
+    phrases = []
+    if choix.garde:
+        phrases.append(f"Tu gardes {phrase_roles(choix.garde[:3])}.")
+    if choix.perd:
+        phrases.append(f"Tu perds {phrase_roles(choix.perd[:3])}.")
+    if choix.ajoute:
+        phrases.append(f"Il ajoute {phrase_roles(choix.ajoute[:2])} : goûte avant d’assaisonner.")
+    return " ".join(phrases)
