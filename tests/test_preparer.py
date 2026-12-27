@@ -57,3 +57,17 @@ def test_demande_au_comptoir():
     assert preparer.demande("thiof", 225, "g", 4) == "900 gram istiyorum. Temizler misiniz?"
     assert preparer.demande("persil", 0.25, "botte", 4) == "1 demet istiyorum."
     assert preparer.demande("huile", 30, "ml", 4) is None
+
+
+def test_quantites_des_remplacants_ont_un_sens():
+    """Pas de « 3 pièces de vinaigre », et la viande se remplace à poids égal."""
+    lignes = {x["id"]: x for x in preparer.plat("yassa")["ingredients"]}
+    citron = {c["nom"]: c["quantite"] for c in lignes["citron"]["autres"]}
+    assert citron["citron vert"] == "3 pièces"
+    assert citron["vinaigre"] == "peu à peu, en goûtant"
+    assert lignes["poulet"]["autres"][0]["quantite"] == lignes["poulet"]["quantite"]
+
+
+def test_pas_d_ail_dans_le_bissap():
+    gingembre = next(x for x in preparer.plat("bissap")["ingredients"] if x["id"] == "gingembre")
+    assert gingembre["autres"] and "ail" not in [c["nom"] for c in gingembre["autres"]]

@@ -9,7 +9,8 @@ from . import donnees, moteur
 PAS = {"g": 5, "ml": 5, "pièce": 0.5, "c. à soupe": 0.5, "gousse": 1, "botte": 0.5, "feuille": 1, "pincée": 1, "sachet": 0.5}
 PLURIEL = {"pièce": "pièces", "gousse": "gousses", "botte": "bottes", "feuille": "feuilles", "pincée": "pincées", "sachet": "sachets"}
 # Rôles pour lesquels on met le même poids du remplaçant : un féculent pour un féculent, un poisson pour un poisson
-MEME_POIDS = {"morceaux", "amidon", "vegetal", "acide", "piquant", "fondant", "gras"}
+MEME_POIDS = {"morceaux", "amidon", "vegetal", "viande", "piquant", "fondant", "gras"}
+AGRUMES = {"citron", "citron_vert"}  # entre eux, un pour un ; du vinaigre ou du tamarin à la place, cela se dose en goûtant
 
 
 # Comment la quantité se dit au comptoir. Une cuillère ou un sachet ne se demande pas : on achète le flacon.
@@ -63,7 +64,7 @@ def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
     combien = None
     if c.quantite:
         combien = (c.quantite, c.unite, personnes)
-    elif any(n >= 2 and premier.get(r, 0) >= 2 for r, n in moteur.profil(de).items() if r in MEME_POIDS):
+    elif {*de, c.ids[0]} <= AGRUMES or any(n >= 2 and premier.get(r, 0) >= 2 for r, n in moteur.profil(de).items() if r in MEME_POIDS):
         combien = (ligne["quantite"], ligne["unite"], personnes)
     q = quantite(*combien) if combien else None
     produits = [_produit(i, demande(i, *combien) if combien and n == 0 else None) for n, i in enumerate(c.ids)]
@@ -94,7 +95,7 @@ def _preuve(ident: str) -> str | None:
 def ligne(l: dict, personnes: int, manque: set[str]) -> dict:
     """Un ingrédient du plat, et ce qu'il devient ici. `manque` : les produits que le marché n'avait pas."""
     tous, ids = donnees.ingredients(), l["ids"]
-    choix = [_choix(c, ids, l, personnes) for c in moteur.remplacants(ids, sauf=manque)]
+    choix = [_choix(c, ids, l, personnes) for c in moteur.remplacants(ids, sauf=manque | set(l.get("sauf", [])))]
     connus = {*ids, *(i for c in moteur.remplacants(ids, limite=9) for i in c.ids)}
     base = {
         "id": ids[0],

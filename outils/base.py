@@ -198,6 +198,7 @@ PLATS = [
         "wolof": "Ndoxu bisaab",
         "minutes": 30,
         "ingredients": "bissap 12 g; sucre 35 g; menthe 0.1 botte; gingembre 5 g",
+        "sauf": {"gingembre": ["ail"]},  # même piquant, mais pas dans une boisson sucrée
         "etapes": [
             ("Rince les fleurs, puis fais-les bouillir dix minutes dans 300 ml d’eau par personne.", ["bissap"]),
             ("Coupe le feu, ajoute la menthe et le gingembre, et laisse infuser vingt minutes.", ["menthe", "gingembre"]),
@@ -235,8 +236,10 @@ def lire_plats() -> list[dict]:
         for morceau in p["ingredients"].split(";"):
             ids, quantite, unite = morceau.split(maxsplit=2)
             lignes.append({"ids": ids.split("+"), "quantite": float(quantite), "unite": unite.strip()})
+            if jamais := p.get("sauf", {}).get(lignes[-1]["ids"][0]):
+                lignes[-1]["sauf"] = jamais
         etapes = [{"texte": t, "ingredients": i} for t, i in p["etapes"]]
-        plats.append({**p, "ingredients": lignes, "etapes": etapes})
+        plats.append({k: v for k, v in p.items() if k != "sauf"} | {"ingredients": lignes, "etapes": etapes})
     return plats
 
 

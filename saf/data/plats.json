@@ -625,7 +625,10 @@
      "gingembre"
     ],
     "quantite": 5.0,
-    "unite": "g"
+    "unite": "g",
+    "sauf": [
+     "ail"
+    ]
    }
   ],
   "etapes": [
