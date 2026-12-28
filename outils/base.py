@@ -66,7 +66,7 @@ sucre|sucre|du sucre|suukar|toz şeker||sucre3|partout|market|sugar|
 raisins_secs|raisins secs|des raisins secs|reseŋ|kuru üzüm|Vitis vinifera|sucre2 morceaux1|partout|aktar|raisin|
 muscade|noix de muscade|de la muscade||muskat|Myristica fragrans|parfum3|partout|aktar|ground_nutmeg|
 vanille|vanille|de la vanille||vanilya||parfum3|partout|market|vanilla_extract|
-bissap|fleurs de bissap|des fleurs d’hibiscus séchées|bisaab|hibiskus|Hibiscus sabdariffa|acide3 couleur3 parfum1|partout|aktar|dried_hibiscus_flower|
+bissap|fleurs de bissap|des fleurs d’hibiscus séchées|bisaab|hibiskus|Hibiscus sabdariffa|acide3 couleur3 infusion2 parfum1|partout|aktar|dried_hibiscus_flower|
 menthe|menthe|de la menthe fraîche|naana|taze nane|Mentha spicata|parfum3|partout|manav|mint|
 gingembre|gingembre|du gingembre frais|jinjeer|taze zencefil|Zingiber officinale|gingembre3 parfum1 chaud1|partout|manav|fresh_ginger|
 agneau|agneau|de l’agneau en morceaux||kuşbaşı kuzu eti||viande3 gras1|partout|kasap|lamb|
@@ -86,7 +86,7 @@ cresson|cresson|du cresson||su teresi|Nasturtium officinale|feuille3 piquant1|ch
 oseille|oseille|de l’oseille||kuzukulağı|Rumex acetosa|feuille3 acide2|cherche|manav|sorrel|
 oseille_guinee|feuilles de bissap|des feuilles de bissap|||Hibiscus sabdariffa|feuille3 acide2|absent|||
 ndole|feuilles de ndolé|des feuilles de ndolé|||Vernonia amygdalina|feuille3 amer2 fondant1|absent|||
-feuilles_manioc|feuilles de manioc pilées|des feuilles de manioc pilées|||Manihot esculenta|feuille3 fondant2 vegetal1|absent|||
+feuilles_manioc|feuilles de manioc pilées|des feuilles de manioc pilées|||Manihot esculenta|feuille3 fondant2 corse1|absent|||
 bredes_mafane|brèdes mafane|des brèdes mafane|||Acmella oleracea|feuille3 picote2|absent|||
 plantain|banane plantain|des bananes plantains mûres||plantain|Musa paradisiaca|amidon2 sucre2 fondant2|cherche|manav|plantain|
 igname|igname|de l’igname|||Dioscorea|amidon3 fondant2 collant1|absent||yam|

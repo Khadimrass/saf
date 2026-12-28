@@ -22,6 +22,8 @@ MEME_POIDS = {
     "noisette",
     "galette",
     "crustace",
+    "legumineuse",
+    "farineux",
 }
 AGRUMES = {"citron", "citron_vert"}  # entre eux, un pour un ; du vinaigre ou du tamarin à la place, cela se dose en goûtant
 

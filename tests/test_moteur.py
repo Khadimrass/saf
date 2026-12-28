@@ -26,9 +26,34 @@ def test_huile_de_palme_devient_un_duo():
     assert not premier.perd
 
 
-def test_mil_devient_kuskus_avec_alerte_gluten():
-    assert noms(["semoule_mil"])[0] == ["kuskus"]
-    assert moteur.nouveaux_allergenes(["semoule_mil"], ["kuskus"]) == ["gluten"]
+def test_mil_devient_couscous_avec_alerte_allergenes():
+    """Le kuskus turc contient souvent de l'œuf et du lait : le couscous fin passe devant."""
+    assert noms(["semoule_mil"])[:2] == [["couscous"], ["kuskus"]]
+    assert moteur.nouveaux_allergenes(["semoule_mil"], ["kuskus"]) == ["gluten", "lait", "œuf"]
+
+
+@pytest.mark.parametrize(
+    ("de", "vers"),
+    [
+        ("ndole", ["epinards"]),
+        ("egusi", ["graines_courge"]),
+        ("smen", ["beurre"]),
+        ("injera", ["lavas"]),
+        ("bredes_mafane", ["cresson"]),
+        ("oseille_guinee", ["oseille"]),
+        ("ras_el_hanout", ["cumin", "gingembre_poudre"]),
+    ],
+)
+def test_remplacants_des_autres_pays(de, vers):
+    assert noms([de])[0] == vers
+
+
+def test_un_melange_publie_peut_avoir_trois_epices():
+    """Le berbéré est doux et piquant : le remplacer par du piment seul serait immangeable."""
+    premier = moteur.remplacants(["berbere"])[0]
+    assert premier.ids[0] == "paprika" and len(premier.ids) == 3
+    assert premier.sources
+    assert ["paprika", "piment_poudre", "fenugrec"] not in noms(["berbere"], sauf={"fenugrec"})
 
 
 def test_pas_de_remplacant_invente():

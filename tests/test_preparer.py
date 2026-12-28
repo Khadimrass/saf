@@ -71,3 +71,14 @@ def test_quantites_des_remplacants_ont_un_sens():
 def test_pas_d_ail_dans_le_bissap():
     gingembre = next(x for x in preparer.plat("bissap")["ingredients"] if x["id"] == "gingembre")
     assert gingembre["autres"] and "ail" not in [c["nom"] for c in gingembre["autres"]]
+
+
+def test_le_nom_local_vient_avec_sa_langue():
+    assert (preparer.plat("tajine")["local"], preparer.plat("tajine")["langue"]) == ("Djaj mqalli", "darija")
+    assert preparer.plat("alloco")["local"] is None
+
+
+def test_un_melange_s_ajoute_peu_a_peu():
+    berbere = next(x for x in preparer.plat("doro")["ingredients"] if x["id"] == "berbere")
+    assert berbere["remplacant"]["nom"] == "paprika doux, piment en poudre et fenugrec"
+    assert berbere["quantite"] == "peu à peu, en goûtant"

@@ -1,18 +1,18 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from saf import api
+from saf import api, donnees
 
 client = TestClient(api.app)
 
 
 def test_sante():
     r = client.get("/api/sante").json()
-    assert r["ok"] and r["plats"] == 6
+    assert r["ok"] and r["plats"] == len(donnees.plats())
 
 
 def test_plats_et_personnes():
-    assert len(client.get("/api/plats").json()) == 6
+    assert len(client.get("/api/plats").json()) == len(donnees.plats())
     deux = client.get("/api/plats/thieb", params={"personnes": 2}).json()
     assert deux["ingredients"][0]["quantite"] == "450 g"
 
@@ -30,8 +30,16 @@ def test_personnes_refusees(n):
 def test_recherche_par_nom():
     par_id = {i["id"]: i for i in client.get("/api/ingredients").json()}
     assert par_id["gombo"]["turc"] == "bamya"
-    assert set(par_id["gombo"]["plats"]) == {"thieb", "kandja"}
+    assert set(par_id["gombo"]["plats"]) == {"thieb", "kandja", "kaldu"}
     assert "miso" not in par_id, "un remplaçant n'est pas un ingrédient du pays"
+
+
+def test_chaque_pays_a_ses_plats():
+    pays = [p["id"] for p in client.get("/api/pays").json()]
+    plats = client.get("/api/plats").json()
+    assert pays[0] == "senegal" and {"maroc", "ethiopie", "madagascar"} <= set(pays)
+    assert {p["pays"] for p in plats} == set(pays), "un pays sans plat, ou un plat sans pays"
+    assert [p["id"] for p in plats if p["pays"] == "maroc"][0] == "tajine"
 
 
 def test_methode():

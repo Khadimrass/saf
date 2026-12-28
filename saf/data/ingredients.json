@@ -947,6 +947,7 @@
   "roles": {
    "acide": 3,
    "couleur": 3,
+   "infusion": 2,
    "parfum": 1
   },
   "dispo": "partout",
@@ -1280,7 +1281,7 @@
   "roles": {
    "feuille": 3,
    "fondant": 2,
-   "vegetal": 1
+   "corse": 1
   },
   "dispo": "absent",
   "lieu": null,
