@@ -75,6 +75,8 @@ def test_site(tmp_path, monkeypatch):
     (tmp_path / "assets" / "a.js").write_text("1")
     (tmp_path.parent / "secret.txt").write_text("non")
     monkeypatch.setattr(api, "WEB_DIR", tmp_path)
+    (tmp_path / "a.webp").write_bytes(b"1")
+    assert client.get("/a.webp").headers["content-type"] == "image/webp"
     assert "Saf" in client.get("/courses").text
     assert "immutable" in client.get("/assets/a.js").headers["cache-control"]
     assert "non" not in client.get("/%2e%2e/secret.txt").text

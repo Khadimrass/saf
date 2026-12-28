@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import mimetypes
 import os
 from pathlib import Path
 
@@ -15,6 +16,9 @@ RACINE = Path(__file__).resolve().parent.parent
 WEB_DIR = Path(os.environ.get("WEB_DIR", RACINE / "frontend" / "dist"))
 PERSONNES = Query(4, ge=1, le=12)
 SANS = Query([], max_length=30, description="Produits que le marché n'avait pas")
+
+# L'image Docker allégée ne connaît pas ce type : les vignettes partaient comme du texte
+mimetypes.add_type("image/webp", ".webp")
 
 app = FastAPI(title="Saf", version="1.0")
 app.add_middleware(GZipMiddleware, minimum_size=1000)
