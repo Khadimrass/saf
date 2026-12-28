@@ -31,6 +31,9 @@ export function PagePlat() {
   const choisi = params.get("i");
   const { data: plat, isError, refetch } = usePlat(id);
   const retire = useRetire(id);
+  // Le nom et la description sont déjà dans la liste : ils s'affichent sans attendre la recette
+  const { data: plats } = usePlats();
+  const court = plats?.find((p) => p.id === id);
   const { personnes } = usePanier();
   const petit = useMedia(TELEPHONE);
   const [mode, setMode] = useState<Mode>("ici");
@@ -63,9 +66,9 @@ export function PagePlat() {
       <header className="entete">
         <div>
           <h1 key={id} className="masque">
-            <span>{plat?.nom ?? <i className="os" style={{ width: 280, height: 48 }} />}</span>
+            <span>{plat?.nom ?? court?.nom ?? <i className="os" style={{ width: 280, height: 48 }} />}</span>
           </h1>
-          <p key={`${id}-quoi`} className="net">{plat?.description ?? <i className="os" style={{ width: 340, height: 20 }} />}</p>
+          <p key={`${id}-quoi`} className="net">{plat?.description ?? court?.description ?? <i className="os" style={{ width: 340, height: 20 }} />}</p>
           <p className="doux">{plat?.resume ?? <i className="os" style={{ width: 340, height: 20 }} />}</p>
         </div>
         <div className="entete__outils">
@@ -75,7 +78,7 @@ export function PagePlat() {
       </header>
 
       <section ref={cadre} aria-label="Le bol en 3D" className="page-plat__scene">
-        <Bol ref={vue} plat={id} nom={plat?.nom ?? ""} lignes={plat?.ingredients ?? []} mode={mode} choisi={ligne?.id ?? null} separe={separe} surChoix={(i) => choisir(i)} />
+        <Bol ref={vue} plat={id} nom={plat?.nom ?? court?.nom ?? ""} lignes={plat?.ingredients ?? []} mode={mode} choisi={ligne?.id ?? null} separe={separe} surChoix={(i) => choisir(i)} />
         <div className="commandes">
           <Duo nom="Version du plat" valeur={mode} choix={MODES} surChange={setMode} />
           <div role="group" aria-label="Vue" className="barre">
