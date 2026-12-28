@@ -407,7 +407,7 @@ export function photographier(genre: "produit" | "plat" | "scene", nom: string, 
     if (genre === "plat") {
       const d = DECORS[nom]();
       const dansLeBol = d.objets.flatMap((x) => (x.leve || x.parties[0] instanceof T.InstancedMesh ? x.parties : []));
-      o = groupe(...d.fixe, ...dansLeBol, ...d.echanges.filter((e) => e.ici instanceof T.InstancedMesh).map((e) => e.ici));
+      o = groupe(...d.fixe, ...dansLeBol, ...d.echanges.filter((e) => e.place.lengthSq() === 0).map((e) => e.ici));
     } else o = PRODUITS[nom]();
     s.add(o);
     o.updateMatrixWorld(true);

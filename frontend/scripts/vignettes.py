@@ -1,6 +1,7 @@
 """Dessine les vignettes de public/img à partir des modèles 3D du site.
 
 Lancer depuis frontend/ : pip install playwright pillow, puis python scripts/vignettes.py
+Pour n'en refaire que quelques-unes : python scripts/vignettes.py CHROME tajine navet
 """
 
 import base64
@@ -16,6 +17,7 @@ from playwright.sync_api import sync_playwright
 ICI = Path(__file__).resolve().parent.parent
 IMAGES = ICI / "public" / "img"
 CHROME = sys.argv[1] if len(sys.argv) > 1 else None
+SEULEMENT = set(sys.argv[2:])
 
 
 def main() -> None:
@@ -35,9 +37,12 @@ def main() -> None:
             image = Image.open(io.BytesIO(base64.b64decode(url.split(",")[1]))).resize((large, haut), Image.LANCZOS)
             image.save(IMAGES / f"{fichier}.webp", quality=82, method=6)
 
-        for nom in page.evaluate("vignettes.produits"):
+        def voulus(liste: str) -> list[str]:
+            return [n for n in page.evaluate(f"vignettes.{liste}") if not SEULEMENT or n in SEULEMENT]
+
+        for nom in voulus("produits"):
             garder("produit", nom, nom, 320, 260)
-        for nom in page.evaluate("vignettes.plats"):
+        for nom in voulus("plats"):
             garder("plat", nom, f"plat-{nom}", 360, 270)
             garder("scene", nom, f"scene-{nom}", 900, 640)
         nav.close()

@@ -1,37 +1,12 @@
 import * as T from "three";
-import { hasard, forme, groupe, poser, V } from "./materiaux";
+import { AILLEURS, PRODUITS_AILLEURS } from "./ailleurs";
+import { auSol, couche, type Decor, echange, objet, Q, sur } from "./composer";
+import { forme, groupe, hasard, poser, V } from "./materiaux";
 import * as o from "./objets";
 
-/** Un ingrédient posé dans le bol. `id` est celui de l'API : on le touche, sa fiche s'ouvre. */
-export type Objet = { id: string; parties: T.Object3D[]; ancre: T.Vector3; leve: number };
-/** Un produit du pays et ce qui le remplace ici, à la même place. `dansLeBol` : il ne se soulève pas. */
-export type Echange = { id: string; pays: T.Object3D; ici: T.Object3D; place: T.Vector3; ancre: T.Vector3 };
-export type Decor = {
-  fixe: T.Object3D[];
-  objets: Objet[];
-  echanges: Echange[];
-  /** Le point du monde au centre de l'image, et la demi-hauteur montrée */
-  centre: T.Vector3;
-  taille: number;
-};
+export type { Decor } from "./composer";
 
 const ROUGE = [0xd4602c, 0xe07c40, 0xc24e20, 0xec9a5c];
-const Q = Math.PI / 2;
-
-/** Pose un objet sur la nourriture, à plat selon rx et rz, puis tourné de ry. */
-function sur(x: number, z: number, haut: number, objet: T.Object3D, ry = 0, rx = 0, rz = 0, bombe = 0.55): T.Group {
-  const g = groupe(objet);
-  objet.rotation.set(rx, 0, rz);
-  g.position.set(x, o.surface(Math.hypot(x, z), bombe) + haut, z);
-  g.rotation.y = ry;
-  return g;
-}
-const objet = (id: string, ancre: [number, number, number], leve: number, ...parties: T.Object3D[]): Objet => ({ id, ancre: V(...ancre), leve, parties });
-const echange = (id: string, place: [number, number, number], pays: T.Object3D, ici: T.Object3D, haut = 0.95): Echange => ({ id, pays, ici, place: V(...place), ancre: V(place[0], place[1] + haut, place[2]) });
-const auSol = (id: string, place: [number, number, number], quoi: T.Object3D, haut = 0.95): Objet => {
-  quoi.position.set(...place);
-  return objet(id, [place[0], place[1] + haut, place[2]], 0, quoi);
-};
 const guedjEtYet = () => groupe(poser(o.guedj(), 0, 0.2, 0, 0, 1.25, 0), poser(o.yet(), 0.9, 0.25, 1.1, 0, 0.4, 0));
 const sauceEtNetetou = (a: [number, number, number], b: [number, number, number]) => [echange("guedj", a, guedjEtYet(), o.sauceDePoisson(), 0.75), echange("netetou", b, o.netetou(), o.miso())];
 
@@ -135,14 +110,14 @@ export const DECORS: Record<string, () => Decor> = {
   },
 };
 
+Object.assign(DECORS, AILLEURS);
+
 function petite(g: T.Group): T.Group {
   g.scale.setScalar(0.62);
   return groupe(g);
 }
 
 /** Chaque produit seul, pour les vignettes des listes. */
-const couche = (objet: T.Object3D, rx: number, ry: number, rz: number) => sansPlace(sur(0, 0, 0, objet, ry, rx, rz));
-const sansPlace = (g: T.Group) => (g.position.set(0, 0, 0), g);
 const paire = (faire: () => T.Object3D, ecart = 0.65) => groupe(couche(faire(), 0, 0.5, Q), poser(couche(faire(), 0, 0.9, Q), 0.1, 0.05, -ecart));
 
 
@@ -204,5 +179,5 @@ export const PRODUITS: Record<string, () => T.Object3D> = {
   bissap: o.fleursBissap,
   menthe: o.menthe,
   gingembre: o.gingembre,
+  ...PRODUITS_AILLEURS,
 };
-

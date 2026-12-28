@@ -8,57 +8,161 @@ const FOND = 1.02;
 /** Hauteur de la nourriture à la distance r du centre. */
 export const surface = (r: number, bombe = 0.55) => FOND + bombe * (1 - Math.min(1, (r / RAYON) ** 2));
 
-let fleurs: T.CanvasTexture | undefined;
-/** La frise des bols émaillés sénégalais. */
-function frise(): T.CanvasTexture {
-  return dessin(2048, 160, (g, l, h) => {
-    g.fillStyle = "#fbfdfb";
-    g.fillRect(0, 0, l, h);
-    const n = 10;
-    for (let i = 0; i < n; i++) {
-      const x = ((i + 0.5) * l) / n;
-      const y = h / 2;
+export type Style = "senegal" | "maroc" | "ivoire" | "cameroun" | "nigeria" | "ethiopie" | "madagascar";
+type Trait2D = CanvasRenderingContext2D;
+const encre = (g: Trait2D) => {
+  g.fill();
+  g.stroke();
+};
+function polygone(g: Trait2D, pts: readonly (readonly [number, number])[], couleur: string) {
+  g.fillStyle = couleur;
+  g.beginPath();
+  for (const [x, y] of pts) g.lineTo(x, y);
+  g.closePath();
+  encre(g);
+}
+function disque(g: Trait2D, x: number, y: number, r: number, couleur: string) {
+  g.fillStyle = couleur;
+  g.beginPath();
+  g.arc(x, y, r, 0, 7);
+  encre(g);
+}
+const losange = (x: number, y: number, l: number, h: number) => [[x - l, y], [x, y - h], [x + l, y], [x, y + h]] as const;
+
+/** Un motif par pays, répété autour du bol. `x` est le centre du motif, `l` la largeur qu'il occupe, `y` le milieu de la bande. */
+const FRISES: Record<Style, { bord: number; fond: string; n: number; motif: (g: Trait2D, x: number, y: number, l: number, i: number) => void }> = {
+  // Les fleurs des bols émaillés
+  senegal: {
+    bord: 0x17594a,
+    fond: "#fbfdfb",
+    n: 10,
+    motif(g, x, y, l, i) {
       const [petale, coeur] = i % 2 ? ["#e9a71e", "#a3154f"] : ["#a3154f", "#f5be3b"];
-      g.lineWidth = 5;
-      g.strokeStyle = "#2a1018";
       for (const s of [-1, 1]) {
         g.beginPath();
         g.fillStyle = "#1f6b54";
         g.moveTo(x + s * 22, y);
         g.quadraticCurveTo(x + s * 48, y - 34, x + s * 80, y - 6);
         g.quadraticCurveTo(x + s * 50, y + 26, x + s * 22, y);
-        g.fill();
-        g.stroke();
+        encre(g);
       }
       for (let k = 0; k < 5; k++) {
         const t = k * 1.2566 - 1.57;
         g.beginPath();
         g.fillStyle = petale;
         g.ellipse(x + 22 * Math.cos(t), y + 24 * Math.sin(t), 19, 15, t, 0, 7);
-        g.fill();
-        g.stroke();
+        encre(g);
       }
-      g.beginPath();
-      g.fillStyle = coeur;
-      g.arc(x, y, 12, 0, 7);
-      g.fill();
-      g.stroke();
+      disque(g, x, y, 12, coeur);
       g.beginPath();
       g.fillStyle = "#1f6b54";
-      g.arc(x + l / n / 2, y, 8, 0, 7);
+      g.arc(x + l / 2, y, 8, 0, 7);
       g.fill();
-    }
+    },
+  },
+  // L'étoile à huit branches du zellige
+  maroc: {
+    bord: 0x1f4f8a,
+    fond: "#f3f8fb",
+    n: 14,
+    motif(g, x, y, l, i) {
+      const [a, b] = i % 2 ? ["#2f7a62", "#f3f8fb"] : ["#1f4f8a", "#f0b63a"];
+      const r = 46;
+      polygone(g, [[x - r * 0.72, y - r * 0.72], [x + r * 0.72, y - r * 0.72], [x + r * 0.72, y + r * 0.72], [x - r * 0.72, y + r * 0.72]], a);
+      polygone(g, losange(x, y, r, r), a);
+      polygone(g, losange(x, y, r * 0.5, r * 0.5), b);
+      for (const s of [-1, 1]) polygone(g, losange(x + l / 2, y + s * 44, 15, 20), "#f0b63a");
+    },
+  },
+  // Les triangles des toiles de Korhogo
+  ivoire: {
+    bord: 0x9a4a12,
+    fond: "#fdf5e6",
+    n: 16,
+    motif(g, x, y, l, i) {
+      const h = 58;
+      polygone(g, [[x - l / 2, y + h], [x, y - h], [x + l / 2, y + h]], i % 2 ? "#e07a1f" : "#8a4a1e");
+      polygone(g, [[x - l / 5, y + h - 12], [x, y - 2], [x + l / 5, y + h - 12]], "#fdf5e6");
+      disque(g, x + l / 2, y - 34, 11, "#2f7a45");
+    },
+  },
+  // Les losanges
+  cameroun: {
+    bord: 0x7a1f1f,
+    fond: "#fff8ea",
+    n: 14,
+    motif(g, x, y, l, i) {
+      polygone(g, losange(x, y, l * 0.5, 60), i % 2 ? "#1f6b45" : "#b3272d");
+      polygone(g, losange(x, y, l * 0.28, 34), "#f0b63a");
+      disque(g, x, y, 9, "#2a1018");
+    },
+  },
+  // Les cercles de l'adire, le tissu teint à l'indigo
+  nigeria: {
+    bord: 0x1c2f63,
+    fond: "#233a78",
+    n: 14,
+    motif(g, x, y, l) {
+      for (const [r, c] of [[52, "#eef2fb"], [38, "#233a78"], [24, "#eef2fb"], [10, "#233a78"]] as const) disque(g, x, y, r, c);
+      for (const s of [-1, 1]) disque(g, x + l / 2, y + s * 42, 9, "#eef2fb");
+    },
+  },
+  // Les bandes tressées du mesob
+  ethiopie: {
+    bord: 0x8a5a24,
+    fond: "#ecd19a",
+    n: 24,
+    motif(g, x, y, l, i) {
+      const c = ["#b3272d", "#1f6b45", "#e9a71e", "#6a2a7a"][i % 4];
+      polygone(g, [[x - l / 2, y - 55], [x, y - 18], [x + l / 2, y - 55], [x + l / 2, y - 22], [x, y + 15], [x - l / 2, y - 22]], c);
+      polygone(g, [[x - l / 2, y + 22], [x, y + 58], [x + l / 2, y + 22], [x + l / 2, y + 42], [x, y + 76], [x - l / 2, y + 42]], ["#1f6b45", "#e9a71e", "#6a2a7a", "#b3272d"][i % 4]);
+    },
+  },
+  // Les rayures du lamba, et la fleur de poinsettia
+  madagascar: {
+    bord: 0x8c2230,
+    fond: "#fdf7ee",
+    n: 12,
+    motif(g, x, y, l) {
+      for (const [d, c] of [[-0.42, "#1f6b54"], [-0.33, "#c4303c"], [0.33, "#c4303c"], [0.42, "#1f6b54"]] as const) polygone(g, [[x + l * d - 6, y - 80], [x + l * d + 6, y - 80], [x + l * d + 6, y + 80], [x + l * d - 6, y + 80]], c);
+      for (let k = 0; k < 6; k++) {
+        const t = k * 1.0472;
+        g.save();
+        g.translate(x, y);
+        g.rotate(t);
+        polygone(g, [[8, 0], [26, -13], [50, 0], [26, 13]], "#c4303c");
+        g.restore();
+      }
+      disque(g, x, y, 11, "#f0b63a");
+    },
+  },
+};
+
+const bandes = new Map<Style, T.CanvasTexture>();
+function frise(style: Style): T.CanvasTexture {
+  const deja = bandes.get(style);
+  if (deja) return deja;
+  const { fond, n, motif } = FRISES[style];
+  const t = dessin(2048, 160, (g, l, h) => {
+    g.fillStyle = fond;
+    g.fillRect(0, 0, l, h);
+    g.lineWidth = 5;
+    g.lineJoin = "round";
+    g.strokeStyle = "#2a1018";
+    for (let i = 0; i < n; i++) motif(g, ((i + 0.5) * l) / n, h / 2, l / n, i);
   });
+  bandes.set(style, t);
+  return t;
 }
 
-export function bol(): T.Group {
-  fleurs ??= frise();
+export function bol(style: Style = "senegal"): T.Group {
+  const couleur = FRISES[style].bord;
   const dehors = forme(tour([[0, 0], [2.3, 0], [2.45, 0.12], [3.5, 0.62], [4.5, 1.18], [5.02, 1.58]], 72), 0xf3f7f3, 0.07);
-  const aile = forme(tour([[4.98, 1.62], [3.72, 0.94]], 72), aplat(0xffffff, { map: fleurs, side: T.DoubleSide }), 0);
+  const aile = forme(tour([[4.98, 1.62], [3.72, 0.94]], 72), aplat(0xffffff, { map: frise(style), side: T.DoubleSide }), 0);
   const creux = forme(tour([[3.74, 0.95], [3.2, 0.7], [0, 0.6]]), aplat(0xdfe8e1, { side: T.DoubleSide }), 0);
-  const bord = anneau(5, 0.12, 0x17594a, 0.05);
+  const bord = anneau(5, 0.12, couleur, 0.05);
   bord.position.y = 1.6;
-  return groupe(dehors, aile, creux, bord, poser(forme(cylindre(2.36, 2.3, 0.14, 48), 0x17594a), 0, 0.05, 0));
+  return groupe(dehors, aile, creux, bord, poser(forme(cylindre(2.36, 2.3, 0.14, 48), couleur), 0, 0.05, 0));
 }
 
 /** La sauce ou le riz, un peu bombé au milieu. */
@@ -322,7 +426,7 @@ export function aubergine(): T.Group {
   return g;
 }
 
-function racine(l: number, peau: number, coupe: number, coeur: number, r = 0.38): T.Group {
+export function racine(l: number, peau: number, coupe: number, coeur: number, r = 0.38): T.Group {
   const g = groupe(forme(cylindre(r - 0.02, r + 0.02, l, 16), peau, 0.045));
   g.add(poser(forme(cylindre(r * 0.78, r * 0.78, 0.02, 20), coupe, 0), 0, l / 2 + 0.005, 0), poser(forme(cylindre(0.05, 0.05, 0.04, 8), coeur, 0), 0, l / 2, 0));
   g.add(ligne([[0.1, -l * 0.3, r], [0.12, l * 0.1, r - 0.01]], 0.02, coeur), ligne([[-0.2, -l * 0.1, r - 0.04], [-0.18, l * 0.32, r - 0.06]], 0.02, coeur));
@@ -437,7 +541,7 @@ export function persil(couleur = 0x3f8a3f): T.Group {
   g.add(poser(anneau(0.17, 0.06, 0xf5be3b, 0.03), 0, -0.5, 0));
   return g;
 }
-function feuilles(couleur: number, n: number, long: number): T.Group {
+export function feuilles(couleur: number, n: number, long: number): T.Group {
   const g = groupe();
   for (let i = 0; i < n; i++) {
     const f = groupe(forme(boule(0.6, long, 0.1, 0.55), couleur, 0.04), ligne([[-0.55 * long, 0.07, 0], [0.55 * long, 0.07, 0]], 0.02, 0xdcecc8));
@@ -485,7 +589,7 @@ export function boeuf(): T.Group {
 }
 export const rondelle = (couleur: number, r = 0.5) => anneau(r, 0.07, couleur, 0.03);
 export const olive = () => groupe(forme(boule(0.24, 1.1, 0.95, 0.95), 0x5e7a2c, 0.035), poser(forme(boule(0.06), 0xc7251d, 0), 0.24, 0.06, 0));
-function tas(n: number, faire: (i: number) => T.Object3D, etale = 0.75, h = 0.3): T.Group {
+export function tas(n: number, faire: (i: number) => T.Object3D, etale = 0.75, h = 0.3): T.Group {
   const g = groupe();
   for (let i = 0; i < n; i++) {
     const couche = Math.floor(i / 5);
@@ -531,6 +635,19 @@ export function vanille(): T.Group {
 
 /* --------------------------- Bouteilles, pots et petits bols --------------------------- */
 
+type Motif = (g: CanvasRenderingContext2D, x: number) => void;
+/** L'étiquette fait le tour du pot : le motif est dessiné serré, pour être rond une fois enroulé. */
+export function imprimer(g: CanvasRenderingContext2D, motif: Motif, serre: number) {
+  for (const x of [128, 384]) {
+    g.save();
+    g.translate(x * (1 - serre), 0);
+    g.scale(serre, 1);
+    motif(g, x);
+    g.restore();
+  }
+}
+/** Tourne le motif des étiquettes vers la caméra. */
+export const FACE = -1.12;
 export function bouteille(liquide: number, bouchon: number, motif: (g: CanvasRenderingContext2D, x: number) => void): T.Group {
   const etiquette = dessin(512, 256, (g) => {
     g.fillStyle = "#fbfdfb";
@@ -538,17 +655,17 @@ export function bouteille(liquide: number, bouchon: number, motif: (g: CanvasRen
     g.fillStyle = "#17594a";
     g.fillRect(0, 0, 512, 26);
     g.fillRect(0, 230, 512, 26);
-    for (const x of [128, 384]) motif(g, x);
+    imprimer(g, motif, 0.45);
   });
   const g = groupe(
     forme(tour([[0.001, 0], [0.62, 0], [0.68, 0.08], [0.68, 1.75], [0.55, 2.15], [0.27, 2.5], [0.24, 2.95], [0.001, 2.95]], 32), liquide),
-    poser(forme(new T.CylinderGeometry(0.7, 0.7, 1, 40, 1, true), aplat(0xffffff, { map: etiquette }), 0), 0, 0.95, 0),
+    poser(forme(new T.CylinderGeometry(0.7, 0.7, 1, 40, 1, true), aplat(0xffffff, { map: etiquette }), 0), 0, 0.95, 0, 0, FACE, 0),
     poser(forme(cylindre(0.32, 0.32, 0.42, 20), bouchon, 0.045), 0, 3.05, 0),
   );
   for (const y of [0.45, 1.45]) g.add(poser(anneau(0.7, 0.022), 0, y, 0));
   return g;
 }
-const rond = (couleur: string, r = 44) => (g: CanvasRenderingContext2D, x: number) => {
+export const rond = (couleur: string, r = 44) => (g: CanvasRenderingContext2D, x: number) => {
   g.fillStyle = couleur;
   g.beginPath();
   g.arc(x, 128, r, 0, 7);
@@ -584,16 +701,16 @@ export const huile = () => bouteille(0xeebb33, 0xf3f7f3, tournesol);
 export const huileDePalme = () => bouteille(0xc8391a, 0x2a1018, rond("#d4602c"));
 export const vinaigre = () => bouteille(0xe9e3c4, 0x17594a, rond("#a9c768"));
 
-function pot(couleur: number, couvercle: number, motif: (g: CanvasRenderingContext2D, x: number) => void): T.Group {
+export function pot(couleur: number, couvercle: number, motif: (g: CanvasRenderingContext2D, x: number) => void): T.Group {
   const etiquette = dessin(512, 200, (g) => {
     g.fillStyle = "#fbfdfb";
     g.fillRect(0, 0, 512, 200);
     g.translate(0, -28);
-    for (const x of [128, 384]) motif(g, x);
+    imprimer(g, motif, 0.45);
   });
   return groupe(
     forme(tour([[0.001, 0], [0.92, 0], [1, 0.1], [1, 1.45], [0.85, 1.65], [0.001, 1.65]], 36), couleur),
-    poser(forme(new T.CylinderGeometry(1.02, 1.02, 0.85, 40, 1, true), aplat(0xffffff, { map: etiquette }), 0), 0, 0.78, 0),
+    poser(forme(new T.CylinderGeometry(1.02, 1.02, 0.85, 40, 1, true), aplat(0xffffff, { map: etiquette }), 0), 0, 0.78, 0, 0, FACE, 0),
     poser(anneau(1.02, 0.022), 0, 0.355, 0),
     poser(anneau(1.02, 0.022), 0, 1.205, 0),
     poser(forme(cylindre(0.98, 0.98, 0.34, 36), couvercle, 0.045), 0, 1.8, 0),
@@ -628,8 +745,8 @@ export function coupelle(...dedans: T.Object3D[]): T.Group {
     ...dedans,
   );
 }
-const monticule = (couleur: number) => forme(tour([[1.1, 0.5], [0.8, 0.85], [0.4, 1.08], [0.001, 1.15]], 32), aplat(couleur, { side: T.DoubleSide }), 0.03);
-function semis(couleurs: number[], n: number, geo: T.BufferGeometry): T.InstancedMesh {
+export const monticule = (couleur: number) => forme(tour([[1.1, 0.5], [0.8, 0.85], [0.4, 1.08], [0.001, 1.15]], 32), aplat(couleur, { side: T.DoubleSide }), 0.03);
+export function semis(couleurs: number[], n: number, geo: T.BufferGeometry): T.InstancedMesh {
   const m = new T.InstancedMesh(geo, aplat(0xffffff), n);
   const o = new T.Object3D();
   const c = new T.Color();
