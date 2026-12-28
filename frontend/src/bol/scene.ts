@@ -158,7 +158,7 @@ export function installer({ toile, scene, plat, mode, choisi, surChoix }: Option
   }
   function reveiller() {
     if (image || fini) return;
-    avant = performance.now();
+    avant = 0;
     image = requestAnimationFrame(dessiner);
   }
   function cadrer(id: string | null) {
@@ -171,7 +171,8 @@ export function installer({ toile, scene, plat, mode, choisi, surChoix }: Option
   function dessiner(t: number) {
     image = 0;
     if (fini) return;
-    const dt = Math.min(0.05, (t - avant) / 1000);
+    // Le temps se compte d'une image à l'autre, jamais depuis la fin du dessin : sur un appareil lent, il n'avancerait plus
+    const dt = avant ? borner((t - avant) / 1000, 0, 0.1) : 1 / 60;
     avant = t;
     chute += dt;
     touche += dt;
@@ -219,7 +220,7 @@ export function installer({ toile, scene, plat, mode, choisi, surChoix }: Option
     cam.updateMatrixWorld();
     r.render(s, cam);
     etiqueter();
-    if (bouge) reveiller();
+    if (bouge) image = requestAnimationFrame(dessiner);
   }
 
   /**
