@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { t } from "../lib/langue";
 import { Icone, type NomIcone } from "./Icone";
 
 /** La coche qui se dessine (voir .est-fait dans style.css). */
@@ -71,7 +72,7 @@ export function Action({ texte, enCours, fait, faire, ton = "contour", icone, cl
     ["repos", <>{icone && <Icone nom={icone} taille={20} />}{texte}</>],
     ["cours", enCours ?? texte],
     ["fait", <><Coche />{fait}</>],
-    ["rate", "Pas possible ici"],
+    ["rate", t("Pas possible ici", "Not possible here")],
   ];
   return (
     <button type="button" onClick={agir} aria-live="polite" className={`bouton ${etat === "fait" ? "est-fait vient-de" : `bouton-${ton}`} ${className}`}>
@@ -105,7 +106,7 @@ export function Duo<T extends string>({ nom, valeur, choix, surChange }: { nom: 
 export function Compteur({ valeur, min, max, unite, surChange }: { valeur: number; min: number; max: number; unite: (n: number) => string; surChange: (n: number) => void }) {
   return (
     <div className="compteur">
-      <button type="button" aria-label="Une personne de moins" disabled={valeur <= min} onClick={() => surChange(valeur - 1)}>
+      <button type="button" aria-label={t("Une personne de moins", "One person fewer")} disabled={valeur <= min} onClick={() => surChange(valeur - 1)}>
         <Icone nom="moins" />
       </button>
       <span aria-live="polite">
@@ -113,7 +114,7 @@ export function Compteur({ valeur, min, max, unite, surChange }: { valeur: numbe
           {unite(valeur)}
         </span>
       </span>
-      <button type="button" aria-label="Une personne de plus" disabled={valeur >= max} onClick={() => surChange(valeur + 1)}>
+      <button type="button" aria-label={t("Une personne de plus", "One more person")} disabled={valeur >= max} onClick={() => surChange(valeur + 1)}>
         <Icone nom="plus" />
       </button>
     </div>

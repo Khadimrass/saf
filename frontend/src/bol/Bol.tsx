@@ -1,6 +1,7 @@
 import { type Ref, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { Ligne } from "../lib/api";
 import { nomIci } from "../lib/api";
+import { t } from "../lib/langue";
 import { ETIQUETTES } from "./etiquettes";
 import type { Commandes, Mode } from "./scene";
 
@@ -47,8 +48,8 @@ export default function Bol({ plat, nom, lignes, mode, choisi, separe, surChoix,
   const par = new Map(lignes.map((l) => [l.id, l]));
   return (
     <div ref={scene} className={`scene ${prete ? "est-prete" : ""}`}>
-      <img key={plat} src={`/img/scene-${plat}.webp`} alt={prete ? "" : `${nom}, vu d'en haut`} width={900} height={640} className="scene__image" />
-      <canvas ref={toile} role="img" aria-label={`${nom} en 3D. Fais glisser pour tourner, touche un ingrédient pour ouvrir sa fiche.`} />
+      <img key={plat} src={`/img/scene-${plat}.webp`} alt={prete ? "" : t(`${nom}, vu d'en haut`, `${nom}, seen from above`)} width={900} height={640} className="scene__image" />
+      <canvas ref={toile} role="img" aria-label={t(`${nom} en 3D. Fais glisser pour tourner, touche un ingrédient pour ouvrir sa fiche.`, `${nom} in 3D. Drag to rotate, tap an ingredient to open its card.`)} />
       {(ETIQUETTES[plat] ?? []).map((id) => {
         const l = par.get(id);
         if (!l) return null;

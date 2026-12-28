@@ -10,15 +10,13 @@ import { MenuPlats } from "../composants/MenuPlats";
 import { aAcheter, image, type Ligne, nomIci, type Plat } from "../lib/api";
 import { DEPART, useIngredients, usePays, usePlat, usePlats, useRetire } from "../lib/donnees";
 import { useTirer } from "../lib/glisser";
+import { t } from "../lib/langue";
 import { grandir } from "../lib/morph";
 import { panier, RIEN, usePanier } from "../lib/panier";
 import { TELEPHONE, useMedia } from "../lib/useMedia";
 import { dire, peutDire } from "../lib/voix";
 
-const MODES = [
-  ["pays", "Au pays"],
-  ["ici", "Ici, en Turquie"],
-] as const;
+const modes = () => [["pays", t("Au pays", "Back home")] as const, ["ici", t("Ici, en Turquie", "Here, in Turkey")] as const];
 
 export function Accueil() {
   const { plat } = usePanier();
@@ -73,33 +71,33 @@ export function PagePlat() {
         </div>
         <div className="entete__outils">
           <Recherche surChoix={(p, i) => (p === id ? choisir(i ?? null) : changer(p, i))} plat={id} />
-          <Compteur valeur={personnes} min={1} max={12} unite={(n) => `${n} personne${n > 1 ? "s" : ""}`} surChange={panier.personnes} />
+          <Compteur valeur={personnes} min={1} max={12} unite={(n) => t(`${n} personne${n > 1 ? "s" : ""}`, n > 1 ? `${n} people` : "1 person")} surChange={panier.personnes} />
         </div>
       </header>
 
-      <section ref={cadre} aria-label="Le bol en 3D" className="page-plat__scene">
+      <section ref={cadre} aria-label={t("Le bol en 3D", "The bowl in 3D")} className="page-plat__scene">
         <Bol ref={vue} plat={id} nom={plat?.nom ?? court?.nom ?? ""} lignes={plat?.ingredients ?? []} mode={mode} choisi={ligne?.id ?? null} separe={separe} surChoix={(i) => choisir(i)} />
         <div className="commandes">
-          <Duo nom="Version du plat" valeur={mode} choix={MODES} surChange={setMode} />
-          <div role="group" aria-label="Vue" className="barre">
-            <button type="button" className="bureau" aria-label="Tourner à gauche" onClick={() => vue.current?.tourner(1)}>
+          <Duo nom={t("Version du plat", "Version of the dish")} valeur={mode} choix={modes()} surChange={setMode} />
+          <div role="group" aria-label={t("Vue", "View")} className="barre">
+            <button type="button" className="bureau" aria-label={t("Tourner à gauche", "Rotate left")} onClick={() => vue.current?.tourner(1)}>
               <Icone nom="gauche" />
             </button>
-            <button type="button" className="bureau" aria-label="Tourner à droite" onClick={() => vue.current?.tourner(-1)}>
+            <button type="button" className="bureau" aria-label={t("Tourner à droite", "Rotate right")} onClick={() => vue.current?.tourner(-1)}>
               <Icone nom="droite" />
             </button>
-            <button type="button" className="bureau" aria-label="Éloigner" onClick={() => vue.current?.zoomer(0.8)}>
+            <button type="button" className="bureau" aria-label={t("Éloigner", "Zoom out")} onClick={() => vue.current?.zoomer(0.8)}>
               <Icone nom="moins" />
             </button>
-            <button type="button" className="bureau" aria-label="Rapprocher" onClick={() => vue.current?.zoomer(1.25)}>
+            <button type="button" className="bureau" aria-label={t("Rapprocher", "Zoom in")} onClick={() => vue.current?.zoomer(1.25)}>
               <Icone nom="plus" />
             </button>
             <button type="button" aria-pressed={separe} onClick={() => setSepare(!separe)}>
-              Séparer
+              {t("Séparer", "Separate")}
             </button>
             <button
               type="button"
-              aria-label="Recadrer"
+              aria-label={t("Recadrer", "Recentre")}
               onClick={() => {
                 setSepare(false);
                 choisir(null);
@@ -113,16 +111,16 @@ export function PagePlat() {
       </section>
 
       <aside className="page-plat__cote">
-        <section aria-label="Détails" className="carte panneau">
+        <section aria-label={t("Détails", "Details")} className="carte panneau">
           {!petit && contenu ? (
             contenu
           ) : (
             <>
-              <div role="tablist" aria-label="Contenu" className="onglets">
+              <div role="tablist" aria-label={t("Contenu", "Content")} className="onglets">
                 {(
                   [
-                    ["change", "Ce qui change"],
-                    ["etapes", "Préparation"],
+                    ["change", t("Ce qui change", "What changes")],
+                    ["etapes", t("Préparation", "Steps")],
                   ] as const
                 ).map(([o, texte]) => (
                   <button key={o} type="button" role="tab" id={`onglet-${o}`} aria-controls="contenu" aria-selected={onglet === o} onClick={() => setOnglet(o)}>
@@ -163,12 +161,12 @@ function Changements({ plat, surChoix }: { plat: Plat; surChoix: (i: string, de:
           <span>
             <s>{l.pays}</s>
             <strong>{nomIci(l)}</strong>
-            {l.remplacant?.nouveaux_allergenes.length ? <em>Contient : {l.remplacant.nouveaux_allergenes.join(", ")}</em> : null}
+            {l.remplacant?.nouveaux_allergenes.length ? <em>{t("Contient :", "Contains:")} {l.remplacant.nouveaux_allergenes.join(", ")}</em> : null}
           </span>
-          {tenu(l) && <span className="fait" role="img" aria-label="Dans le panier">✓</span>}
+          {tenu(l) && <span className="fait" role="img" aria-label={t("Dans le panier", "In the basket")}>✓</span>}
         </button>
       ))}
-      <h2 className="sous-titre">Même produit, autre nom</h2>
+      <h2 className="sous-titre">{t("Même produit, autre nom", "Same product, another name")}</h2>
       <div className="noms">
         {autres.map((l) => (
           <button key={l.id} type="button" onClick={(e) => surChoix(l.id, e.currentTarget)}>
@@ -177,7 +175,7 @@ function Changements({ plat, surChoix }: { plat: Plat; surChoix: (i: string, de:
               <small>{l.pays}</small>
               <strong lang="tr">{l.ici!.turc}</strong>
             </span>
-            {tenu(l) && <span className="fait" role="img" aria-label="Dans le panier">✓</span>}
+            {tenu(l) && <span className="fait" role="img" aria-label={t("Dans le panier", "In the basket")}>✓</span>}
           </button>
         ))}
       </div>
@@ -189,7 +187,7 @@ function Etapes({ plat, mode, surChoix }: { plat: Plat; mode: Mode; surChoix: (i
   return (
     <>
       <p className="doux">
-        Compte {plat.minutes >= 60 ? `${Math.floor(plat.minutes / 60)} h${plat.minutes % 60 ? ` ${plat.minutes % 60}` : ""}` : `${plat.minutes} minutes`}.{plat.local && plat.langue && ` En ${plat.langue} : ${plat.local}.`}
+        {t("Compte", "Allow")} {plat.minutes >= 60 ? `${Math.floor(plat.minutes / 60)} h${plat.minutes % 60 ? ` ${plat.minutes % 60}` : ""}` : `${plat.minutes} minutes`}.{plat.local && plat.langue && t(` En ${plat.langue} : ${plat.local}.`, ` In ${plat.langue}: ${plat.local}.`)}
       </p>
       <ol className="etapes">
         {plat.etapes.map((e) => (
@@ -199,7 +197,7 @@ function Etapes({ plat, mode, surChoix }: { plat: Plat; mode: Mode; surChoix: (i
               {e.ingredients.map((i) => {
                 const l = plat.ingredients.find((x) => x.ids.includes(i))!;
                 return (
-                  <button key={i} type="button" onClick={() => surChoix(l.id)} aria-label={`Voir ${l.pays}`} title={l.pays}>
+                  <button key={i} type="button" onClick={() => surChoix(l.id)} aria-label={`${t("Voir", "See")} ${l.pays}`} title={l.pays}>
                     <img src={image(mode === "ici" && l.remplacant ? l.remplacant.produits[0].id : l.id)} alt="" width={55} height={45} loading="lazy" />
                   </button>
                 );
@@ -216,8 +214,8 @@ function AuMarche({ ligne }: { ligne: Ligne }) {
   const p = aAcheter(ligne)[0];
   if (!p) return null;
   return (
-    <section aria-label="À dire au marché" className="carte marche-court">
-      <h2>À dire au marché</h2>
+    <section aria-label={t("À dire au marché", "What to say at the market")} className="carte marche-court">
+      <h2>{t("À dire au marché", "What to say at the market")}</h2>
       <p lang="tr" className="phrase">
         <span key={p.id} className="net">
           {p.phrase}
@@ -225,8 +223,8 @@ function AuMarche({ ligne }: { ligne: Ligne }) {
       </p>
       <p>{p.traduction}</p>
       <div>
-        <Action key={`c${p.id}`} texte="Copier" fait="Copié" icone="copier" faire={() => navigator.clipboard.writeText([p.phrase, p.demande].filter(Boolean).join(" "))} />
-        {peutDire() && <Action key={`e${p.id}`} texte="Écouter" enCours="Écoute" fait="Écouté" icone="ecouter" faire={() => dire(p.phrase)} />}
+        <Action key={`c${p.id}`} texte={t("Copier", "Copy")} fait={t("Copié", "Copied")} icone="copier" faire={() => navigator.clipboard.writeText([p.phrase, p.demande].filter(Boolean).join(" "))} />
+        {peutDire() && <Action key={`e${p.id}`} texte={t("Écouter", "Listen")} enCours={t("Écoute", "Playing")} fait={t("Écouté", "Played")} icone="ecouter" faire={() => dire(p.phrase)} />}
       </div>
     </section>
   );
@@ -244,8 +242,8 @@ function Recherche({ surChoix, plat }: { surChoix: (plat: string, ingredient?: s
   ];
   return (
     <Menu
-      titre="Chercher un plat ou un ingrédient"
-      recherche="Tajine, Nigeria, gombo..."
+      titre={t("Chercher un plat ou un ingrédient", "Find a dish or an ingredient")}
+      recherche={t("Tajine, Nigeria, gombo...", "Tagine, Nigeria, okra...")}
       options={options}
       surChoix={(v) => {
         if (v.startsWith("plat:")) return surChoix(v.slice(5));
@@ -255,7 +253,7 @@ function Recherche({ surChoix, plat }: { surChoix: (plat: string, ingredient?: s
       className="bouton bouton-contour recherche"
     >
       <Icone nom="chercher" />
-      <span>Chercher</span>
+      <span>{t("Chercher", "Search")}</span>
     </Menu>
   );
 }
@@ -265,7 +263,7 @@ function Feuille({ children, surFermer, cle }: { children: React.ReactNode; surF
   const feuille = useRef<HTMLDivElement>(null);
   const tirer = useTirer(feuille, surFermer);
   return (
-    <div ref={feuille} role="dialog" aria-label="Fiche de l'ingrédient" className="feuille" key={cle} onKeyDown={(e) => e.key === "Escape" && surFermer()}>
+    <div ref={feuille} role="dialog" aria-label={t("Fiche de l'ingrédient", "Ingredient card")} className="feuille" key={cle} onKeyDown={(e) => e.key === "Escape" && surFermer()}>
       <div className="poignee" {...tirer} />
       <div className="feuille__contenu">{children}</div>
     </div>
@@ -273,7 +271,7 @@ function Feuille({ children, surFermer, cle }: { children: React.ReactNode; surF
 }
 
 const Silhouettes = () => (
-  <div aria-label="Chargement" role="status" className="silhouettes">
+  <div aria-label={t("Chargement", "Loading")} role="status" className="silhouettes">
     {[0, 1, 2].map((i) => (
       <div key={i}>
         <i className="os" style={{ width: 76, height: 55 }} />
@@ -289,12 +287,12 @@ const Silhouettes = () => (
 export function Panne({ surEssai }: { surEssai: () => Promise<unknown> }) {
   return (
     <div className="panne">
-      <h1>Le plat n’arrive pas</h1>
-      <p>Le serveur se réveille parfois lentement, ou ta connexion est coupée. Réessaie dans quelques secondes.</p>
+      <h1>{t("Le plat n’arrive pas", "The dish is not arriving")}</h1>
+      <p>{t("Le serveur se réveille parfois lentement, ou ta connexion est coupée. Réessaie dans quelques secondes.", "The server can be slow to wake up, or your connection is down. Try again in a few seconds.")}</p>
       <Action
-        texte="Réessayer"
-        enCours="J’essaie"
-        fait="Le voilà"
+        texte={t("Réessayer", "Try again")}
+        enCours={t("J’essaie", "Trying")}
+        fait={t("Le voilà", "Here it is")}
         ton="plein"
         faire={async () => {
           await surEssai();

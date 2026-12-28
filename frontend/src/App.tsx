@@ -1,13 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Icone, type NomIcone } from "./composants/Icone";
+import { Langues } from "./composants/Langues";
+import { t, titrer, useLangue } from "./lib/langue";
 import { panier, usePanier } from "./lib/panier";
+import { TELEPHONE, useMedia } from "./lib/useMedia";
 import { Courses } from "./pages/Courses";
 import { Marche } from "./pages/Marche";
 import { Methode } from "./pages/Methode";
 import { Accueil, PagePlat } from "./pages/PagePlat";
 
 export function App() {
+  useLangue();
+  const petit = useMedia(TELEPHONE);
   const { pathname } = useLocation();
   const { plat } = usePanier();
   const [retours, setRetours] = useState(0);
@@ -19,35 +24,52 @@ export function App() {
   // Changer d'écran ramène en haut ; ouvrir une fiche, non
   useEffect(() => void scrollTo(0, 0), [ecran]);
 
+  useEffect(() => {
+    titrer(
+      t("Saf : cuisiner loin du pays", "Saf: cooking far from home"),
+      t("Saf : cuisiner un plat africain avec les courses d'ici. Quoi demander au marché turc, et par quoi remplacer ce qui manque.", "Saf: cook an African dish with what you can buy in Turkey. What to ask for at the market, and what to use when something is missing."),
+    );
+  });
+
   const liens: [string, NomIcone, string][] = [
-    [`/plat/${plat}`, "plat", "Plats"],
-    ["/courses", "courses", "Courses"],
-    [`/marche/${plat}`, "marche", "Marché"],
-    ["/methode", "methode", "Méthode"],
+    [`/plat/${plat}`, "plat", t("Plats", "Dishes")],
+    ["/courses", "courses", t("Courses", "Shopping")],
+    [`/marche/${plat}`, "marche", t("Marché", "Market")],
+    ["/methode", "methode", t("Méthode", "Method")],
   ];
+  // L'accueil repart de zéro : premier plat, fiche fermée, bol recadré, et les ingrédients retombent dedans
+  const nom = (
+    <Link
+      to="/plat/thieb"
+      className="nav__nom"
+      aria-label={t("Saf, retour à l'accueil", "Saf, back to the start")}
+      onClick={() => {
+        setRetours(retours + 1);
+        scrollTo({ top: 0, behavior: "smooth" });
+      }}
+    >
+      Saf
+    </Link>
+  );
   return (
     <div className={`site ecran-${ecran || "plat"}`}>
       <nav aria-label="Navigation" className="nav">
-        {/* L'accueil repart de zéro : premier plat, fiche fermée, bol recadré, et les ingrédients retombent dedans */}
-        <Link
-          to="/plat/thieb"
-          className="nav__nom"
-          aria-label="Saf, retour à l'accueil"
-          onClick={() => {
-            setRetours(retours + 1);
-            scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
-          Saf
-        </Link>
+        {!petit && nom}
         {liens.map(([vers, icone, texte]) => (
           <NavLink key={texte} to={vers} className={({ isActive }) => (isActive || vers.split("/")[1] === ecran ? "est-la" : "")}>
             <Icone nom={icone} taille={28} />
             {texte}
           </NavLink>
         ))}
+        {!petit && <Langues />}
       </nav>
       <main>
+        {petit && (
+          <div className="haut">
+            {nom}
+            <Langues />
+          </div>
+        )}
         <Routes>
           <Route path="/" element={<Accueil />} />
           <Route path="/plat/:id" element={<PagePlat key={retours} />} />

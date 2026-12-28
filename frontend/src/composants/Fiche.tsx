@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { aAcheter, type Choix, image, type Ligne } from "../lib/api";
+import { t } from "../lib/langue";
 import { panier, RIEN, usePanier } from "../lib/panier";
 import { Bascule } from "./Boutons";
 import { Icone } from "./Icone";
@@ -23,7 +24,7 @@ export function Fiche({ plat, pays, ligne: l, surRetour }: { plat: string; pays:
     <div className="fiche">
       <button type="button" className="lien-retour" onClick={surRetour}>
         <Icone nom="retour" taille={20} />
-        Retour au plat
+        {t("Retour au plat", "Back to the dish")}
       </button>
       <div className={`fiche__image ${r ? "est-remplace" : ""}`}>
         {r && (
@@ -42,36 +43,36 @@ export function Fiche({ plat, pays, ligne: l, surRetour }: { plat: string; pays:
       {l.statut === "introuvable" ? (
         <>
           <h2>{l.pays}</h2>
-          <p>Ce produit manque et rien de vendu ici ne joue vraiment son rôle. Fais le plat sans lui plutôt qu’avec un mauvais remplaçant.</p>
+          <p>{t("Ce produit manque et rien de vendu ici ne joue vraiment son rôle. Fais le plat sans lui plutôt qu’avec un mauvais remplaçant.", "This product is missing and nothing sold here really plays its part. Make the dish without it rather than with a poor substitute.")}</p>
         </>
       ) : (
         <>
           <div>
-            <p className="doux">{r ? `À la place de : ${l.pays}` : `Au pays : ${l.pays}${pays === "senegal" && l.wolof && l.wolof !== l.pays ? `, en wolof ${l.wolof}` : ""}`}</p>
+            <p className="doux">{r ? t(`À la place de : ${l.pays}`, `Instead of: ${l.pays}`) : `${t("Au pays :", "Back home:")} ${l.pays}${pays === "senegal" && l.wolof && l.wolof !== l.pays ? t(`, en wolof ${l.wolof}`, `, ${l.wolof} in Wolof`) : ""}`}</p>
             <h2 lang={r ? undefined : "tr"}>{r ? r.nom : l.ici!.turc}</h2>
           </div>
-          <p>{r ? r.explication : l.preuve ? "Rien ne change : c’est le même produit sous un autre nom." : "Rien ne change, demande-le simplement par son nom turc."}</p>
+          <p>{r ? r.explication : l.preuve ? t("Rien ne change : c’est le même produit sous un autre nom.", "Nothing changes: it is the same product under another name.") : t("Rien ne change, demande-le simplement par son nom turc.", "Nothing changes, just ask for it by its Turkish name.")}</p>
           {r && r.nouveaux_allergenes.length > 0 && (
             <p className="alerte">
               <Icone nom="allergene" />
               <span>
-                <strong>Allergène en plus :</strong> {r.nouveaux_allergenes.join(", ")}. Le plat d’origine n’en a pas à cet endroit, préviens ceux qui mangent.
+                <strong>{t("Allergène en plus :", "Added allergen:")}</strong> {r.nouveaux_allergenes.join(", ")}. {t("Le plat d’origine n’en a pas à cet endroit, préviens ceux qui mangent.", "The original dish does not have it here, so warn the people eating.")}
               </span>
             </p>
           )}
           <dl>
-            <dt>À demander</dt>
+            <dt>{t("À demander", "Ask for")}</dt>
             <dd lang="tr">{produits.map((p) => p.turc).join(", ")}</dd>
-            <dt>Quantité</dt>
+            <dt>{t("Quantité", "Amount")}</dt>
             <dd>{l.quantite}</dd>
-            <dt>Où</dt>
+            <dt>{t("Où", "Where")}</dt>
             <dd>
               {[...new Set(produits.map((p) => `${p.lieu.turc} (${p.lieu.nom})`))].join(", ")}
-              {produits.some((p) => p.rare) && ", pas partout"}
+              {produits.some((p) => p.rare) && t(", pas partout", ", not everywhere")}
             </dd>
             {(l.preuve || r) && (
               <>
-                <dt>Pourquoi</dt>
+                <dt>{t("Pourquoi", "Why")}</dt>
                 <dd>
                   {l.preuve ??
                     (r!.sources.length > 0 ? (
@@ -85,8 +86,8 @@ export function Fiche({ plat, pays, ligne: l, surRetour }: { plat: string; pays:
                       ))
                     ) : (
                       <>
-                        {r!.deja_vu > 1 && `Remplacement raconté ${r!.deja_vu} fois par des cuisiniers. `}
-                        <Link to="/methode">Comment Saf choisit</Link>
+                        {r!.deja_vu > 1 && t(`Remplacement raconté ${r!.deja_vu} fois par des cuisiniers. `, `Substitution reported ${r!.deja_vu} times by cooks. `)}
+                        <Link to="/methode">{t("Comment Saf choisit", "How Saf chooses")}</Link>
                       </>
                     ))}
                 </dd>
@@ -94,9 +95,9 @@ export function Fiche({ plat, pays, ligne: l, surRetour }: { plat: string; pays:
             )}
           </dl>
           <div className="fiche__actions">
-            <Bascule oui={tenu} avant="Mettre au panier" apres="Dans le panier" surChange={(oui) => panier.prendre(plat, ids, oui)} />
+            <Bascule oui={tenu} avant={t("Mettre au panier", "Add to basket")} apres={t("Dans le panier", "In the basket")} surChange={(oui) => panier.prendre(plat, ids, oui)} />
             <button type="button" className="bouton bouton-contour" onClick={() => aller(`/marche/${plat}?produit=${ids[0]}`)}>
-              Montrer au vendeur
+              {t("Montrer au vendeur", "Show the seller")}
             </button>
           </div>
         </>
@@ -104,14 +105,14 @@ export function Fiche({ plat, pays, ligne: l, surRetour }: { plat: string; pays:
 
       {l.autres.length > 0 && (
         <section>
-          <h3>Si le marché n’en a pas</h3>
+          <h3>{t("Si le marché n’en a pas", "If the market has none")}</h3>
           {l.autres.map((c) => (
             <button key={c.nom} type="button" className="autre" onClick={() => plutot(c)}>
               <img src={image(c.produits[0].id)} alt="" width={76} height={62} loading="lazy" />
               <span>
                 <strong>{c.nom}</strong>
                 {c.explication}
-                {c.nouveaux_allergenes.length > 0 && ` Allergène en plus : ${c.nouveaux_allergenes.join(", ")}.`}
+                {c.nouveaux_allergenes.length > 0 && ` ${t("Allergène en plus :", "Added allergen:")} ${c.nouveaux_allergenes.join(", ")}.`}
               </span>
             </button>
           ))}
@@ -119,7 +120,7 @@ export function Fiche({ plat, pays, ligne: l, surRetour }: { plat: string; pays:
       )}
       {l.ecartes.length > 0 && (
         <button type="button" className="bouton bouton-contour" onClick={() => panier.absent(plat, l.ecartes, false)}>
-          Revenir au premier choix
+          {t("Revenir au premier choix", "Back to the first choice")}
         </button>
       )}
     </div>

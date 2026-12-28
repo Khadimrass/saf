@@ -5,6 +5,7 @@ import { Icone } from "../composants/Icone";
 import { Menu } from "../composants/Menu";
 import { image } from "../lib/api";
 import { type Article, articles, DEPART, usePays, usePlat, usePlats, useRetire } from "../lib/donnees";
+import { t } from "../lib/langue";
 import { grandir } from "../lib/morph";
 import { panier, RIEN, usePanier } from "../lib/panier";
 import { Panne } from "./PagePlat";
@@ -33,12 +34,12 @@ export function Courses() {
     <div className="page-courses">
       <header>
         <h1 className="masque">
-          <span>Mes courses</span>
+          <span>{t("Mes courses", "My shopping")}</span>
         </h1>
-        <Menu titre="Quel plat ?" recherche="Tajine, Nigeria..." valeur={id} options={plats.map((p) => ({ valeur: p.id, nom: p.nom, detail: pays.find((x) => x.id === p.pays)?.nom, mots: p.local ?? "", image: `/img/plat-${p.id}.webp` }))} surChoix={panier.plat} className="bouton bouton-contour">
+        <Menu titre={t("Quel plat ?", "Which dish?")} recherche={t("Tajine, Nigeria...", "Tagine, Nigeria...")} valeur={id} options={plats.map((p) => ({ valeur: p.id, nom: p.nom, detail: pays.find((x) => x.id === p.pays)?.nom, mots: p.local ?? "", image: `/img/plat-${p.id}.webp` }))} surChoix={panier.plat} className="bouton bouton-contour">
           <img src={`/img/plat-${id}.webp`} alt="" width={55} height={41} />
           <span key={id} className="net">
-            {plat?.nom ?? "Ton plat"}
+            {plat?.nom ?? t("Ton plat", "Your dish")}
           </span>
           <Icone nom="bas" taille={20} />
         </Menu>
@@ -47,13 +48,13 @@ export function Courses() {
             <span key={faits} className="saute">
               {faits}
             </span>{" "}
-            sur {liste.length} dans le panier
+            {t(`sur ${liste.length} dans le panier`, `of ${liste.length} in the basket`)}
           </strong>
           <span className="doux">
-            Pour {personnes} personne{personnes > 1 ? "s" : ""}
+            {t(`Pour ${personnes} personne${personnes > 1 ? "s" : ""}`, `For ${personnes} ${personnes > 1 ? "people" : "person"}`)}
           </span>
         </p>
-        <div className="jauge" role="progressbar" aria-label="Courses faites" aria-valuenow={faits} aria-valuemin={0} aria-valuemax={liste.length}>
+        <div className="jauge" role="progressbar" aria-label={t("Courses faites", "Shopping done")} aria-valuenow={faits} aria-valuemin={0} aria-valuemax={liste.length}>
           <i style={{ transform: `scaleX(${liste.length ? faits / liste.length : 0})` }} />
         </div>
       </header>
@@ -70,19 +71,19 @@ export function Courses() {
               const tenu = tenus.includes(a.produit.id);
               return (
                 <div key={a.produit.id} className={`article ${tenu ? "est-tenu" : ""}`}>
-                  <button type="button" className="article__nom" onClick={(e) => montrer(a, e.currentTarget.querySelector("img"))} aria-label={`Montrer ${a.produit.turc} au vendeur`}>
+                  <button type="button" className="article__nom" onClick={(e) => montrer(a, e.currentTarget.querySelector("img"))} aria-label={t(`Montrer ${a.produit.turc} au vendeur`, `Show ${a.produit.turc} to the seller`)}>
                     <img src={image(a.produit.id)} alt="" width={76} height={62} loading="lazy" />
                     <span>
                       <strong lang="tr">{a.produit.turc}</strong>
                       <small>
-                        {a.pour ? `${a.produit.nom}, à la place de ${a.pour}` : a.produit.nom}
-                        {a.produit.rare && ", pas partout"}
+                        {a.pour ? t(`${a.produit.nom}, à la place de ${a.pour}`, `${a.produit.nom}, instead of ${a.pour}`) : a.produit.nom}
+                        {a.produit.rare && t(", pas partout", ", not everywhere")}
                       </small>
                     </span>
                     <span className="article__quantite">{a.quantite}</span>
                   </button>
                   <label className="case">
-                    <input type="checkbox" checked={tenu} onChange={() => panier.prendre(id, [a.produit.id], !tenu)} aria-label={`${a.produit.nom} dans le panier`} />
+                    <input type="checkbox" checked={tenu} onChange={() => panier.prendre(id, [a.produit.id], !tenu)} aria-label={t(`${a.produit.nom} dans le panier`, `${a.produit.nom} in the basket`)} />
                     <span>{tenu && <Coche taille={24} />}</span>
                   </label>
                 </div>
@@ -96,10 +97,10 @@ export function Courses() {
         <footer>
           {restant ? (
             <button type="button" className="bouton bouton-soleil grand" onClick={() => montrer(restant, null)}>
-              Montrer au vendeur
+              {t("Montrer au vendeur", "Show the seller")}
             </button>
           ) : (
-            <Bascule oui className="grand" avant="" apres="Tout est là, à la cuisine" surChange={() => aller(`/plat/${id}`)} />
+            <Bascule oui className="grand" avant="" apres={t("Tout est là, à la cuisine", "All here, off to the kitchen")} surChange={() => aller(`/plat/${id}`)} />
           )}
           {/* Vider se rattrape : le même bouton remet tout */}
           {faits > 0 ? (
@@ -111,12 +112,12 @@ export function Courses() {
                 panier.prendre(id, tenus, false);
               }}
             >
-              Tout décocher
+              {t("Tout décocher", "Untick everything")}
             </button>
           ) : (
             vide?.plat === id && (
               <button type="button" className="bouton bouton-contour" onClick={() => panier.prendre(id, vide.ids, true)}>
-                Tout remettre
+                {t("Tout remettre", "Put it all back")}
               </button>
             )
           )}

@@ -1,3 +1,5 @@
+import { langue, t } from "./langue";
+
 export type Lieu = { id: string; turc: string; nom: string };
 export type Produit = {
   id: string;
@@ -52,8 +54,8 @@ export type Methode = {
 };
 
 async function lire<T>(chemin: string): Promise<T> {
-  const r = await fetch(chemin);
-  if (!r.ok) throw new Error(r.status === 404 ? "Introuvable" : "Le serveur ne répond pas");
+  const r = await fetch(langue() === "en" ? `${chemin}${chemin.includes("?") ? "&" : "?"}langue=en` : chemin);
+  if (!r.ok) throw new Error(String(r.status));
   return r.json() as Promise<T>;
 }
 
@@ -66,5 +68,5 @@ export const lirePlat = (id: string, personnes: number, sans: string[]) => lire<
 /** Ce qu'il faut acheter pour une ligne : le produit lui-même, son remplaçant, ou les deux du duo. */
 export const aAcheter = (l: Ligne): Produit[] => (l.ici ? [l.ici] : (l.remplacant?.produits ?? []));
 /** Le nom affiché : ce qu'on dit ici, en turc si c'est le même produit, en français si c'est un remplaçant. */
-export const nomIci = (l: Ligne): string => l.ici?.turc ?? l.remplacant?.nom ?? "introuvable";
+export const nomIci = (l: Ligne): string => l.ici?.turc ?? l.remplacant?.nom ?? t("introuvable", "not available");
 export const image = (id: string) => `/img/${id}.webp`;

@@ -186,6 +186,64 @@ main {
   background: var(--blanc);
   color: var(--bissap);
 }
+/* FR | EN : la pastille glisse vers la langue choisie */
+.langues {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2px;
+  border: 2px solid currentColor;
+  border-radius: 13px;
+}
+.langues::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc(50% - 2px);
+  border-radius: 8px;
+  background: var(--bissap);
+  transition: transform 280ms var(--rebond);
+}
+.langues.est-en::before {
+  transform: translateX(100%);
+}
+.langues button {
+  position: relative;
+  min-width: 38px;
+  height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  transition: color 180ms;
+}
+.langues [aria-pressed="true"] {
+  color: var(--blanc);
+}
+.nav .langues {
+  margin-top: auto;
+}
+.nav .langues::before {
+  background: var(--blanc);
+}
+.nav .langues [aria-pressed="true"] {
+  color: var(--bissap);
+}
+.haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 13px 0;
+  color: var(--bissap);
+}
+.haut .nav__nom {
+  color: inherit;
+  font: 800 28px/44px var(--titre);
+  text-decoration: none;
+}
+.haut .langues button {
+  min-width: 44px;
+  height: 40px;
+}
 .nav a:focus-visible {
   outline-color: var(--soleil);
 }
@@ -1746,6 +1804,9 @@ main {
   }
   .fiche__ici img {
     width: 128px;
+  }
+  .fiche__ici img:not(:only-child) {
+    width: 88px;
   }
 
   .page-courses,

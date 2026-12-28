@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Region } from "../lib/api";
+import { langue, t } from "../lib/langue";
 import { useAvance, usePays, usePlats } from "../lib/donnees";
 import { Drapeau, drapeau } from "./Drapeau";
 import { Icone } from "./Icone";
@@ -58,12 +59,12 @@ function Defile({ choisi, className, nom, children }: { choisi: string; classNam
         {children}
       </div>
       {reste.avant && (
-        <button type="button" className="defile__bouton est-avant" aria-label={`${nom} : reculer`} onClick={() => pousser(-1)}>
+        <button type="button" className="defile__bouton est-avant" aria-label={t(`${nom} : reculer`, `${nom}: back`)} onClick={() => pousser(-1)}>
           <Icone nom="retour" taille={20} />
         </button>
       )}
       {reste.apres && (
-        <button type="button" className="defile__bouton est-apres" aria-label={`${nom} : avancer`} onClick={() => pousser(1)}>
+        <button type="button" className="defile__bouton est-apres" aria-label={t(`${nom} : avancer`, `${nom}: forward`)} onClick={() => pousser(1)}>
           <Icone nom="fleche" taille={20} />
         </button>
       )}
@@ -71,7 +72,7 @@ function Defile({ choisi, className, nom, children }: { choisi: string; classNam
   );
 }
 
-const REGIONS: Record<Region, string> = { ouest: "Afrique de l’Ouest", nord: "Afrique du Nord", centre: "Afrique centrale", est: "Afrique de l’Est", australe: "Afrique australe" };
+const nomRegion = (r: Region) => ({ ouest: t("Afrique de l’Ouest", "West Africa"), nord: t("Afrique du Nord", "North Africa"), centre: t("Afrique centrale", "Central Africa"), est: t("Afrique de l’Est", "East Africa"), australe: t("Afrique australe", "Southern Africa") })[r];
 
 /**
  * Les pays d'une région, puis les plats du pays choisi. Toucher un pays ouvre tout de suite son premier plat.
@@ -83,6 +84,7 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
   const ici = plats?.find((p) => p.id === actuel)?.pays ?? pays?.[0]?.id ?? "";
   const rang = pays?.findIndex((p) => p.id === ici) ?? 0;
   const [sens, setSens] = useState(1);
+  const l = langue();
   useAvance(plats ? ici : "");
   const options = useMemo(
     () =>
@@ -91,18 +93,18 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
         return {
           valeur: p.id,
           nom: p.nom,
-          detail: siens.length > 2 ? `${siens[0].nom} et ${siens.length - 1} autres plats` : siens.map((x) => x.nom).join(", "),
+          detail: siens.length > 2 ? t(`${siens[0].nom} et ${siens.length - 1} autres plats`, `${siens[0].nom} and ${siens.length - 1} other dishes`) : siens.map((x) => x.nom).join(", "),
           mots: siens.map((x) => `${x.nom} ${x.local ?? ""}`).join(" "),
-          groupe: REGIONS[p.region],
+          groupe: nomRegion(p.region),
           image: drapeau(p.drapeau),
         };
       }),
-    [pays, plats],
+    [pays, plats, l],
   );
 
   if (!pays || !plats)
     return (
-      <section aria-label="Chargement des plats" className="menu-plats">
+      <section aria-label={t("Chargement des plats", "Loading dishes")} className="menu-plats">
         <div className="plats">
           {Array.from({ length: 6 }, (_, i) => (
             <i key={i} className="os" />
@@ -117,13 +119,13 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
     surChoix(plats.find((x) => x.pays === id)!.id);
   };
   return (
-    <section aria-label="Les plats par pays" className="menu-plats">
+    <section aria-label={t("Les plats par pays", "Dishes by country")} className="menu-plats">
       <div className="menu-plats__pays">
-        <Menu titre="Quel pays ?" recherche="Ghana, tajine..." valeur={ici} options={options} surChoix={choisir} versLeHaut className="bouton bouton-soleil">
+        <Menu titre={t("Quel pays ?", "Which country?")} recherche={t("Ghana, tajine...", "Ghana, tagine...")} valeur={ici} options={options} surChoix={choisir} versLeHaut className="bouton bouton-soleil">
           <Icone nom="monde" taille={20} />
-          {pays.length} pays
+          {pays.length} {t("pays", "countries")}
         </Menu>
-        <Defile key={region} choisi={ici} className="pays" nom={region ? REGIONS[region] : "Pays"}>
+        <Defile key={region} choisi={ici} className="pays" nom={region ? nomRegion(region) : t("Pays", "Countries")}>
           {pays
             .filter((p) => p.region === region)
             .map((p) => (
@@ -135,7 +137,7 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
         </Defile>
       </div>
       <div key={ici} className="arrive" style={{ "--sens": sens } as React.CSSProperties}>
-        <Defile choisi={actuel} className="plats" nom={`Plats, ${pays[rang]?.nom ?? ""}`}>
+        <Defile choisi={actuel} className="plats" nom={`${t("Plats", "Dishes")}, ${pays[rang]?.nom ?? ""}`}>
           {plats
             .filter((p) => p.pays === ici)
             .map((p) => (

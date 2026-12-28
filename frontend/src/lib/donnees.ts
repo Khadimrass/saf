@@ -1,11 +1,12 @@
 import { keepPreviousData, queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { aAcheter, lireIngredients, lirePays, lirePlat, lirePlats, type Plat, type Produit } from "./api";
+import { langue, t } from "./langue";
 import { RIEN, usePanier } from "./panier";
 
-export const usePays = () => useQuery({ queryKey: ["pays"], queryFn: lirePays });
-export const usePlats = () => useQuery({ queryKey: ["plats"], queryFn: lirePlats });
-export const useIngredients = () => useQuery({ queryKey: ["ingredients"], queryFn: lireIngredients });
+export const usePays = () => useQuery({ queryKey: ["pays", langue()], queryFn: lirePays, placeholderData: keepPreviousData });
+export const usePlats = () => useQuery({ queryKey: ["plats", langue()], queryFn: lirePlats, placeholderData: keepPreviousData });
+export const useIngredients = () => useQuery({ queryKey: ["ingredients", langue()], queryFn: lireIngredients, placeholderData: keepPreviousData });
 
 /**
  * Sans réseau au fond du magasin, on peut quand même dire « il n'y en a pas » :
@@ -28,7 +29,7 @@ export function retirer(p: Plat, manque: string[]): Plat {
 
 const demander = (id: string, personnes: number, manque: string[]) =>
   queryOptions({
-    queryKey: ["plat", id, personnes, manque],
+    queryKey: ["plat", id, personnes, manque, langue()],
     queryFn: async () => {
       try {
         return await lirePlat(id, personnes, manque);
@@ -44,9 +45,10 @@ export function usePrevoir(id: string, manque: string[] | null) {
   const { personnes } = usePanier();
   const client = useQueryClient();
   const cle = manque?.join();
+  const l = langue();
   useEffect(() => {
     if (cle) void client.prefetchQuery(demander(id, personnes, cle.split(",")));
-  }, [client, id, personnes, cle]);
+  }, [client, id, personnes, cle, l]);
 }
 
 /** Le premier plat, celui sur lequel le site s'ouvre. */
@@ -66,16 +68,17 @@ export function useAvance(pays: string) {
   const { data: tous } = usePays();
   const { personnes, sans } = usePanier();
   const client = useQueryClient();
+  const l = langue();
   useEffect(() => {
     if (!plats || !tous || !pays) return;
     const region = tous.find((p) => p.id === pays)?.region;
     const voisins = new Set(tous.filter((p) => p.region === region).map((p) => p.id));
     const voulus = plats.filter((p, i) => p.pays === pays || (voisins.has(p.pays) && plats[i - 1]?.pays !== p.pays));
-    const t = setTimeout(() => {
+    const minuteur = setTimeout(() => {
       for (const p of voulus) void client.prefetchQuery(demander(p.id, personnes, sans[p.id] ?? RIEN));
     }, 400); // après le plat demandé, qui passe d'abord
-    return () => clearTimeout(t);
-  }, [client, plats, tous, pays, personnes, sans]);
+    return () => clearTimeout(minuteur);
+  }, [client, plats, tous, pays, personnes, sans, l]);
 }
 
 /** Le plat pour le nombre de personnes choisi, sans les produits que le marché n'avait pas. */
@@ -96,7 +99,7 @@ export function articles(p: Plat): Article[] {
   for (const l of p.ingredients) {
     for (const [i, produit] of aAcheter(l).entries()) {
       if (vus.has(produit.id)) continue;
-      const quantite = l.remplacant ? (l.remplacant.produits.length > 1 ? (i === 0 ? l.remplacant.quantite.split(",")[0] : "un peu") : l.quantite.startsWith("peu") ? "un peu" : l.quantite) : l.quantite;
+      const quantite = l.remplacant ? (l.remplacant.produits.length > 1 ? (i === 0 ? l.remplacant.quantite.split(",")[0] : t("un peu", "a little")) : /^(peu|little)/.test(l.quantite) ? t("un peu", "a little") : l.quantite) : l.quantite;
       vus.set(produit.id, { produit, quantite, pour: l.remplacant ? l.pays : null, ligne: l.id });
     }
   }
