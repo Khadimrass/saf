@@ -2,7 +2,8 @@
  {
   "id": "thieb",
   "nom": "Thiéboudienne",
-  "wolof": "Ceebu jën",
+  "pays": "senegal",
+  "local": "Ceebu jën",
   "minutes": 120,
   "ingredients": [
    {
@@ -168,7 +169,8 @@
  {
   "id": "yassa",
   "nom": "Yassa au poulet",
-  "wolof": "Yaasa ginaar",
+  "pays": "senegal",
+  "local": "Yaasa ginaar",
   "minutes": 90,
   "ingredients": [
    {
@@ -289,7 +291,8 @@
  {
   "id": "mafe",
   "nom": "Mafé",
-  "wolof": "Maafe",
+  "pays": "senegal",
+  "local": "Maafe",
   "minutes": 100,
   "ingredients": [
    {
@@ -416,7 +419,8 @@
  {
   "id": "kandja",
   "nom": "Soupou kandja",
-  "wolof": "Suppu kànja",
+  "pays": "senegal",
+  "local": "Suppu kànja",
   "minutes": 80,
   "ingredients": [
    {
@@ -524,7 +528,8 @@
  {
   "id": "thiakry",
   "nom": "Thiakry",
-  "wolof": "Cakri",
+  "pays": "senegal",
+  "local": "Cakri",
   "minutes": 40,
   "ingredients": [
    {
@@ -596,7 +601,8 @@
  {
   "id": "bissap",
   "nom": "Jus de bissap",
-  "wolof": "Ndoxu bisaab",
+  "pays": "senegal",
+  "local": "Ndoxu bisaab",
   "minutes": 30,
   "ingredients": [
    {
@@ -649,6 +655,2464 @@
     "texte": "Filtre, sucre pendant que c’est chaud et sers très froid.",
     "ingredients": [
      "sucre"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "yapp",
+  "nom": "Thiébou yapp",
+  "pays": "senegal",
+  "local": "Ceebu yàpp",
+  "minutes": 110,
+  "ingredients": [
+   {
+    "ids": [
+     "agneau"
+    ],
+    "quantite": 175.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "riz_brise"
+    ],
+    "quantite": 100.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "moutarde"
+    ],
+    "quantite": 0.5,
+    "unite": "c. à soupe"
+   },
+   {
+    "ids": [
+     "carotte"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "laurier"
+    ],
+    "quantite": 0.5,
+    "unite": "feuille"
+   },
+   {
+    "ids": [
+     "poivre"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "vinaigre"
+    ],
+    "quantite": 0.5,
+    "unite": "c. à soupe"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 25.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Frotte la viande avec la moitié de l’ail, le poivre et la moutarde, puis fais-la bien dorer dans l’huile.",
+    "ingredients": [
+     "agneau",
+     "moutarde",
+     "poivre"
+    ]
+   },
+   {
+    "texte": "Ajoute les oignons et le reste d’ail. Laisse-les brunir : c’est eux qui colorent le riz.",
+    "ingredients": [
+     "oignon",
+     "ail"
+    ]
+   },
+   {
+    "texte": "Mouille à hauteur, ajoute le laurier, la carotte et le piment entier. Laisse mijoter une heure.",
+    "ingredients": [
+     "laurier",
+     "carotte",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Retire la viande et la carotte, ajoute le vinaigre, puis cuis le riz dans ce bouillon, couvert, à feu doux.",
+    "ingredients": [
+     "riz_brise",
+     "vinaigre"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "domoda",
+  "nom": "Domoda",
+  "pays": "senegal",
+  "local": "Domodaa",
+  "minutes": 95,
+  "ingredients": [
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 175.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "farine"
+    ],
+    "quantite": 10.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "concentre_tomate"
+    ],
+    "quantite": 30.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "carotte"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "patate_douce"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "citron"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "laurier"
+    ],
+    "quantite": 0.5,
+    "unite": "feuille"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 15.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "riz_brise"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais dorer la viande dans l’huile, puis ajoute l’oignon, l’ail et le concentré de tomate.",
+    "ingredients": [
+     "boeuf",
+     "oignon",
+     "concentre_tomate"
+    ]
+   },
+   {
+    "texte": "Mouille largement, ajoute le laurier et les légumes, et laisse cuire à couvert.",
+    "ingredients": [
+     "laurier",
+     "carotte",
+     "patate_douce"
+    ]
+   },
+   {
+    "texte": "Délaye la farine dans un bol d’eau froide, verse-la en remuant : la sauce devient lisse et épaisse.",
+    "ingredients": [
+     "farine"
+    ]
+   },
+   {
+    "texte": "Ajoute le piment entier, puis le jus de citron en fin de cuisson. Sers avec le riz.",
+    "ingredients": [
+     "kaani",
+     "citron",
+     "riz_brise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kaldu",
+  "nom": "Kaldou",
+  "pays": "senegal",
+  "local": "Kaldu",
+  "minutes": 45,
+  "ingredients": [
+   {
+    "ids": [
+     "thiof"
+    ],
+    "quantite": 225.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oseille_guinee"
+    ],
+    "quantite": 40.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "citron"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "gombo"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 10.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "riz_brise"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais revenir l’oignon dans l’huile, pose le poisson dessus sans le frire, puis couvre d’eau salée.",
+    "ingredients": [
+     "thiof",
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Laisse frémir un quart d’heure avec les gombos et le piment entier. Le bouillon doit rester clair.",
+    "ingredients": [
+     "gombo",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Fais cuire {oseille_guinee} à part, puis écrase-les en purée : c’est le bëgëj.",
+    "ingredients": [
+     "oseille_guinee"
+    ]
+   },
+   {
+    "texte": "Ajoute le jus de citron hors du feu. Sers avec le riz blanc et la purée acide.",
+    "ingredients": [
+     "citron",
+     "riz_brise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ngalakh",
+  "nom": "Ngalakh",
+  "pays": "senegal",
+  "local": "Ngalax",
+  "minutes": 60,
+  "ingredients": [
+   {
+    "ids": [
+     "semoule_mil"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "pate_arachide"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "bouye"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "sucre"
+    ],
+    "quantite": 35.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "raisins_secs"
+    ],
+    "quantite": 8.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "muscade"
+    ],
+    "quantite": 0.25,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "vanille"
+    ],
+    "quantite": 0.5,
+    "unite": "sachet"
+   },
+   {
+    "ids": [
+     "fleur_oranger"
+    ],
+    "quantite": 0.5,
+    "unite": "c. à soupe"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Cuis {semoule_mil} à la vapeur ou à l’eau, égrène et laisse refroidir.",
+    "ingredients": [
+     "semoule_mil"
+    ]
+   },
+   {
+    "texte": "Délaye {bouye} dans de l’eau tiède, filtre, puis ajoute la pâte d’arachide en fouettant.",
+    "ingredients": [
+     "bouye",
+     "pate_arachide"
+    ]
+   },
+   {
+    "texte": "Sucre, puis parfume avec la vanille, la muscade et la fleur d’oranger.",
+    "ingredients": [
+     "sucre",
+     "vanille",
+     "muscade",
+     "fleur_oranger"
+    ]
+   },
+   {
+    "texte": "Mélange avec les grains, ajoute les raisins et sers frais.",
+    "ingredients": [
+     "raisins_secs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tajine",
+  "nom": "Tajine de poulet",
+  "pays": "maroc",
+  "local": "Djaj mqalli",
+  "minutes": 90,
+  "ingredients": [
+   {
+    "ids": [
+     "poulet"
+    ],
+    "quantite": 250.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "citron_confit"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "olives"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre_poudre"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "curcuma"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "safran"
+    ],
+    "quantite": 0.25,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "coriandre"
+    ],
+    "quantite": 0.15,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "persil"
+    ],
+    "quantite": 0.15,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "smen"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "huile_olive"
+    ],
+    "quantite": 15.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Mélange l’ail, le gingembre, le curcuma, le safran, l’huile et les herbes hachées. Frotte le poulet avec.",
+    "ingredients": [
+     "ail",
+     "gingembre_poudre",
+     "curcuma",
+     "safran"
+    ]
+   },
+   {
+    "texte": "Mets {smen} et les oignons au fond du plat, le poulet dessus, et fais dorer doucement.",
+    "ingredients": [
+     "smen",
+     "oignon",
+     "poulet"
+    ]
+   },
+   {
+    "texte": "Ajoute un verre d’eau, couvre et laisse mijoter une heure à feu très doux.",
+    "ingredients": [
+     "poulet"
+    ]
+   },
+   {
+    "texte": "Ajoute {citron_confit} et les olives, puis laisse réduire la sauce sans couvercle.",
+    "ingredients": [
+     "citron_confit",
+     "olives"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "couscous",
+  "nom": "Couscous aux sept légumes",
+  "pays": "maroc",
+  "local": "Seksu",
+  "minutes": 120,
+  "ingredients": [
+   {
+    "ids": [
+     "couscous"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "agneau"
+    ],
+    "quantite": 150.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "carotte"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "navet"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "courgette"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "chou"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "potiron"
+    ],
+    "quantite": 70.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "aubergine"
+    ],
+    "quantite": 40.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "pois_chiches"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ras_el_hanout"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "curcuma"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "smen"
+    ],
+    "quantite": 8.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "coriandre"
+    ],
+    "quantite": 0.1,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "huile_olive"
+    ],
+    "quantite": 10.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais tremper les pois chiches la veille. Fais revenir la viande avec l’oignon, la tomate, le curcuma et {ras_el_hanout}.",
+    "ingredients": [
+     "pois_chiches",
+     "agneau",
+     "ras_el_hanout"
+    ]
+   },
+   {
+    "texte": "Couvre d’eau, ajoute les pois chiches et la coriandre en bouquet, et laisse cuire trois quarts d’heure.",
+    "ingredients": [
+     "pois_chiches",
+     "coriandre"
+    ]
+   },
+   {
+    "texte": "Ajoute les légumes durs, carotte, navet et chou, puis les tendres : courgette, aubergine et courge.",
+    "ingredients": [
+     "carotte",
+     "navet",
+     "chou",
+     "courgette",
+     "potiron"
+    ]
+   },
+   {
+    "texte": "Mouille la semoule, passe-la à la vapeur au-dessus du bouillon, égrène-la avec {smen} et recommence une fois.",
+    "ingredients": [
+     "couscous",
+     "smen"
+    ]
+   },
+   {
+    "texte": "Dresse la semoule en dôme, la viande au milieu, les légumes autour, et arrose de bouillon.",
+    "ingredients": [
+     "couscous",
+     "agneau"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "harira",
+  "nom": "Harira",
+  "pays": "maroc",
+  "local": "Hrira",
+  "minutes": 90,
+  "ingredients": [
+   {
+    "ids": [
+     "agneau"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "lentilles"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "pois_chiches"
+    ],
+    "quantite": 25.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 1.0,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "concentre_tomate"
+    ],
+    "quantite": 12.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "celeri"
+    ],
+    "quantite": 15.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "coriandre"
+    ],
+    "quantite": 0.15,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "persil"
+    ],
+    "quantite": 0.15,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "farine"
+    ],
+    "quantite": 10.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "vermicelles"
+    ],
+    "quantite": 8.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "gingembre_poudre"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "curcuma"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "poivre"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "citron"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "smen"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais tremper les pois chiches la veille. Fais revenir la viande avec {smen}, l’oignon, le céleri et les épices.",
+    "ingredients": [
+     "agneau",
+     "smen",
+     "celeri"
+    ]
+   },
+   {
+    "texte": "Ajoute les tomates mixées, les pois chiches et les lentilles, couvre d’eau et laisse cuire une heure.",
+    "ingredients": [
+     "tomate",
+     "pois_chiches",
+     "lentilles"
+    ]
+   },
+   {
+    "texte": "Délaye la farine et le concentré de tomate dans de l’eau froide, puis verse en filet sans cesser de remuer.",
+    "ingredients": [
+     "farine",
+     "concentre_tomate"
+    ]
+   },
+   {
+    "texte": "Ajoute les vermicelles, la coriandre et le persil. Cinq minutes suffisent. Sers avec du citron.",
+    "ingredients": [
+     "vermicelles",
+     "coriandre",
+     "citron"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "the",
+  "nom": "Thé à la menthe",
+  "pays": "maroc",
+  "local": "Atay b naanaa",
+  "minutes": 15,
+  "ingredients": [
+   {
+    "ids": [
+     "the_vert"
+    ],
+    "quantite": 3.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "menthe"
+    ],
+    "quantite": 0.25,
+    "unite": "botte"
+   },
+   {
+    "ids": [
+     "sucre"
+    ],
+    "quantite": 18.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Rince le thé avec un peu d’eau bouillante, agite et jette cette eau : elle emporte l’amertume.",
+    "ingredients": [
+     "the_vert"
+    ]
+   },
+   {
+    "texte": "Couvre d’eau bouillante et laisse infuser trois minutes.",
+    "ingredients": [
+     "the_vert"
+    ]
+   },
+   {
+    "texte": "Ajoute la menthe et le sucre, remets à frémir, puis verse de haut pour faire la mousse.",
+    "ingredients": [
+     "menthe",
+     "sucre"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "attieke",
+  "nom": "Attiéké poisson",
+  "pays": "ivoire",
+  "local": null,
+  "minutes": 35,
+  "ingredients": [
+   {
+    "ids": [
+     "attieke"
+    ],
+    "quantite": 150.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "thon"
+    ],
+    "quantite": 180.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "farine"
+    ],
+    "quantite": 10.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "concombre"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "citron"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 40.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Sale le poisson, passe-le dans la farine et fais-le frire jusqu’à ce qu’il soit bien doré.",
+    "ingredients": [
+     "thon",
+     "farine",
+     "huile"
+    ]
+   },
+   {
+    "texte": "Réchauffe {attieke} à la vapeur, puis égrène à la fourchette avec un peu d’huile de friture.",
+    "ingredients": [
+     "attieke",
+     "huile"
+    ]
+   },
+   {
+    "texte": "Coupe l’oignon, la tomate, le concombre et le piment en petits dés, avec un peu de citron.",
+    "ingredients": [
+     "oignon",
+     "tomate",
+     "concombre",
+     "kaani",
+     "citron"
+    ]
+   },
+   {
+    "texte": "Sers le poisson sur les grains, la salade par-dessus.",
+    "ingredients": [
+     "attieke",
+     "thon"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "alloco",
+  "nom": "Alloco",
+  "pays": "ivoire",
+  "local": null,
+  "minutes": 30,
+  "ingredients": [
+   {
+    "ids": [
+     "plantain"
+    ],
+    "quantite": 300.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oeuf"
+    ],
+    "quantite": 1.0,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 0.5,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 60.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Choisis des bananes bien mûres, à la peau tachée de noir. Coupe-les en rondelles épaisses et sale-les.",
+    "ingredients": [
+     "plantain"
+    ]
+   },
+   {
+    "texte": "Fais-les frire dans l’huile chaude jusqu’à ce qu’elles soient brunes et fondantes, puis égoutte.",
+    "ingredients": [
+     "plantain",
+     "huile"
+    ]
+   },
+   {
+    "texte": "Fais revenir l’oignon, l’ail, la tomate et le piment jusqu’à ce que la sauce épaississe.",
+    "ingredients": [
+     "oignon",
+     "tomate",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Sers avec des œufs durs et la sauce à côté.",
+    "ingredients": [
+     "oeuf"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kedjenou",
+  "nom": "Kedjenou de poulet",
+  "pays": "ivoire",
+  "local": null,
+  "minutes": 80,
+  "ingredients": [
+   {
+    "ids": [
+     "poulet"
+    ],
+    "quantite": 300.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "aubergine"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 1.0,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "thym"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "laurier"
+    ],
+    "quantite": 0.5,
+    "unite": "feuille"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "attieke"
+    ],
+    "quantite": 120.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Mets tout dans la cocotte : le poulet, les légumes en morceaux, l’ail, le gingembre, les herbes et le piment.",
+    "ingredients": [
+     "poulet",
+     "aubergine",
+     "tomate",
+     "gingembre"
+    ]
+   },
+   {
+    "texte": "Ferme bien, sans ajouter d’eau ni d’huile : la viande cuit dans le jus des légumes.",
+    "ingredients": [
+     "tomate",
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Laisse une heure à feu doux et secoue la cocotte sans l’ouvrir. C’est ce geste qui donne son nom au plat.",
+    "ingredients": [
+     "poulet"
+    ]
+   },
+   {
+    "texte": "Sers avec {attieke}.",
+    "ingredients": [
+     "attieke"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ndole",
+  "nom": "Ndolé",
+  "pays": "cameroun",
+  "local": null,
+  "minutes": 100,
+  "ingredients": [
+   {
+    "ids": [
+     "ndole"
+    ],
+    "quantite": 120.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "arachides"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 120.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "crevettes"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "crevettes_sechees"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.5,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 35.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "plantain"
+    ],
+    "quantite": 200.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Cuis la viande dans de l’eau salée avec la moitié de l’oignon.",
+    "ingredients": [
+     "boeuf",
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Fais bouillir les arachides dix minutes, puis mixe-les avec l’ail, le gingembre et le reste d’oignon.",
+    "ingredients": [
+     "arachides",
+     "ail",
+     "gingembre"
+    ]
+   },
+   {
+    "texte": "Lave et blanchis {ndole}, puis presse pour enlever l’eau.",
+    "ingredients": [
+     "ndole"
+    ]
+   },
+   {
+    "texte": "Verse la pâte d’arachide dans le bouillon, ajoute les crevettes séchées, puis les feuilles. Remue dix minutes.",
+    "ingredients": [
+     "arachides",
+     "crevettes_sechees",
+     "ndole"
+    ]
+   },
+   {
+    "texte": "Fais sauter les crevettes fraîches dans l’huile, verse-les dessus et sers avec le plantain.",
+    "ingredients": [
+     "crevettes",
+     "huile",
+     "plantain"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "poulet_dg",
+  "nom": "Poulet DG",
+  "pays": "cameroun",
+  "local": null,
+  "minutes": 75,
+  "ingredients": [
+   {
+    "ids": [
+     "poulet"
+    ],
+    "quantite": 250.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "plantain"
+    ],
+    "quantite": 200.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "carotte"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "haricots_verts"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "poivron"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "poivre"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 40.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais dorer le poulet avec l’ail, le gingembre et le poivre.",
+    "ingredients": [
+     "poulet",
+     "ail",
+     "gingembre",
+     "poivre"
+    ]
+   },
+   {
+    "texte": "Coupe le plantain en rondelles et fais-le frire à part.",
+    "ingredients": [
+     "plantain",
+     "huile"
+    ]
+   },
+   {
+    "texte": "Fais fondre l’oignon et la tomate, remets le poulet avec un verre d’eau et laisse mijoter.",
+    "ingredients": [
+     "oignon",
+     "tomate",
+     "poulet"
+    ]
+   },
+   {
+    "texte": "Ajoute la carotte, les haricots verts et le poivron : ils doivent rester un peu croquants.",
+    "ingredients": [
+     "carotte",
+     "haricots_verts",
+     "poivron"
+    ]
+   },
+   {
+    "texte": "Mélange doucement avec le plantain frit et sers aussitôt.",
+    "ingredients": [
+     "plantain"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "koki",
+  "nom": "Koki",
+  "pays": "cameroun",
+  "local": null,
+  "minutes": 100,
+  "ingredients": [
+   {
+    "ids": [
+     "niebe"
+    ],
+    "quantite": 125.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "huile_palme"
+    ],
+    "quantite": 60.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "plantain"
+    ],
+    "quantite": 200.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais tremper le niébé une nuit, frotte-le pour enlever les peaux, puis mixe-le avec un peu d’eau.",
+    "ingredients": [
+     "niebe"
+    ]
+   },
+   {
+    "texte": "Bats la pâte plusieurs minutes pour y faire entrer de l’air : c’est ce qui rend le koki léger.",
+    "ingredients": [
+     "niebe"
+    ]
+   },
+   {
+    "texte": "Incorpore {huile_palme} tiède, le piment haché et du sel.",
+    "ingredients": [
+     "huile_palme",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Enferme la pâte dans des feuilles de bananier, ou du papier cuisson, et cuis une heure à la vapeur.",
+    "ingredients": [
+     "niebe"
+    ]
+   },
+   {
+    "texte": "Sers avec du plantain bouilli.",
+    "ingredients": [
+     "plantain"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jollof",
+  "nom": "Jollof rice",
+  "pays": "nigeria",
+  "local": null,
+  "minutes": 70,
+  "ingredients": [
+   {
+    "ids": [
+     "riz_long"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 1.0,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "poivron"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "concentre_tomate"
+    ],
+    "quantite": 20.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 3.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "curry"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "thym"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "laurier"
+    ],
+    "quantite": 0.5,
+    "unite": "feuille"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 25.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "poulet"
+    ],
+    "quantite": 150.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Mixe les tomates, le poivron, le piment, l’ail et le gingembre.",
+    "ingredients": [
+     "tomate",
+     "poivron",
+     "kaani"
+    ]
+   },
+   {
+    "texte": "Fais frire l’oignon et le concentré de tomate dans l’huile, puis ajoute la purée et laisse réduire.",
+    "ingredients": [
+     "oignon",
+     "concentre_tomate",
+     "huile"
+    ]
+   },
+   {
+    "texte": "Ajoute le curry, le thym et le laurier, puis le riz rincé et juste assez de bouillon.",
+    "ingredients": [
+     "curry",
+     "thym",
+     "laurier",
+     "riz_long"
+    ]
+   },
+   {
+    "texte": "Couvre bien et cuis à feu très doux. Laisse accrocher un peu le fond pour le goût fumé.",
+    "ingredients": [
+     "riz_long"
+    ]
+   },
+   {
+    "texte": "Sers avec le poulet grillé.",
+    "ingredients": [
+     "poulet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "egusi",
+  "nom": "Soupe d’égousi",
+  "pays": "nigeria",
+  "local": "Egusi soup",
+  "minutes": 80,
+  "ingredients": [
+   {
+    "ids": [
+     "egusi"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "huile_palme"
+    ],
+    "quantite": 40.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 150.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "epinards"
+    ],
+    "quantite": 100.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "crevettes_sechees"
+    ],
+    "quantite": 8.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "netetou"
+    ],
+    "quantite": 4.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "kaani"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "igname"
+    ],
+    "quantite": 200.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Cuis la viande dans de l’eau salée et garde le bouillon.",
+    "ingredients": [
+     "boeuf"
+    ]
+   },
+   {
+    "texte": "Fais chauffer {huile_palme}, puis fais-y revenir l’oignon et le piment mixés avec {netetou}.",
+    "ingredients": [
+     "huile_palme",
+     "oignon",
+     "kaani",
+     "netetou"
+    ]
+   },
+   {
+    "texte": "Mélange {egusi} avec un peu d’eau, dépose la pâte par cuillerées et laisse prendre sans remuer.",
+    "ingredients": [
+     "egusi"
+    ]
+   },
+   {
+    "texte": "Ajoute le bouillon, la viande et les crevettes séchées. Laisse mijoter vingt minutes.",
+    "ingredients": [
+     "boeuf",
+     "crevettes_sechees"
+    ]
+   },
+   {
+    "texte": "Ajoute les épinards à la fin. Sers avec {igname}, bouillis puis pilés.",
+    "ingredients": [
+     "epinards",
+     "igname"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "suya",
+  "nom": "Suya",
+  "pays": "nigeria",
+  "local": null,
+  "minutes": 40,
+  "ingredients": [
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 200.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "arachides"
+    ],
+    "quantite": 35.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "gingembre_poudre"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "paprika"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "piment_poudre"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 10.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais griller les arachides à sec, puis pile-les avec le gingembre, le paprika et le piment : c’est le yaji.",
+    "ingredients": [
+     "arachides",
+     "gingembre_poudre",
+     "paprika",
+     "piment_poudre"
+    ]
+   },
+   {
+    "texte": "Coupe la viande en lamelles très fines, enrobe-la d’huile puis de yaji et enfile-la sur des brochettes.",
+    "ingredients": [
+     "boeuf",
+     "huile"
+    ]
+   },
+   {
+    "texte": "Fais griller à feu vif quelques minutes de chaque côté.",
+    "ingredients": [
+     "boeuf"
+    ]
+   },
+   {
+    "texte": "Sers brûlant avec l’oignon cru, la tomate et le reste de yaji.",
+    "ingredients": [
+     "oignon",
+     "tomate"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "doro",
+  "nom": "Doro wat",
+  "pays": "ethiopie",
+  "local": "Doro wat",
+  "minutes": 130,
+  "ingredients": [
+   {
+    "ids": [
+     "poulet"
+    ],
+    "quantite": 225.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oeuf"
+    ],
+    "quantite": 1.0,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 1.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "berbere"
+    ],
+    "quantite": 8.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "niter_kibbeh"
+    ],
+    "quantite": 20.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.5,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "citron"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "injera"
+    ],
+    "quantite": 1.5,
+    "unite": "pièce"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais cuire les oignons hachés très fin, sans gras, jusqu’à ce qu’ils soient bruns et fondus : compte quarante minutes.",
+    "ingredients": [
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Ajoute {niter_kibbeh}, l’ail et le gingembre, puis {berbere}. Laisse cuire doucement un quart d’heure.",
+    "ingredients": [
+     "niter_kibbeh",
+     "ail",
+     "gingembre",
+     "berbere"
+    ]
+   },
+   {
+    "texte": "Frotte le poulet de citron, ajoute-le avec un peu d’eau et laisse mijoter trois quarts d’heure.",
+    "ingredients": [
+     "poulet",
+     "citron"
+    ]
+   },
+   {
+    "texte": "Ajoute les œufs durs, entaillés pour qu’ils prennent la sauce.",
+    "ingredients": [
+     "oeuf"
+    ]
+   },
+   {
+    "texte": "Verse sur {injera} : on mange avec les doigts.",
+    "ingredients": [
+     "injera"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "misir",
+  "nom": "Misir wat",
+  "pays": "ethiopie",
+  "local": "Misir wat",
+  "minutes": 50,
+  "ingredients": [
+   {
+    "ids": [
+     "lentilles_corail"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.75,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "berbere"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "niter_kibbeh"
+    ],
+    "quantite": 15.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 4.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "concentre_tomate"
+    ],
+    "quantite": 10.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "injera"
+    ],
+    "quantite": 1.5,
+    "unite": "pièce"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais fondre l’oignon haché à feu doux jusqu’à ce qu’il soit brun.",
+    "ingredients": [
+     "oignon"
+    ]
+   },
+   {
+    "texte": "Ajoute {niter_kibbeh}, l’ail, le gingembre, le concentré de tomate et {berbere}.",
+    "ingredients": [
+     "niter_kibbeh",
+     "ail",
+     "gingembre",
+     "concentre_tomate",
+     "berbere"
+    ]
+   },
+   {
+    "texte": "Ajoute les lentilles rincées et trois fois leur volume d’eau. Laisse cuire jusqu’à ce qu’elles se défassent.",
+    "ingredients": [
+     "lentilles_corail"
+    ]
+   },
+   {
+    "texte": "Sers au milieu de {injera}.",
+    "ingredients": [
+     "injera"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "atkilt",
+  "nom": "Atakilt wat",
+  "pays": "ethiopie",
+  "local": "Atakilt wat",
+  "minutes": 45,
+  "ingredients": [
+   {
+    "ids": [
+     "chou"
+    ],
+    "quantite": 150.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "carotte"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "pomme_de_terre"
+    ],
+    "quantite": 100.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "curcuma"
+    ],
+    "quantite": 0.5,
+    "unite": "pincée"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 4.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 20.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "injera"
+    ],
+    "quantite": 1.5,
+    "unite": "pièce"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais fondre l’oignon dans l’huile, puis ajoute l’ail, le gingembre et le curcuma.",
+    "ingredients": [
+     "oignon",
+     "ail",
+     "gingembre",
+     "curcuma"
+    ]
+   },
+   {
+    "texte": "Ajoute les carottes et les pommes de terre en bâtonnets avec un peu d’eau, et couvre dix minutes.",
+    "ingredients": [
+     "carotte",
+     "pomme_de_terre"
+    ]
+   },
+   {
+    "texte": "Ajoute le chou en lanières et laisse cuire jusqu’à ce que tout soit tendre.",
+    "ingredients": [
+     "chou"
+    ]
+   },
+   {
+    "texte": "Sers tiède avec {injera}.",
+    "ingredients": [
+     "injera"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "romazava",
+  "nom": "Romazava",
+  "pays": "madagascar",
+  "local": "Romazava",
+  "minutes": 95,
+  "ingredients": [
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 200.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "bredes_mafane"
+    ],
+    "quantite": 75.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "epinards"
+    ],
+    "quantite": 50.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "tomate"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.25,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.0,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "gingembre"
+    ],
+    "quantite": 5.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 5.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "riz_long"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais dorer la viande avec l’oignon, l’ail et le gingembre.",
+    "ingredients": [
+     "boeuf",
+     "oignon",
+     "ail",
+     "gingembre"
+    ]
+   },
+   {
+    "texte": "Ajoute la tomate, couvre largement d’eau et laisse mijoter une heure. Le bouillon doit rester clair.",
+    "ingredients": [
+     "tomate",
+     "boeuf"
+    ]
+   },
+   {
+    "texte": "Ajoute les épinards, puis {bredes_mafane}, et cuis encore dix minutes.",
+    "ingredients": [
+     "epinards",
+     "bredes_mafane"
+    ]
+   },
+   {
+    "texte": "Sers avec beaucoup de riz, arrosé de bouillon.",
+    "ingredients": [
+     "riz_long"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ravitoto",
+  "nom": "Ravitoto au coco",
+  "pays": "madagascar",
+  "local": "Ravitoto sy voanio",
+  "minutes": 80,
+  "ingredients": [
+   {
+    "ids": [
+     "feuilles_manioc"
+    ],
+    "quantite": 150.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "lait_coco"
+    ],
+    "quantite": 100.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "boeuf"
+    ],
+    "quantite": 120.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "oignon"
+    ],
+    "quantite": 0.5,
+    "unite": "pièce"
+   },
+   {
+    "ids": [
+     "ail"
+    ],
+    "quantite": 1.5,
+    "unite": "gousse"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 10.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "riz_long"
+    ],
+    "quantite": 90.0,
+    "unite": "g"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Fais dorer la viande dans l’huile avec l’oignon et l’ail, puis couvre d’eau et laisse-la s’attendrir.",
+    "ingredients": [
+     "boeuf",
+     "oignon",
+     "ail"
+    ]
+   },
+   {
+    "texte": "Ajoute {feuilles_manioc} et laisse cuire à couvert, en remuant de temps en temps.",
+    "ingredients": [
+     "feuilles_manioc"
+    ]
+   },
+   {
+    "texte": "Verse le lait de coco et laisse réduire à feu doux jusqu’à ce que la sauce soit épaisse.",
+    "ingredients": [
+     "lait_coco"
+    ]
+   },
+   {
+    "texte": "Sers avec le riz.",
+    "ingredients": [
+     "riz_long"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mofo",
+  "nom": "Mofo gasy",
+  "pays": "madagascar",
+  "local": "Mofo gasy",
+  "minutes": 40,
+  "ingredients": [
+   {
+    "ids": [
+     "farine_riz"
+    ],
+    "quantite": 60.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "lait_coco"
+    ],
+    "quantite": 50.0,
+    "unite": "ml"
+   },
+   {
+    "ids": [
+     "sucre"
+    ],
+    "quantite": 15.0,
+    "unite": "g"
+   },
+   {
+    "ids": [
+     "levure"
+    ],
+    "quantite": 0.25,
+    "unite": "sachet"
+   },
+   {
+    "ids": [
+     "vanille"
+    ],
+    "quantite": 0.25,
+    "unite": "sachet"
+   },
+   {
+    "ids": [
+     "huile"
+    ],
+    "quantite": 5.0,
+    "unite": "ml"
+   }
+  ],
+  "etapes": [
+   {
+    "texte": "Mélange la farine de riz, la levure, le sucre et la vanille avec le lait de coco et de l’eau tiède.",
+    "ingredients": [
+     "farine_riz",
+     "levure",
+     "sucre",
+     "lait_coco"
+    ]
+   },
+   {
+    "texte": "Couvre et laisse lever plusieurs heures, ou une nuit : la pâte doit faire des bulles.",
+    "ingredients": [
+     "levure"
+    ]
+   },
+   {
+    "texte": "Huile un moule à petits creux, remplis-les aux trois quarts et couvre.",
+    "ingredients": [
+     "huile"
+    ]
+   },
+   {
+    "texte": "Retourne les galettes quand le dessus est pris. Sers chaud, avec un café.",
+    "ingredients": [
+     "farine_riz"
     ]
    }
   ]

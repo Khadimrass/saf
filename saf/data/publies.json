@@ -70,5 +70,124 @@
     "url": "https://www.afrik.com/thiakry-ou-degue"
    }
   ]
+ },
+ {
+  "de": "bouye",
+  "vers": [
+   "tamarin"
+  ],
+  "sources": [
+   {
+    "titre": "AfrifoodNetwork, Ngalakh : l’acidité, sans le parfum",
+    "url": "https://afrifoodnetwork.com/recipes/dessert-recipes/ngalakh/"
+   }
+  ]
+ },
+ {
+  "de": "citron_confit",
+  "vers": [
+   "citron"
+  ],
+  "sources": [
+   {
+    "titre": "Food Network : le zeste d’un citron frais",
+    "url": "https://www.foodnetwork.com/fnk/recipes/crab-cakes-on-toast-with-aleppo-lemon-mayo-7972222"
+   }
+  ]
+ },
+ {
+  "de": "ras_el_hanout",
+  "vers": [
+   "cumin",
+   "gingembre_poudre"
+  ],
+  "sources": [
+   {
+    "titre": "PepperScale, mélange maison",
+    "url": "https://pepperscale.com/ras-el-hanout-substitute/"
+   }
+  ]
+ },
+ {
+  "de": "ndole",
+  "vers": [
+   "epinards"
+  ],
+  "sources": [
+   {
+    "titre": "Congo Cookbook, Ndolé",
+    "url": "https://www.congocookbook.com/soup-and-stew-recipes/ndole-bitterleaf-soup/"
+   },
+   {
+    "titre": "Precious Core",
+    "url": "https://www.preciouscore.com/2016/02/how-to-make-lovely-ndole.html"
+   }
+  ]
+ },
+ {
+  "de": "egusi",
+  "vers": [
+   "graines_courge"
+  ],
+  "sources": [
+   {
+    "titre": "Congo Cookbook, Egusi",
+    "url": "https://www.congocookbook.com/soup-and-stew-recipes/egusi-soup/"
+   },
+   {
+    "titre": "Eat with Afia",
+    "url": "https://eatwithafia.com/vegetarian-egusi-soup/"
+   }
+  ]
+ },
+ {
+  "de": "berbere",
+  "vers": [
+   "paprika",
+   "piment_poudre",
+   "fenugrec"
+  ],
+  "sources": [
+   {
+    "titre": "Congo Cookbook, Berbéré",
+    "url": "https://www.congocookbook.com/sauce-recipes/berbere/"
+   }
+  ]
+ },
+ {
+  "de": "niter_kibbeh",
+  "vers": [
+   "beurre"
+  ],
+  "sources": [
+   {
+    "titre": "GypsyPlate, Doro wat",
+    "url": "https://gypsyplate.com/doro-wat/"
+   }
+  ]
+ },
+ {
+  "de": "bredes_mafane",
+  "vers": [
+   "cresson"
+  ],
+  "sources": [
+   {
+    "titre": "Paperblog, Romazava gasy : épinards et cresson",
+    "url": "https://www.paperblog.fr/8347777/romazava-gasy/"
+   }
+  ]
+ },
+ {
+  "de": "feuilles_manioc",
+  "vers": [
+   "epinards"
+  ],
+  "sources": [
+   {
+    "titre": "Afrik.com, Isombe : à défaut, des épinards",
+    "url": "https://www.afrik.com/isombe"
+   }
+  ]
  }
 ]

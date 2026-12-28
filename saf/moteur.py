@@ -36,12 +36,31 @@ NOMS_ROLES = {
     "fondant": "le fondant",
     "vegetal": "le goût de légume",
     "viande": "la viande",
+    "feuille": "les feuilles vertes",
+    "picote": "le picotement sur la langue",
+    "noisette": "le goût de graine",
+    "chaud": "les épices chaudes",
+    "poivre": "le poivre",
+    "galette": "la galette qui sert de cuillère",
+    "infusion": "l’infusion",
+    "coco": "la noix de coco",
+    "legumineuse": "la légumineuse",
+    "farineux": "la farine",
+    "crustace": "la chair de crevette",
+    "oeuf": "l’œuf",
+    "croquant": "le croquant",
+    "frais": "la fraîcheur",
+    "tomate": "la tomate",
+    "gingembre": "le gingembre",
+    "pates": "les pâtes fines",
+    "levee": "ce qui fait lever la pâte",
 }
 BONUS_MODELE, BONUS_PUBLIE = 0.1, 0.15
 RANG_CONNU = 100  # au-delà, le modèle n'a rien vu d'utile : on ne tient pas compte de son avis
 SURPLUS = 0.3  # ce qu'un remplaçant ajoute sans qu'on le demande compte contre lui
 COUT_DUO = 0.08  # à résultat proche, un seul produit vaut mieux que deux
 COUT_ALLERGENE = 0.03  # à résultat égal, celui qui n'ajoute pas d'allergène passe devant
+COUT_RARE = 0.02  # et entre deux équivalents, celui qu'on trouve partout
 MINIMUM_ABSENT, MINIMUM_VENDU = 0.5, 0.6  # en dessous, on préfère dire qu'on n'a pas de bon remplaçant
 
 
@@ -93,7 +112,7 @@ def _coup_de_pouce(rang: int | None) -> float:
 
 
 def _publie(de: list[str], vers: list[str]) -> dict | None:
-    return next((p for p in donnees.publies() if p["de"] in de and p["vers"] == vers), None)
+    return next((p for p in donnees.publies() if p["de"] in de and sorted(p["vers"]) == sorted(vers)), None)
 
 
 def vendu_ici(ident: str) -> bool:
@@ -123,6 +142,7 @@ def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -
             + (BONUS_PUBLIE if publie else 0)
             - COUT_DUO * (len(noms) - 1)
             - COUT_ALLERGENE * len(nouveaux_allergenes(ids, noms))
+            - COUT_RARE * sum(c["dispo"] == "cherche" for c in groupe)
         )
         p = publie or {}
         return Choix(noms, round(note, 3), garde, perd, ajoute, rang, vu, p.get("sources", []), p.get("quantite"), p.get("unite"))
@@ -130,11 +150,13 @@ def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -
     seuls = [juger((c,)) for c in candidats]
     if any(vendu_ici(i) for i in ids):
         # Le produit existe ici, il manque seulement chez ce vendeur : on n'accepte qu'un remplaçant sans surprise.
-        if set(voulu) == {"parfum"}:
+        if voulu.get("parfum", 0) == max(voulu.values()):
             return []  # l'ail et la menthe parfument tous les deux, mais l'un ne remplace pas l'autre
         surs = [c for c in seuls if c.note >= MINIMUM_VENDU and not c.ajoute and not any(voulu[r] == 3 for r in c.perd)]
         return sorted(surs, key=lambda c: (-c.note, c.ids))[:limite]
-    choix = [c for c in seuls if c.note >= MINIMUM_ABSENT]
+    # Un mélange publié compte comme un choix entier : le berbéré, c'est du paprika, du piment et du fenugrec
+    melanges = [p["vers"] for p in donnees.publies() if p["de"] in ids and len(p["vers"]) > 1 and not ecartes & set(p["vers"])]
+    choix = [c for c in seuls + [juger(tuple(tous[i] for i in m)) for m in melanges] if c.note >= MINIMUM_ABSENT]
     # Un duo n'est proposé que si aucun produit seul ne suffit : l'huile de palme rouge, c'est du gras et de la couleur.
     if not choix or max(c.note for c in choix) < 0.7:
         utiles = sorted(seuls, key=lambda c: -c.note)[:12]
@@ -144,7 +166,9 @@ def remplacants(ids: list[str], limite: int = 3, sauf: set[str] | None = None) -
             juger(tuple(sorted((tous[a.ids[0]], tous[b.ids[0]]), key=lambda c: -c["roles"].get(principal, 0))))
             for a, b in combinations(utiles, 2)
         ]
-        choix += sorted((d for d in duos if d.note >= MINIMUM_ABSENT), key=lambda c: (-c.note, c.ids))[:1]
+        choix += sorted(
+            (d for d in duos if d.note >= MINIMUM_ABSENT and set(d.ids) not in map(set, melanges)), key=lambda c: (-c.note, c.ids)
+        )[:1]
     return sorted(choix, key=lambda c: (-c.note, c.ids))[:limite]
 
 

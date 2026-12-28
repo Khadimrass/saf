@@ -32,6 +32,11 @@ def plats() -> dict[str, dict]:
 
 
 @lru_cache(maxsize=1)
+def pays() -> dict[str, dict]:
+    return {p["id"]: p for p in _lire("pays.json", [])}
+
+
+@lru_cache(maxsize=1)
 def publies() -> list[dict]:
     return _lire("publies.json", [])
 

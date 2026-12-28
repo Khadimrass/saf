@@ -1,0 +1,37 @@
+[
+ {
+  "id": "senegal",
+  "nom": "Sénégal",
+  "langue": "wolof"
+ },
+ {
+  "id": "maroc",
+  "nom": "Maroc",
+  "langue": "darija"
+ },
+ {
+  "id": "ivoire",
+  "nom": "Côte d’Ivoire",
+  "langue": null
+ },
+ {
+  "id": "cameroun",
+  "nom": "Cameroun",
+  "langue": null
+ },
+ {
+  "id": "nigeria",
+  "nom": "Nigeria",
+  "langue": null
+ },
+ {
+  "id": "ethiopie",
+  "nom": "Éthiopie",
+  "langue": "amharique"
+ },
+ {
+  "id": "madagascar",
+  "nom": "Madagascar",
+  "langue": "malgache"
+ }
+]

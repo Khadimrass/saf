@@ -37,6 +37,11 @@ def plats():
     return preparer.liste()
 
 
+@app.get("/api/pays")
+def pays():
+    return [{"id": p["id"], "nom": p["nom"]} for p in donnees.pays().values()]
+
+
 @app.get("/api/plats/{ident}")
 def plat(ident: str, personnes: int = PERSONNES, sans: list[str] = SANS):
     p = preparer.plat(ident, personnes, set(sans))

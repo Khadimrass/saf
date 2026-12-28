@@ -9,13 +9,26 @@ from . import donnees, moteur
 PAS = {"g": 5, "ml": 5, "pièce": 0.5, "c. à soupe": 0.5, "gousse": 1, "botte": 0.5, "feuille": 1, "pincée": 1, "sachet": 0.5}
 PLURIEL = {"pièce": "pièces", "gousse": "gousses", "botte": "bottes", "feuille": "feuilles", "pincée": "pincées", "sachet": "sachets"}
 # Rôles pour lesquels on met le même poids du remplaçant : un féculent pour un féculent, un poisson pour un poisson
-MEME_POIDS = {"morceaux", "amidon", "vegetal", "viande", "piquant", "fondant", "gras"}
+MEME_POIDS = {
+    "morceaux",
+    "amidon",
+    "vegetal",
+    "viande",
+    "piquant",
+    "fondant",
+    "gras",
+    "feuille",
+    "perles",
+    "noisette",
+    "galette",
+    "crustace",
+}
 AGRUMES = {"citron", "citron_vert"}  # entre eux, un pour un ; du vinaigre ou du tamarin à la place, cela se dose en goûtant
 
 
 # Comment la quantité se dit au comptoir. Une cuillère ou un sachet ne se demande pas : on achète le flacon.
 AU_COMPTOIR = {"g": "gram", "pièce": "tane", "botte": "demet", "gousse": "diş"}
-A_VIDER = {"thiof", "bar", "daurade"}
+A_VIDER = {"thiof", "bar", "daurade", "palamut"}
 
 
 def demande(ident: str, par_personne: float, unite: str, personnes: int) -> str | None:
@@ -58,6 +71,12 @@ def _produit(ident: str, comptoir: str | None = None) -> dict:
     }
 
 
+def _et(noms) -> str:
+    """« paprika, piment et fenugrec »"""
+    *debut, fin = noms
+    return f"{', '.join(debut)} et {fin}" if debut else fin
+
+
 def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
     tous = donnees.ingredients()
     premier = tous[c.ids[0]]["roles"]
@@ -70,7 +89,7 @@ def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
     produits = [_produit(i, demande(i, *combien) if combien and n == 0 else None) for n, i in enumerate(c.ids)]
     return {
         "produits": produits,
-        "nom": " et ".join(p["nom"] for p in produits),
+        "nom": _et(p["nom"] for p in produits),
         "note": c.note,
         "explication": moteur.expliquer(c),
         "garde": [moteur.NOMS_ROLES[r] for r in c.garde],
@@ -78,7 +97,8 @@ def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
         "nouveaux_allergenes": moteur.nouveaux_allergenes(de, c.ids),
         "deja_vu": c.deja_vu,
         "sources": c.sources,
-        "quantite": (f"{q}, {produits[1]['nom']} à ajouter peu à peu" if q and len(produits) > 1 else q) or "peu à peu, en goûtant",
+        "quantite": (f"{q}, {_et(p['nom'] for p in produits[1:])} à ajouter peu à peu" if q and len(produits) > 1 else q)
+        or "peu à peu, en goûtant",
     }
 
 
@@ -124,7 +144,7 @@ def _etape(e: dict, lignes: dict[str, dict]) -> dict:
     for ident, l in lignes.items():
         au_pays = " et ".join(tous[i]["article"] for i in l["ids"])
         produits = l["remplacant"]["produits"] if l["statut"] == "remplace" else None
-        chez_nous = " et ".join(tous[p["id"]]["article"] for p in produits) if produits else au_pays
+        chez_nous = _et(tous[p["id"]]["article"] for p in produits) if produits else au_pays
         ici, pays = ici.replace("{" + ident + "}", chez_nous), pays.replace("{" + ident + "}", au_pays)
     return {"ici": ici, "pays": pays, "ingredients": e["ingredients"]}
 
@@ -138,7 +158,9 @@ def plat(ident: str, personnes: int = 4, manque: set[str] | None = None) -> dict
     return {
         "id": p["id"],
         "nom": p["nom"],
-        "wolof": p["wolof"],
+        "pays": p["pays"],
+        "local": p["local"],
+        "langue": donnees.pays()[p["pays"]]["langue"],
         "minutes": p["minutes"],
         "personnes": personnes,
         "resume": resume(lignes),
@@ -166,7 +188,8 @@ def liste() -> list[dict]:
             {
                 "id": p["id"],
                 "nom": p["nom"],
-                "wolof": p["wolof"],
+                "pays": p["pays"],
+                "local": p["local"],
                 "minutes": p["minutes"],
                 "a_remplacer": sum(not all(map(moteur.vendu_ici, i)) for i in ids),
             }

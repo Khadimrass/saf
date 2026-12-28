@@ -755,7 +755,8 @@
   "roles": {
    "gras": 3,
    "corse": 2,
-   "liant": 3
+   "liant": 3,
+   "noisette": 2
   },
   "dispo": "partout",
   "lieu": "market",
@@ -795,7 +796,9 @@
   "lieu": "market",
   "noeud": "couscous",
   "allergenes": [
-   "gluten"
+   "gluten",
+   "œuf",
+   "lait"
   ]
  },
  "boulgour_fin": {
@@ -974,12 +977,965 @@
   "turc": "taze zencefil",
   "espece": "Zingiber officinale",
   "roles": {
-   "piquant": 1,
-   "parfum": 3
+   "gingembre": 3,
+   "parfum": 1,
+   "chaud": 1
   },
   "dispo": "partout",
   "lieu": "manav",
   "noeud": "fresh_ginger",
+  "allergenes": []
+ },
+ "agneau": {
+  "id": "agneau",
+  "nom": "agneau",
+  "article": "de l’agneau en morceaux",
+  "wolof": null,
+  "turc": "kuşbaşı kuzu eti",
+  "espece": null,
+  "roles": {
+   "viande": 3,
+   "gras": 1
+  },
+  "dispo": "partout",
+  "lieu": "kasap",
+  "noeud": "lamb",
+  "allergenes": []
+ },
+ "palamut": {
+  "id": "palamut",
+  "nom": "bonite",
+  "article": "de la bonite",
+  "wolof": null,
+  "turc": "palamut",
+  "espece": "Sarda sarda",
+  "roles": {
+   "mer": 2,
+   "morceaux": 3,
+   "gras": 1
+  },
+  "dispo": "partout",
+  "lieu": "balikci",
+  "noeud": null,
+  "allergenes": [
+   "poisson"
+  ]
+ },
+ "thon": {
+  "id": "thon",
+  "nom": "thon frais",
+  "article": "du thon frais",
+  "wolof": null,
+  "turc": "taze ton balığı",
+  "espece": "Thunnus albacares",
+  "roles": {
+   "mer": 2,
+   "morceaux": 3,
+   "gras": 1
+  },
+  "dispo": "cherche",
+  "lieu": "balikci",
+  "noeud": "fresh_tuna",
+  "allergenes": [
+   "poisson"
+  ]
+ },
+ "crevettes": {
+  "id": "crevettes",
+  "nom": "crevettes fraîches",
+  "article": "des crevettes fraîches",
+  "wolof": null,
+  "turc": "karides",
+  "espece": null,
+  "roles": {
+   "crustace": 3,
+   "mer": 1
+  },
+  "dispo": "partout",
+  "lieu": "balikci",
+  "noeud": "shrimp",
+  "allergenes": [
+   "crustacés"
+  ]
+ },
+ "oeuf": {
+  "id": "oeuf",
+  "nom": "œufs",
+  "article": "des œufs",
+  "wolof": "nen",
+  "turc": "yumurta",
+  "espece": null,
+  "roles": {
+   "oeuf": 3
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "egg",
+  "allergenes": [
+   "œuf"
+  ]
+ },
+ "tomate": {
+  "id": "tomate",
+  "nom": "tomate",
+  "article": "des tomates",
+  "wolof": "tamaate",
+  "turc": "domates",
+  "espece": "Solanum lycopersicum",
+  "roles": {
+   "tomate": 3,
+   "acide": 1
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "tomato",
+  "allergenes": []
+ },
+ "poivron": {
+  "id": "poivron",
+  "nom": "poivron rouge",
+  "article": "des poivrons rouges",
+  "wolof": null,
+  "turc": "kapya biber",
+  "espece": "Capsicum annuum",
+  "roles": {
+   "croquant": 2,
+   "parfum": 2,
+   "sucre": 1
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "red_bell_pepper",
+  "allergenes": []
+ },
+ "navet": {
+  "id": "navet",
+  "nom": "navet",
+  "article": "des navets",
+  "wolof": null,
+  "turc": "şalgam",
+  "espece": "Brassica rapa",
+  "roles": {
+   "vegetal": 3,
+   "fondant": 1
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "turnip",
+  "allergenes": []
+ },
+ "potiron": {
+  "id": "potiron",
+  "nom": "courge",
+  "article": "de la courge",
+  "wolof": null,
+  "turc": "bal kabağı",
+  "espece": "Cucurbita moschata",
+  "roles": {
+   "vegetal": 2,
+   "sucre": 2,
+   "fondant": 3
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "pumpkin",
+  "allergenes": []
+ },
+ "celeri": {
+  "id": "celeri",
+  "nom": "céleri branche",
+  "article": "du céleri branche",
+  "wolof": null,
+  "turc": "sap kereviz",
+  "espece": "Apium graveolens",
+  "roles": {
+   "parfum": 2,
+   "vegetal": 1
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "celery",
+  "allergenes": []
+ },
+ "haricots_verts": {
+  "id": "haricots_verts",
+  "nom": "haricots verts",
+  "article": "des haricots verts",
+  "wolof": null,
+  "turc": "taze fasulye",
+  "espece": "Phaseolus vulgaris",
+  "roles": {
+   "vegetal": 3,
+   "croquant": 1
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "green_bean",
+  "allergenes": []
+ },
+ "concombre": {
+  "id": "concombre",
+  "nom": "concombre",
+  "article": "du concombre",
+  "wolof": null,
+  "turc": "salatalık",
+  "espece": "Cucumis sativus",
+  "roles": {
+   "frais": 3,
+   "croquant": 2
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "cucumber",
+  "allergenes": []
+ },
+ "epinards": {
+  "id": "epinards",
+  "nom": "épinards",
+  "article": "des épinards",
+  "wolof": null,
+  "turc": "ıspanak",
+  "espece": "Spinacia oleracea",
+  "roles": {
+   "feuille": 3,
+   "fondant": 2
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "fresh_spinach",
+  "allergenes": []
+ },
+ "cresson": {
+  "id": "cresson",
+  "nom": "cresson",
+  "article": "du cresson",
+  "wolof": null,
+  "turc": "su teresi",
+  "espece": "Nasturtium officinale",
+  "roles": {
+   "feuille": 3,
+   "piquant": 1
+  },
+  "dispo": "cherche",
+  "lieu": "manav",
+  "noeud": "watercress",
+  "allergenes": []
+ },
+ "oseille": {
+  "id": "oseille",
+  "nom": "oseille",
+  "article": "de l’oseille",
+  "wolof": null,
+  "turc": "kuzukulağı",
+  "espece": "Rumex acetosa",
+  "roles": {
+   "feuille": 3,
+   "acide": 2
+  },
+  "dispo": "cherche",
+  "lieu": "manav",
+  "noeud": "sorrel",
+  "allergenes": []
+ },
+ "oseille_guinee": {
+  "id": "oseille_guinee",
+  "nom": "feuilles de bissap",
+  "article": "des feuilles de bissap",
+  "wolof": null,
+  "turc": null,
+  "espece": "Hibiscus sabdariffa",
+  "roles": {
+   "feuille": 3,
+   "acide": 2
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "ndole": {
+  "id": "ndole",
+  "nom": "feuilles de ndolé",
+  "article": "des feuilles de ndolé",
+  "wolof": null,
+  "turc": null,
+  "espece": "Vernonia amygdalina",
+  "roles": {
+   "feuille": 3,
+   "amer": 2,
+   "fondant": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "feuilles_manioc": {
+  "id": "feuilles_manioc",
+  "nom": "feuilles de manioc pilées",
+  "article": "des feuilles de manioc pilées",
+  "wolof": null,
+  "turc": null,
+  "espece": "Manihot esculenta",
+  "roles": {
+   "feuille": 3,
+   "fondant": 2,
+   "vegetal": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "bredes_mafane": {
+  "id": "bredes_mafane",
+  "nom": "brèdes mafane",
+  "article": "des brèdes mafane",
+  "wolof": null,
+  "turc": null,
+  "espece": "Acmella oleracea",
+  "roles": {
+   "feuille": 3,
+   "picote": 2
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "plantain": {
+  "id": "plantain",
+  "nom": "banane plantain",
+  "article": "des bananes plantains mûres",
+  "wolof": null,
+  "turc": "plantain",
+  "espece": "Musa paradisiaca",
+  "roles": {
+   "amidon": 2,
+   "sucre": 2,
+   "fondant": 2
+  },
+  "dispo": "cherche",
+  "lieu": "manav",
+  "noeud": "plantain",
+  "allergenes": []
+ },
+ "igname": {
+  "id": "igname",
+  "nom": "igname",
+  "article": "de l’igname",
+  "wolof": null,
+  "turc": null,
+  "espece": "Dioscorea",
+  "roles": {
+   "amidon": 3,
+   "fondant": 2,
+   "collant": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": "yam",
+  "allergenes": []
+ },
+ "niebe": {
+  "id": "niebe",
+  "nom": "niébé",
+  "article": "du niébé",
+  "wolof": "ñebbe",
+  "turc": "börülce",
+  "espece": "Vigna unguiculata",
+  "roles": {
+   "legumineuse": 3,
+   "liant": 2,
+   "amidon": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "black_eyed_pea",
+  "allergenes": []
+ },
+ "pois_chiches": {
+  "id": "pois_chiches",
+  "nom": "pois chiches",
+  "article": "des pois chiches",
+  "wolof": null,
+  "turc": "nohut",
+  "espece": "Cicer arietinum",
+  "roles": {
+   "legumineuse": 3,
+   "morceaux": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "chickpea",
+  "allergenes": []
+ },
+ "lentilles": {
+  "id": "lentilles",
+  "nom": "lentilles vertes",
+  "article": "des lentilles vertes",
+  "wolof": null,
+  "turc": "yeşil mercimek",
+  "espece": "Lens culinaris",
+  "roles": {
+   "legumineuse": 3,
+   "amidon": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "green_lentil",
+  "allergenes": []
+ },
+ "lentilles_corail": {
+  "id": "lentilles_corail",
+  "nom": "lentilles corail",
+  "article": "des lentilles corail",
+  "wolof": null,
+  "turc": "kırmızı mercimek",
+  "espece": "Lens culinaris",
+  "roles": {
+   "legumineuse": 3,
+   "liant": 2,
+   "fondant": 2
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "dried_red_lentil",
+  "allergenes": []
+ },
+ "couscous": {
+  "id": "couscous",
+  "nom": "couscous fin",
+  "article": "du couscous fin",
+  "wolof": null,
+  "turc": "couscous",
+  "espece": null,
+  "roles": {
+   "amidon": 3,
+   "perles": 3
+  },
+  "dispo": "cherche",
+  "lieu": "market",
+  "noeud": "couscous",
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "attieke": {
+  "id": "attieke",
+  "nom": "attiéké",
+  "article": "de l’attiéké",
+  "wolof": null,
+  "turc": null,
+  "espece": "Manihot esculenta",
+  "roles": {
+   "amidon": 3,
+   "perles": 3,
+   "acide": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "vermicelles": {
+  "id": "vermicelles",
+  "nom": "vermicelles",
+  "article": "des vermicelles",
+  "wolof": null,
+  "turc": "tel şehriye",
+  "espece": null,
+  "roles": {
+   "pates": 3,
+   "amidon": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "vermicelli",
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "riz_long": {
+  "id": "riz_long",
+  "nom": "riz long basmati",
+  "article": "du riz long",
+  "wolof": null,
+  "turc": "basmati pirinç",
+  "espece": "Oryza sativa",
+  "roles": {
+   "amidon": 3,
+   "parfum": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "basmati_rice",
+  "allergenes": []
+ },
+ "farine": {
+  "id": "farine",
+  "nom": "farine de blé",
+  "article": "de la farine de blé",
+  "wolof": null,
+  "turc": "un",
+  "espece": null,
+  "roles": {
+   "farineux": 3,
+   "liant": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "flour",
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "farine_riz": {
+  "id": "farine_riz",
+  "nom": "farine de riz",
+  "article": "de la farine de riz",
+  "wolof": null,
+  "turc": "pirinç unu",
+  "espece": "Oryza sativa",
+  "roles": {
+   "farineux": 3,
+   "amidon": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "rice_flour",
+  "allergenes": []
+ },
+ "levure": {
+  "id": "levure",
+  "nom": "levure de boulanger",
+  "article": "de la levure de boulanger",
+  "wolof": null,
+  "turc": "instant maya",
+  "espece": null,
+  "roles": {
+   "levee": 3
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "dry_yeast",
+  "allergenes": []
+ },
+ "injera": {
+  "id": "injera",
+  "nom": "injera",
+  "article": "de l’injera",
+  "wolof": null,
+  "turc": null,
+  "espece": "Eragrostis tef",
+  "roles": {
+   "galette": 3,
+   "acide": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "lavas": {
+  "id": "lavas",
+  "nom": "lavaş",
+  "article": "du lavaş",
+  "wolof": null,
+  "turc": "lavaş",
+  "espece": null,
+  "roles": {
+   "galette": 3
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "lavash_bread",
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "arachides": {
+  "id": "arachides",
+  "nom": "arachides crues",
+  "article": "des arachides crues",
+  "wolof": "gerte",
+  "turc": "çiğ yer fıstığı",
+  "espece": "Arachis hypogaea",
+  "roles": {
+   "gras": 2,
+   "liant": 2,
+   "noisette": 3
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "raw_peanut",
+  "allergenes": [
+   "arachide"
+  ]
+ },
+ "egusi": {
+  "id": "egusi",
+  "nom": "graines d’égousi",
+  "article": "des graines d’égousi moulues",
+  "wolof": null,
+  "turc": null,
+  "espece": "Melothria sphaerocarpa",
+  "roles": {
+   "liant": 3,
+   "gras": 2,
+   "noisette": 3
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "graines_courge": {
+  "id": "graines_courge",
+  "nom": "graines de courge",
+  "article": "des graines de courge moulues",
+  "wolof": null,
+  "turc": "çiğ kabak çekirdeği içi",
+  "espece": "Cucurbita pepo",
+  "roles": {
+   "liant": 2,
+   "gras": 2,
+   "noisette": 3
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "pumpkin_seed",
+  "allergenes": []
+ },
+ "lait_coco": {
+  "id": "lait_coco",
+  "nom": "lait de coco",
+  "article": "du lait de coco",
+  "wolof": null,
+  "turc": "hindistan cevizi sütü",
+  "espece": "Cocos nucifera",
+  "roles": {
+   "coco": 3,
+   "gras": 2,
+   "sucre": 1
+  },
+  "dispo": "cherche",
+  "lieu": "market",
+  "noeud": "coconut_milk",
+  "allergenes": []
+ },
+ "huile_olive": {
+  "id": "huile_olive",
+  "nom": "huile d’olive",
+  "article": "de l’huile d’olive",
+  "wolof": null,
+  "turc": "zeytinyağı",
+  "espece": "Olea europaea",
+  "roles": {
+   "gras": 3,
+   "parfum": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "olive_oil",
+  "allergenes": []
+ },
+ "smen": {
+  "id": "smen",
+  "nom": "smen (beurre rance)",
+  "article": "du smen",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "gras": 3,
+   "parfum": 1,
+   "fermente": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": [
+   "lait"
+  ]
+ },
+ "niter_kibbeh": {
+  "id": "niter_kibbeh",
+  "nom": "niter kibbeh (beurre épicé)",
+  "article": "du niter kibbeh",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "gras": 3,
+   "parfum": 2
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": [
+   "lait"
+  ]
+ },
+ "citron_confit": {
+  "id": "citron_confit",
+  "nom": "citron confit au sel",
+  "article": "du citron confit au sel",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "acide": 3,
+   "parfum": 2,
+   "sel": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": "preserved_lemon",
+  "allergenes": []
+ },
+ "bouye": {
+  "id": "bouye",
+  "nom": "bouye (pain de singe)",
+  "article": "de la poudre de bouye",
+  "wolof": "buuy",
+  "turc": null,
+  "espece": "Adansonia digitata",
+  "roles": {
+   "acide": 3,
+   "liant": 1,
+   "sucre": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "fleur_oranger": {
+  "id": "fleur_oranger",
+  "nom": "eau de fleur d’oranger",
+  "article": "de l’eau de fleur d’oranger",
+  "wolof": null,
+  "turc": "portakal çiçeği suyu",
+  "espece": "Citrus aurantium",
+  "roles": {
+   "parfum": 3
+  },
+  "dispo": "cherche",
+  "lieu": "aktar",
+  "noeud": "orange_flower_water",
+  "allergenes": []
+ },
+ "coriandre": {
+  "id": "coriandre",
+  "nom": "coriandre fraîche",
+  "article": "de la coriandre fraîche",
+  "wolof": null,
+  "turc": "taze kişniş",
+  "espece": "Coriandrum sativum",
+  "roles": {
+   "parfum": 3
+  },
+  "dispo": "cherche",
+  "lieu": "manav",
+  "noeud": "cilantro",
+  "allergenes": []
+ },
+ "the_vert": {
+  "id": "the_vert",
+  "nom": "thé vert",
+  "article": "du thé vert",
+  "wolof": null,
+  "turc": "yeşil çay",
+  "espece": "Camellia sinensis",
+  "roles": {
+   "infusion": 3,
+   "amer": 2
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "green_tea_leaf",
+  "allergenes": []
+ },
+ "poivre": {
+  "id": "poivre",
+  "nom": "poivre noir",
+  "article": "du poivre noir",
+  "wolof": "poobar",
+  "turc": "karabiber",
+  "espece": "Piper nigrum",
+  "roles": {
+   "poivre": 3,
+   "piquant": 1
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "black_pepper",
+  "allergenes": []
+ },
+ "safran": {
+  "id": "safran",
+  "nom": "safran",
+  "article": "du safran",
+  "wolof": null,
+  "turc": "safran",
+  "espece": "Crocus sativus",
+  "roles": {
+   "parfum": 3,
+   "couleur": 1
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "saffron",
+  "allergenes": []
+ },
+ "curcuma": {
+  "id": "curcuma",
+  "nom": "curcuma",
+  "article": "du curcuma",
+  "wolof": null,
+  "turc": "zerdeçal",
+  "espece": "Curcuma longa",
+  "roles": {
+   "couleur": 2,
+   "parfum": 2
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "ground_turmeric",
+  "allergenes": []
+ },
+ "cumin": {
+  "id": "cumin",
+  "nom": "cumin",
+  "article": "du cumin",
+  "wolof": null,
+  "turc": "kimyon",
+  "espece": "Cuminum cyminum",
+  "roles": {
+   "parfum": 3,
+   "chaud": 1
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "ground_cumin",
+  "allergenes": []
+ },
+ "gingembre_poudre": {
+  "id": "gingembre_poudre",
+  "nom": "gingembre moulu",
+  "article": "du gingembre moulu",
+  "wolof": null,
+  "turc": "toz zencefil",
+  "espece": "Zingiber officinale",
+  "roles": {
+   "gingembre": 3,
+   "chaud": 2,
+   "parfum": 1
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "ground_ginger",
+  "allergenes": []
+ },
+ "ras_el_hanout": {
+  "id": "ras_el_hanout",
+  "nom": "ras el hanout",
+  "article": "du ras el hanout",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "parfum": 3,
+   "chaud": 3,
+   "gingembre": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": "ras_el_hanout_spice_mix",
+  "allergenes": []
+ },
+ "curry": {
+  "id": "curry",
+  "nom": "curry",
+  "article": "du curry",
+  "wolof": null,
+  "turc": "köri",
+  "espece": null,
+  "roles": {
+   "parfum": 2,
+   "chaud": 2,
+   "couleur": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "curry_powder",
+  "allergenes": []
+ },
+ "thym": {
+  "id": "thym",
+  "nom": "thym",
+  "article": "du thym",
+  "wolof": null,
+  "turc": "kekik",
+  "espece": "Thymus vulgaris",
+  "roles": {
+   "parfum": 2
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "thyme",
+  "allergenes": []
+ },
+ "piment_poudre": {
+  "id": "piment_poudre",
+  "nom": "piment en poudre",
+  "article": "du piment en poudre",
+  "wolof": null,
+  "turc": "acı toz biber",
+  "espece": null,
+  "roles": {
+   "piquant": 3,
+   "couleur": 2
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "cayenne_pepper",
+  "allergenes": []
+ },
+ "fenugrec": {
+  "id": "fenugrec",
+  "nom": "fenugrec",
+  "article": "du fenugrec",
+  "wolof": null,
+  "turc": "çemen otu tohumu",
+  "espece": "Trigonella foenum-graecum",
+  "roles": {
+   "parfum": 2,
+   "chaud": 2,
+   "amer": 1
+  },
+  "dispo": "cherche",
+  "lieu": "aktar",
+  "noeud": "fenugreek_seed",
+  "allergenes": []
+ },
+ "berbere": {
+  "id": "berbere",
+  "nom": "berbéré",
+  "article": "du berbéré",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "piquant": 3,
+   "chaud": 2,
+   "couleur": 2,
+   "parfum": 2
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": "berbere",
   "allergenes": []
  }
 }
