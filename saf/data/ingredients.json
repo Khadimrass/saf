@@ -2119,6 +2119,7 @@
   "roles": {
    "piquant": 3,
    "couleur": 2,
+   "pate": 2,
    "parfum": 1
   },
   "dispo": "absent",
@@ -2135,7 +2136,8 @@
   "espece": "Capsicum annuum",
   "roles": {
    "piquant": 3,
-   "couleur": 2
+   "couleur": 2,
+   "pate": 2
   },
   "dispo": "partout",
   "lieu": "market",

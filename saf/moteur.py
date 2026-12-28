@@ -60,6 +60,7 @@ NOMS_ROLES = {
     "hache": "la viande hachée",
     "fruit": "le goût de fruit",
     "grain": "les grains à mâcher",
+    "pate": "la texture de pâte",
 }
 BONUS_MODELE, BONUS_PUBLIE = 0.1, 0.15
 RANG_CONNU = 100  # au-delà, le modèle n'a rien vu d'utile : on ne tient pas compte de son avis

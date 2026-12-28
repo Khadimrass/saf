@@ -104,8 +104,8 @@ farine_orge|farine d’orge|de la farine d’orge||arpa unu|Hordeum vulgare|fari
 feves|fèves sèches|des fèves sèches||kuru iç bakla|Vicia faba|legumineuse3 amidon1 fondant1|partout|market|fava_bean|
 haricots_rouges|haricots rouges|des haricots rouges||barbunya|Phaseolus vulgaris|legumineuse3 amidon1 fondant1|partout|market|red_kidney_bean|
 huile_sesame|huile de sésame|de l’huile de sésame||susam yağı|Sesamum indicum|gras3 noisette1|cherche|aktar|sesame_oil|sésame
-harissa|harissa|de la harissa||||piquant3 couleur2 parfum1|absent||harissa|
-pate_piment|pâte de piment|de la pâte de piment||acı biber salçası|Capsicum annuum|piquant3 couleur2|partout|market||
+harissa|harissa|de la harissa||||piquant3 couleur2 pate2 parfum1|absent||harissa|
+pate_piment|pâte de piment|de la pâte de piment||acı biber salçası|Capsicum annuum|piquant3 couleur2 pate2|partout|market||
 pain|pain|du pain||ekmek||pain3|partout|market|bread|gluten
 farine_mais|farine de maïs|de la farine de maïs||mısır unu|Zea mays|boule3 amidon1|partout|market|cornmeal|
 farine_mil|farine de mil|de la farine de mil|||Cenchrus americanus|boule3 amidon1 noisette1|absent|||
