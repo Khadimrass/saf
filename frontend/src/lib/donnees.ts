@@ -49,22 +49,33 @@ export function usePrevoir(id: string, manque: string[] | null) {
   }, [client, id, personnes, cle]);
 }
 
+/** Le premier plat, celui sur lequel le site s'ouvre. */
+export const DEPART = "thieb";
+/** Un vieux lien ou un vieux panier peut nommer un plat retiré depuis. On ne le dit qu'une fois la liste arrivée. */
+export function useRetire(id: string): boolean {
+  const { data: plats } = usePlats();
+  return !!plats && !plats.some((p) => p.id === id);
+}
+
 /**
- * Charge d'avance les plats qu'on peut toucher ensuite : ceux du pays affiché, et le premier de chaque autre pays.
+ * Charge d'avance les plats qu'on peut toucher ensuite : ceux du pays affiché, et le premier des autres pays de sa région.
  * Le changement est immédiat, et ces plats restent lisibles sans réseau.
  */
 export function useAvance(pays: string) {
   const { data: plats } = usePlats();
+  const { data: tous } = usePays();
   const { personnes, sans } = usePanier();
   const client = useQueryClient();
   useEffect(() => {
-    if (!plats || !pays) return;
-    const voulus = plats.filter((p, i) => p.pays === pays || plats[i - 1]?.pays !== p.pays);
+    if (!plats || !tous || !pays) return;
+    const region = tous.find((p) => p.id === pays)?.region;
+    const voisins = new Set(tous.filter((p) => p.region === region).map((p) => p.id));
+    const voulus = plats.filter((p, i) => p.pays === pays || (voisins.has(p.pays) && plats[i - 1]?.pays !== p.pays));
     const t = setTimeout(() => {
       for (const p of voulus) void client.prefetchQuery(demander(p.id, personnes, sans[p.id] ?? RIEN));
     }, 400); // après le plat demandé, qui passe d'abord
     return () => clearTimeout(t);
-  }, [client, plats, pays, personnes, sans]);
+  }, [client, plats, tous, pays, personnes, sans]);
 }
 
 /** Le plat pour le nombre de personnes choisi, sans les produits que le marché n'avait pas. */

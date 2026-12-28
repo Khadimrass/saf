@@ -1,6 +1,6 @@
 // Le site marche sans réseau après une première visite : on en a besoin au fond du supermarché.
 // À changer quand les images de /img sont redessinées : elles gardent leur nom, et la copie serait l'ancienne
-const CACHE = "saf-2";
+const CACHE = "saf-3";
 const ESSENTIEL = ["/", "/api/pays", "/api/plats", "/api/ingredients"];
 
 self.addEventListener("install", (e) => {

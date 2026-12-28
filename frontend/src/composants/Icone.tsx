@@ -15,6 +15,7 @@ const TRACES = {
   copier: "M10 10h13v13H10V10ZM6 18H5V5h13v1",
   ecouter: "M5 11v6h4l6 5V6l-6 5H5ZM19 10c2 2 2 6 0 8M22 7c4 4 4 10 0 14",
   allergene: "M14 4l11 20H3L14 4ZM14 12v5M14 20.4v.1",
+  monde: "M14 24a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM4 14h20M14 4c4 4 4 16 0 20M14 4c-4 4-4 16 0 20",
   viseur: "M5 10V5h5M18 5h5v5M23 18v5h-5M10 23H5v-5",
 } as const;
 

@@ -460,6 +460,11 @@ main {
   transform-origin: 85% 0;
   animation: menu 220ms var(--vif);
 }
+/* Le bouton est en bas de la page : la liste s'ouvre au-dessus */
+.vers-le-haut .menu {
+  inset: auto auto calc(100% + 8px) 0;
+  transform-origin: 13% 100%;
+}
 .part {
   opacity: 0;
   transition: opacity 130ms;
@@ -549,6 +554,14 @@ main {
 }
 .menu__nom small {
   font-weight: 400;
+}
+.menu__groupe {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 13px 13px 5px;
+  background: var(--blanc);
+  font: 700 18px/1.2 var(--titre);
 }
 .menu__vide {
   padding: 21px 13px;
@@ -889,6 +902,20 @@ main {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+.menu-plats__pays {
+  display: flex;
+  gap: 8px;
+}
+.menu-plats__pays .bouton {
+  height: 100%;
+  padding: 0 13px;
+  gap: 5px;
+  white-space: nowrap;
+}
+.menu-plats__pays .defile {
+  flex: 1;
+  min-width: 0;
 }
 /* Une rangée qui défile. À la souris, deux boutons apparaissent quand il en reste de côté */
 .defile {
@@ -1630,6 +1657,9 @@ main {
   }
   .menu.est-long {
     height: min(76dvh, calc(var(--place, 100dvh) - 34px));
+  }
+  .vers-le-haut .menu {
+    inset: auto 0 var(--clavier, 0px);
   }
   .menu,
   .feuille {

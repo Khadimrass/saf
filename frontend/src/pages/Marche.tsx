@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { Action, Bascule } from "../composants/Boutons";
 import { Icone } from "../composants/Icone";
 import { image } from "../lib/api";
-import { type Article, articles, usePlat, usePrevoir } from "../lib/donnees";
+import { type Article, articles, DEPART, usePlat, usePrevoir, useRetire } from "../lib/donnees";
 import { elastique } from "../lib/glisser";
 import { panier, RIEN, usePanier } from "../lib/panier";
 import { dire, peutDire } from "../lib/voix";
@@ -11,7 +11,8 @@ import { Panne } from "./PagePlat";
 
 /** L'écran qu'on tend au vendeur : un produit à la fois, en grand, en turc. On passe au suivant en glissant. */
 export function Marche() {
-  const { plat: id = "thieb" } = useParams();
+  const { plat: demande = DEPART } = useParams();
+  const id = useRetire(demande) ? DEPART : demande;
   const [params, setParams] = useSearchParams();
   const { pris, sans } = usePanier();
   const { data: plat, isError, refetch, isPlaceholderData } = usePlat(id);

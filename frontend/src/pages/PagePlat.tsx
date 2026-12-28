@@ -8,7 +8,7 @@ import { Icone } from "../composants/Icone";
 import { Menu, type Option } from "../composants/Menu";
 import { MenuPlats } from "../composants/MenuPlats";
 import { aAcheter, image, type Ligne, nomIci, type Plat } from "../lib/api";
-import { useIngredients, usePays, usePlat, usePlats } from "../lib/donnees";
+import { DEPART, useIngredients, usePays, usePlat, usePlats, useRetire } from "../lib/donnees";
 import { useTirer } from "../lib/glisser";
 import { grandir } from "../lib/morph";
 import { panier, RIEN, usePanier } from "../lib/panier";
@@ -26,10 +26,11 @@ export function Accueil() {
 }
 
 export function PagePlat() {
-  const { id = "thieb" } = useParams();
+  const { id = DEPART } = useParams();
   const [params, setParams] = useSearchParams();
   const choisi = params.get("i");
   const { data: plat, isError, refetch } = usePlat(id);
+  const retire = useRetire(id);
   const { personnes } = usePanier();
   const petit = useMedia(TELEPHONE);
   const [mode, setMode] = useState<Mode>("ici");
@@ -53,6 +54,7 @@ export function PagePlat() {
     aller(`/plat/${p}${i ? `?i=${i}` : ""}`);
   };
 
+  if (retire) return <Navigate to={`/plat/${DEPART}`} replace />;
   if (isError) return <Panne surEssai={() => refetch()} />;
   const contenu = ligne ? <Fiche key={ligne.id} plat={id} pays={plat!.pays} ligne={ligne} surRetour={() => choisir(null)} /> : null;
 
@@ -63,6 +65,7 @@ export function PagePlat() {
           <h1 key={id} className="masque">
             <span>{plat?.nom ?? <i className="os" style={{ width: 280, height: 48 }} />}</span>
           </h1>
+          <p key={`${id}-quoi`} className="net">{plat?.description ?? <i className="os" style={{ width: 340, height: 20 }} />}</p>
           <p className="doux">{plat?.resume ?? <i className="os" style={{ width: 340, height: 20 }} />}</p>
         </div>
         <div className="entete__outils">

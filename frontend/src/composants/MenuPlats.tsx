@@ -1,7 +1,9 @@
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Region } from "../lib/api";
 import { useAvance, usePays, usePlats } from "../lib/donnees";
-import { Drapeau } from "./Drapeau";
+import { Drapeau, drapeau } from "./Drapeau";
 import { Icone } from "./Icone";
+import { Menu } from "./Menu";
 
 /**
  * Une rangée qui défile : au doigt sur téléphone, avec deux boutons à la souris.
@@ -69,7 +71,12 @@ function Defile({ choisi, className, nom, children }: { choisi: string; classNam
   );
 }
 
-/** Les pays, puis les plats du pays choisi. Toucher un pays ouvre tout de suite son premier plat. */
+const REGIONS: Record<Region, string> = { ouest: "Afrique de l’Ouest", nord: "Afrique du Nord", centre: "Afrique centrale", est: "Afrique de l’Est", australe: "Afrique australe" };
+
+/**
+ * Les pays d'une région, puis les plats du pays choisi. Toucher un pays ouvre tout de suite son premier plat.
+ * Une rangée de 53 pays serait trop longue à parcourir : les autres régions sont dans le menu, où l'on peut aussi écrire un nom.
+ */
 export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id: string) => void }) {
   const { data: pays } = usePays();
   const { data: plats } = usePlats();
@@ -77,6 +84,21 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
   const rang = pays?.findIndex((p) => p.id === ici) ?? 0;
   const [sens, setSens] = useState(1);
   useAvance(plats ? ici : "");
+  const options = useMemo(
+    () =>
+      (pays ?? []).map((p) => {
+        const siens = (plats ?? []).filter((x) => x.pays === p.id);
+        return {
+          valeur: p.id,
+          nom: p.nom,
+          detail: siens.length > 2 ? `${siens[0].nom} et ${siens.length - 1} autres plats` : siens.map((x) => x.nom).join(", "),
+          mots: siens.map((x) => `${x.nom} ${x.local ?? ""}`).join(" "),
+          groupe: REGIONS[p.region],
+          image: drapeau(p.drapeau),
+        };
+      }),
+    [pays, plats],
+  );
 
   if (!pays || !plats)
     return (
@@ -88,25 +110,30 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
         </div>
       </section>
     );
+  const region = pays[rang]?.region;
+  const choisir = (id: string) => {
+    if (id === ici) return;
+    setSens(pays.findIndex((p) => p.id === id) > rang ? 1 : -1);
+    surChoix(plats.find((x) => x.pays === id)!.id);
+  };
   return (
     <section aria-label="Les plats par pays" className="menu-plats">
-      <Defile choisi={ici} className="pays" nom="Pays">
-        {pays.map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            aria-pressed={p.id === ici}
-            onClick={() => {
-              if (p.id === ici) return;
-              setSens(i > rang ? 1 : -1);
-              surChoix(plats.find((x) => x.pays === p.id)!.id);
-            }}
-          >
-            <Drapeau pays={p.id} />
-            {p.nom}
-          </button>
-        ))}
-      </Defile>
+      <div className="menu-plats__pays">
+        <Menu titre="Quel pays ?" recherche="Ghana, tajine..." valeur={ici} options={options} surChoix={choisir} versLeHaut className="bouton bouton-soleil">
+          <Icone nom="monde" taille={20} />
+          {pays.length} pays
+        </Menu>
+        <Defile key={region} choisi={ici} className="pays" nom={region ? REGIONS[region] : "Pays"}>
+          {pays
+            .filter((p) => p.region === region)
+            .map((p) => (
+              <button key={p.id} type="button" aria-pressed={p.id === ici} onClick={() => choisir(p.id)}>
+                <Drapeau code={p.drapeau} />
+                {p.nom}
+              </button>
+            ))}
+        </Defile>
+      </div>
       <div key={ici} className="arrive" style={{ "--sens": sens } as React.CSSProperties}>
         <Defile choisi={actuel} className="plats" nom={`Plats, ${pays[rang]?.nom ?? ""}`}>
           {plats

@@ -4,7 +4,7 @@ import { Bascule, Coche } from "../composants/Boutons";
 import { Icone } from "../composants/Icone";
 import { Menu } from "../composants/Menu";
 import { image } from "../lib/api";
-import { type Article, articles, usePays, usePlat, usePlats } from "../lib/donnees";
+import { type Article, articles, DEPART, usePays, usePlat, usePlats, useRetire } from "../lib/donnees";
 import { grandir } from "../lib/morph";
 import { panier, RIEN, usePanier } from "../lib/panier";
 import { Panne } from "./PagePlat";
@@ -13,7 +13,8 @@ import { Panne } from "./PagePlat";
 const ORDRE = ["balikci", "kasap", "manav", "market", "aktar"];
 
 export function Courses() {
-  const { plat: id, pris, personnes } = usePanier();
+  const { plat: voulu, pris, personnes } = usePanier();
+  const id = useRetire(voulu) ? DEPART : voulu;
   const { data: plat, isError, refetch } = usePlat(id);
   const { data: plats = [] } = usePlats();
   const { data: pays = [] } = usePays();

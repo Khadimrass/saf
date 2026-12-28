@@ -38,9 +38,10 @@ export type Ligne = {
   ecartes: string[];
 };
 export type Etape = { ici: string; pays: string; ingredients: string[] };
-export type Pays = { id: string; nom: string };
-export type Plat = { id: string; nom: string; pays: string; local: string | null; langue: string | null; minutes: number; personnes: number; resume: string; ingredients: Ligne[]; etapes: Etape[] };
-export type PlatCourt = { id: string; nom: string; pays: string; local: string | null; minutes: number; a_remplacer: number };
+export type Region = "ouest" | "nord" | "centre" | "est" | "australe";
+export type Pays = { id: string; nom: string; drapeau: string; region: Region };
+export type Plat = { id: string; nom: string; pays: string; local: string | null; langue: string | null; description: string; minutes: number; personnes: number; resume: string; ingredients: Ligne[]; etapes: Etape[] };
+export type PlatCourt = { id: string; nom: string; pays: string; local: string | null; description: string; minutes: number; a_remplacer: number };
 export type IngredientCourt = { id: string; nom: string; wolof: string | null; turc: string | null; plats: string[] };
 type Mesure = { mrr: number; top1: number; top3: number; top10: number; paires: number };
 export type Methode = {
