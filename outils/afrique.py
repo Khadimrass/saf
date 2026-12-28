@@ -176,7 +176,7 @@ poulet 250 g; farine_mais 80 g; tomate 1 pièce; concentre_tomate 15 g; oignon 0
 * Verse le bouillon sur cette sauce, puis la farine en pluie, sans cesser de remuer. > farine_mais
 * Travaille la pâte dix minutes à feu doux. Moule-la dans un bol et sers avec le poulet doré à l’huile. > farine_mais poulet huile
 @burkina
-to|Tô, sauce gombo|||60|La boule de mil, trempée dans une sauce de gombo bien liée.
+to|Tô à la sauce gombo|||60|La boule de mil, trempée dans une sauce de gombo bien liée.
 farine_mil 100 g; gombo 125 g; boeuf 100 g; netetou 4 g; oignon 0.5 pièce; tomate 0.5 pièce; kaani 0.25 pièce; huile 15 ml
 * Fais dorer la viande avec l’oignon et la tomate, couvre d’eau et laisse mijoter. > boeuf oignon tomate
 * Ajoute les gombos coupés très fin, {netetou} et le piment. Remue souvent. > gombo netetou kaani
