@@ -14,18 +14,102 @@ Quand on vit en Turquie, la plupart des ingrédients d'un thiéboudienne existen
 - **Faire ses courses** : une liste rangée comme un marché turc (balıkçı, manav, market, aktar), pour 1 à 12 personnes.
 - **Montrer le téléphone au vendeur** : une phrase en grand, en turc, que le téléphone peut lire à voix haute. S'il n'en a pas, Saf propose aussitôt autre chose.
 - **Continuer sans réseau** au fond du supermarché, après une première visite.
+- **Changer de pays** : la rangée montre les pays d'une région, et le bouton « 53 pays » ouvre la liste complète, où l'on peut écrire « Ghana » ou « tajine ». Chaque pays a son bol : six ont un motif à eux, les autres un motif aux couleurs de leur drapeau.
 
-- **Changer de pays** : toucher « Maroc » ouvre le tajine et les autres plats marocains. Chaque pays a son bol, décoré d'un motif de chez lui.
+Les 53 pays africains de l'ONU, sauf Madagascar, et 83 plats :
+
+<details>
+<summary>Afrique de l'Ouest (16 pays)</summary>
 
 | Pays | Plats |
 | --- | --- |
-| Sénégal | thiéboudienne, yassa au poulet, mafé, soupou kandja, thiakry, jus de bissap, thiébou yapp, domoda, kaldou, ngalakh |
-| Maroc | tajine de poulet, couscous aux sept légumes, harira, thé à la menthe |
-| Côte d'Ivoire | attiéké poisson, alloco, kedjenou de poulet |
-| Cameroun | ndolé, poulet DG, koki |
-| Nigeria | jollof rice, soupe d'égousi, suya |
-| Éthiopie | doro wat, misir wat, atakilt wat |
-| Madagascar | romazava, ravitoto au coco, mofo gasy |
+| Sénégal | Thiéboudienne, Yassa au poulet, Mafé, Soupou kandja, Thiakry, Jus de bissap, Thiébou yapp, Domoda, Kaldou, Ngalakh |
+| Bénin | Amiwo au poulet |
+| Burkina Faso | Tô à la sauce gombo, Riz gras |
+| Cap-Vert | Cachupa |
+| Côte d’Ivoire | Attiéké poisson, Alloco, Kedjenou de poulet |
+| Gambie | Domoda gambien |
+| Ghana | Waakye, Kelewele |
+| Guinée | Sauce feuilles de patate |
+| Guinée-Bissau | Caldo de mancarra |
+| Liberia | Palava sauce |
+| Mali | Fakoye |
+| Mauritanie | Maru we-llham |
+| Niger | Dambou |
+| Nigeria | Jollof rice, Soupe d’égousi, Suya |
+| Sierra Leone | Plasas aux feuilles de manioc |
+| Togo | Gboma dessi |
+
+</details>
+
+<details>
+<summary>Afrique du Nord (6 pays)</summary>
+
+| Pays | Plats |
+| --- | --- |
+| Maroc | Tajine de poulet, Couscous aux sept légumes, Harira, Thé à la menthe |
+| Algérie | Chorba frik |
+| Égypte | Koshari, Molokhia |
+| Libye | Bazin |
+| Soudan | Ful medames |
+| Tunisie | Lablabi, Chakchouka |
+
+</details>
+
+<details>
+<summary>Afrique centrale (8 pays)</summary>
+
+| Pays | Plats |
+| --- | --- |
+| Cameroun | Ndolé, Poulet DG, Koki |
+| Centrafrique | Kanda |
+| Congo | Poulet à la moambe |
+| RD Congo | Pondu, Liboke de poisson |
+| Gabon | Poulet nyembwe |
+| Guinée équatoriale | Pepesup |
+| São Tomé-et-Príncipe | Calulu de poisson |
+| Tchad | Daraba |
+
+</details>
+
+<details>
+<summary>Afrique de l'Est (13 pays)</summary>
+
+| Pays | Plats |
+| --- | --- |
+| Éthiopie | Doro wat, Misir wat, Atakilt wat |
+| Burundi | Ibiharage |
+| Comores | Mataba |
+| Djibouti | Skoudehkaris |
+| Érythrée | Zigni |
+| Kenya | Ugali et sukuma wiki, Githeri |
+| Maurice | Vindaye de poisson |
+| Ouganda | Rolex, Matoke |
+| Rwanda | Isombe |
+| Seychelles | Ladob |
+| Somalie | Bariis iskukaris |
+| Soudan du Sud | Combo |
+| Tanzanie | Chipsi mayai, Vitumbua |
+
+</details>
+
+<details>
+<summary>Afrique australe (10 pays)</summary>
+
+| Pays | Plats |
+| --- | --- |
+| Afrique du Sud | Bobotie, Bunny chow |
+| Angola | Muamba de galinha |
+| Botswana | Seswaa |
+| Eswatini | Umbidvo wetintsanga |
+| Lesotho | Papa le moroho |
+| Malawi | Chambo et nsima |
+| Mozambique | Matapa, Frango piri-piri |
+| Namibie | Kapana |
+| Zambie | Ifisashi |
+| Zimbabwe | Sadza ne nyama |
+
+</details>
 
 ## Comment il choisit
 
@@ -57,14 +141,15 @@ Ce que ces chiffres disent, et ce qu'ils ne disent pas :
 ## Limites
 
 - Les rôles, les recettes et les quantités sont écrits à la main : aucune base publique ne décrit le guedj, le ndolé ou l'injera.
+- Beaucoup de plats se cuisinent de dix façons dans le même pays. Saf en donne une version simple, pas la version officielle, et un pays ne se résume pas à un ou deux plats.
 - « Se trouve en Turquie » ne veut pas dire « dans ton quartier ». Les produits difficiles sont marqués « pas partout ».
-- Certains produits n'ont pas de vrai équivalent ici (l'injera, les brèdes mafane) : Saf dit ce qu'on perd.
+- Certains produits n'ont pas de vrai équivalent ici (l'injera, la sauce de noix de palme) : Saf dit ce qu'on perd.
 - Les allergènes sont ceux du produit courant. Il faut toujours lire l'emballage.
 
 ## Technique
 
 - **API** : Python 3.12, FastAPI. `saf/moteur.py` (remplacement), `saf/preparer.py` (quantités, phrases au marché), `saf/modele/` (apprentissage avec numpy et scipy, hors ligne).
-- **Site** : React 19, TypeScript, Vite, TanStack Query, three.js. Tous les objets 3D sont construits par le code (`frontend/src/bol/`), sans fichier 3D ni image extérieure.
+- **Site** : React 19, TypeScript, Vite, TanStack Query, three.js. Tous les objets 3D sont construits par le code (`frontend/src/bol/`), sans fichier 3D ni image extérieure. Les nouveaux bols tiennent chacun sur une ligne de `recettes.ts` ; `assembler.ts` range les pièces sans qu'elles se chevauchent.
 - **GitHub Actions** : tests, construction de l'image Docker, et réentraînement du modèle à la demande (`modele.yml`).
 
 ```bash
@@ -86,4 +171,5 @@ Déploiement : le `Dockerfile` à la racine sert le site et l'API sur le même p
 - [FlavorGraph](https://github.com/lamypark/FlavorGraph), Apache 2.0 : ingrédients, recettes et composés.
 - [Recipe1MSubs / GISMo](https://github.com/facebookresearch/gismo), CC BY-NC 4.0 : remplacements racontés par des cuisiniers. **Pas d'usage commercial** du modèle appris dessus.
 - [GBIF](https://www.gbif.org) : noms scientifiques et noms courants.
+- [circle-flags](https://github.com/HatScripts/circle-flags), MIT : drapeaux.
 - Remplacements publiés : Congo Cookbook, Afrik.com, Explore Parts Unknown, Southern Foodways Alliance et d'autres (tous les liens sont dans la page Méthode).
