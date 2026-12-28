@@ -1,5 +1,9 @@
 # Saf
 
+Français | [English](README.en.md)
+
+**En ligne, en français et en anglais : [saf-33ka.onrender.com](https://saf-33ka.onrender.com)** (hébergement gratuit : la première visite réveille le serveur)
+
 Cuisiner un plat du pays avec les courses d'ici. « Saf » veut dire « savoureux » en wolof.
 
 Quand on vit en Turquie, la plupart des ingrédients d'un thiéboudienne existent au marché, mais sous un autre nom, et quelques-uns ne s'y vendent pas. Saf dit quoi demander au vendeur, en turc, et par quoi remplacer ce qui manque, en expliquant ce qu'on garde et ce qu'on perd.
@@ -148,7 +152,7 @@ Ce que ces chiffres disent, et ce qu'ils ne disent pas :
 
 ## Technique
 
-- **API** : Python 3.12, FastAPI. `saf/moteur.py` (remplacement), `saf/preparer.py` (quantités, phrases au marché), `saf/modele/` (apprentissage avec numpy et scipy, hors ligne).
+- **API** : Python 3.12, FastAPI. `saf/langue.py` et `outils/anglais/` (les deux langues ; `python outils/anglais.py` refuse un texte oublié). `saf/moteur.py` (remplacement), `saf/preparer.py` (quantités, phrases au marché), `saf/modele/` (apprentissage avec numpy et scipy, hors ligne).
 - **Site** : React 19, TypeScript, Vite, TanStack Query, three.js. Tous les objets 3D sont construits par le code (`frontend/src/bol/`), sans fichier 3D ni image extérieure. Les nouveaux bols tiennent chacun sur une ligne de `recettes.ts` ; `assembler.ts` range les pièces sans qu'elles se chevauchent.
 - **GitHub Actions** : tests, construction de l'image Docker, et réentraînement du modèle à la demande (`modele.yml`).
 
