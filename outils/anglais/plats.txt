@@ -1,0 +1,506 @@
+#thieb|Thieboudienne
+Rice and fish, cooked in its own tomato broth.
+- Pound the parsley, garlic and a little chilli. Slash the fish, stuff it, then brown it.
+- In the same oil, fry the onion and tomato paste until the paste darkens.
+- Add plenty of water. Add {guedj}, the hardest vegetables first, then the fish.
+- Take out the cooked vegetables and fish. Stir {netetou} and the tamarind into the broth.
+- Cook the rice in this broth, covered, over low heat. Let the bottom catch: that crust is the xooñ.
+#yassa|Chicken yassa
+Grilled chicken under a pile of lemony onions.
+- Marinate the chicken with the lemon, mustard, garlic and sliced onions for two hours in the fridge.
+- Take the chicken out of the marinade and grill it well, in the oven or in a pan.
+- Soften the onions from the marinade over low heat, without burning them, for a good half hour.
+- Put back the chicken with the rest of the marinade, the bay leaf and the whole chilli. Simmer, covered.
+- Add the olives at the end and serve with the rice.
+#mafe|Mafé
+A beef stew in a peanut sauce.
+- Brown the meat in the oil, then add the onion and garlic.
+- Add the tomato paste and let it darken for a few minutes.
+- Loosen the peanut butter in a bowl of hot water, then pour it into the pot.
+- Add the vegetables and the whole chilli. Simmer until the oil rises to the surface.
+- Serve with the rice.
+#kandja|Soupou kandja
+An okra sauce with palm oil, served with white rice.
+- Cook the meat in water with the onion until tender.
+- Slice the okra very thinly or pound it: this is what thickens the sauce.
+- Add the okra, {guedj} and {netetou}. Stir often.
+- Crumble in {kethiakh} and add the whole chilli.
+- Pour in {huile_palme} at the end of cooking and serve with white rice.
+#thiakry|Thiakry
+Millet pearls in sweetened soured milk.
+- Cook {semoule_mil}, drain and leave to cool completely.
+- Whisk {lait_caille} with the sugar, vanilla and nutmeg.
+- Mix the two, add the raisins and chill for at least an hour.
+#bissap|Bissap juice
+The red hibiscus drink, served very cold.
+- Rinse the flowers, then boil them for ten minutes in 300 ml of water per person.
+- Turn off the heat, add the mint and ginger, and leave to steep for twenty minutes.
+- Strain, sweeten while hot and serve very cold.
+#yapp|Thiebou yapp
+Rice and meat, coloured by deeply browned onions.
+- Rub the meat with half the garlic, the pepper and the mustard, then brown it well in the oil.
+- Add the onions and the rest of the garlic. Let them brown: they are what colours the rice.
+- Add water to cover, with the bay leaf, the carrot and the whole chilli. Simmer for an hour.
+- Take out the meat and carrot, add the vinegar, then cook the rice in this broth, covered, over low heat.
+#domoda|Domoda
+A tomato stew, thickened with flour and sharpened with lemon.
+- Brown the meat in the oil, then add the onion, garlic and tomato paste.
+- Add plenty of water, the bay leaf and the vegetables, and cook covered.
+- Mix the flour with a bowl of cold water and pour it in while stirring: the sauce turns smooth and thick.
+- Add the whole chilli, then the lemon juice at the end of cooking. Serve with the rice.
+#kaldu|Kaldou
+A clear, sour fish broth from Casamance.
+- Soften the onion in the oil, lay the fish on top without frying it, then cover with salted water.
+- Simmer for fifteen minutes with the okra and the whole chilli. The broth should stay clear.
+- Cook {oseille_guinee} separately, then mash to a purée: this is the bëgëj.
+- Add the lemon juice off the heat. Serve with white rice and the sour purée.
+#ngalakh|Ngalakh
+The Easter dessert: millet, peanut and baobab fruit.
+- Steam or boil {semoule_mil}, separate the grains and leave to cool.
+- Dissolve {bouye} in lukewarm water, strain, then whisk in the peanut butter.
+- Sweeten, then flavour with the vanilla, nutmeg and orange blossom water.
+- Mix with the grains, add the raisins and serve chilled.
+#amiwo|Amiwo with chicken
+A red maize paste, cooked in broth and tomato.
+- Cook the chicken in water with the garlic, ginger and half the onion. Keep all the broth.
+- Fry the rest of the onion with the tomato, tomato paste and chilli until the oil rises.
+- Pour the broth over this sauce, then sprinkle in the flour, stirring all the time.
+- Work the paste for ten minutes over low heat. Mould it in a bowl and serve with the chicken, browned in oil.
+#to|Tô with okra sauce
+A ball of millet, dipped in a thick okra sauce.
+- Brown the meat with the onion and tomato, cover with water and simmer.
+- Add the finely sliced okra, {netetou} and the chilli. Stir often.
+- Mix a quarter of {farine_mil} with cold water, pour into boiling water, then add the rest, beating hard.
+- Let it thicken over low heat, shape into a ball and serve the sauce on the side.
+#riz_gras|Riz gras
+The festive rice, cooked with meat, tomato and vegetables.
+- Brown the chicken in the oil, then set it aside.
+- In the same oil, fry the onion, garlic, tomato and tomato paste.
+- Put the chicken back, add water and the vegetables in large pieces, and cook them just enough.
+- Take out the vegetables, pour the rice into the broth, cover and let it absorb over low heat.
+#cachupa|Cachupa
+A maize and bean stew, simmered for hours.
+- Soak the maize and beans overnight, then cook them together with the bay leaf.
+- Fry the onion, garlic, {linguica} and chicken in the olive oil.
+- Add the meat to the maize, with the cassava, sweet potato and tomato.
+- Add the cabbage at the end, let it thicken and rest for ten minutes before serving.
+#attieke|Attiéké with fish
+Fried fish on fermented cassava grains.
+- Salt the fish, coat it in flour and fry until well browned.
+- Warm {attieke} over steam, then fluff with a fork and a little of the frying oil.
+- Cut the onion, tomato, cucumber and chilli into small dice, with a little lemon.
+- Serve the fish on the grains, with the salad on top.
+#alloco|Alloco
+Fried plantain with a spicy tomato sauce.
+- Choose very ripe plantains with black-spotted skins. Cut into thick slices and salt them.
+- Fry in hot oil until brown and soft, then drain.
+- Fry the onion, garlic, tomato and chilli until the sauce thickens.
+- Serve with hard-boiled eggs and the sauce on the side.
+#kedjenou|Chicken kedjenou
+Chicken cooked without water, in the juice of its vegetables.
+- Put everything in the pot: chicken, chopped vegetables, garlic, ginger, herbs and chilli.
+- Close it tightly, with no added water or oil: the meat cooks in the vegetable juice.
+- Leave for an hour over low heat and shake the pot without opening it. That gesture gives the dish its name.
+- Serve with {attieke}.
+#domoda_gambien|Gambian domoda
+A peanut stew with pumpkin.
+- Brown the meat with the onion and garlic, then add the tomato paste.
+- Cover with water, stir in the peanut butter and simmer gently.
+- Add the pumpkin in large dice and the whole chilli. It should melt a little into the sauce.
+- Finish with the lemon juice and serve with the rice.
+#waakye|Waakye
+Rice and black-eyed peas cooked together, tinted brown.
+- Soak the black-eyed peas, then cook them with {feuilles_sorgho} until almost tender.
+- Add the rice to the same water and finish cooking, covered.
+- Blend the tomato, onion, ginger and chilli, then reduce in the oil.
+- Serve with a hard-boiled egg and slices of fried plantain.
+#kelewele|Kelewele
+Plantain cubes marinated in ginger and fried.
+- Cut very ripe plantains into cubes.
+- Grate the ginger and onion, add the chilli, cloves and salt, then coat the cubes. Leave for half an hour.
+- Fry in small batches until the edges caramelise.
+- Serve piping hot with roasted peanuts.
+#feuilles_guinee|Sweet potato leaf sauce
+Leaves melted into palm oil, with smoked fish.
+- Cook the meat in salted water with the onion.
+- Chop {feuilles_patate} very finely, then add to the broth with the chilli.
+- Pour in {huile_palme} and crumble in the smoked fish.
+- Reduce uncovered until the water is gone. Serve over the rice.
+#mancarra|Caldo de mancarra
+Chicken in a peanut sauce, brightened with lime.
+- Brown the chicken with the onion and tomato, then cover with water.
+- Loosen the peanut butter in a ladle of broth and pour it into the pot.
+- Add the okra and the whole chilli, and simmer until the sauce coats a spoon.
+- Squeeze in the lime off the heat and serve with the rice.
+#palava|Palava sauce
+Silky leaves in palm oil, with meat and smoked fish.
+- Cook the chicken in a little water with the onion, garlic and chilli.
+- Heat {huile_palme} and fry the crumbled jute mallow leaves in it.
+- Add the chicken, its broth, the smoked fish and the prawns.
+- Simmer uncovered for twenty minutes and serve with the rice.
+#fakoye|Fakoye
+An almost black sauce of dried leaves, with lamb.
+- Brown the meat with the onion and tomato, add the spices and {netetou}, then cover with water.
+- Crush the leaves to a powder and work them with {beurre_karite} into a paste.
+- Add this paste to the pot with the whole chilli, and simmer for a long time.
+- The sauce is ready when it is dark and the fat rises. Serve with the rice.
+#marou|Maru we-llham
+Rice with meat and vegetables.
+- Brown the meat in the oil with plenty of onion.
+- Add the garlic, tomato paste, pepper and bay leaf, then cover with water.
+- When the meat is tender, add the carrots and potatoes.
+- Take out the meat and vegetables, cook the rice in this broth and serve it all together.
+#dambou|Dambou
+Steamed semolina mixed with moringa leaves.
+- Blanch {moringa}, then squeeze out the water.
+- Steam the semolina and separate the grains with a little oil.
+- Mix the semolina, the leaves and the raw sliced onion, and steam for another five minutes.
+- Add the roasted, pounded peanuts and the chilli.
+#jollof|Jollof rice
+Rice cooked in a tomato and pepper purée.
+- Blend the tomatoes, red pepper, chilli, garlic and ginger.
+- Fry the onion and tomato paste in the oil, then add the purée and reduce.
+- Add the curry powder, thyme and bay leaf, then the rinsed rice and just enough stock.
+- Cover tightly and cook over very low heat. Let the bottom catch a little for the smoky taste.
+- Serve with the grilled chicken.
+#egusi|Egusi soup
+A thick melon seed soup with leaves.
+- Cook the meat in salted water and keep the broth.
+- Heat {huile_palme}, then fry the onion and chilli, blended with {netetou}.
+- Mix {egusi} with a little water, drop the paste in by spoonfuls and let it set without stirring.
+- Add the broth, the meat and the dried shrimp. Simmer for twenty minutes.
+- Add the spinach at the end. Serve with {igname}, boiled then pounded.
+#suya|Suya
+Beef skewers in a spicy peanut powder.
+- Dry-roast the peanuts, then pound them with the ginger, paprika and chilli: this is yaji.
+- Cut the meat into very thin strips, coat with oil then yaji, and thread onto skewers.
+- Grill over high heat for a few minutes on each side.
+- Serve piping hot with the raw onion, the tomato and the rest of the yaji.
+#plasas|Cassava leaf plasas
+Cassava leaves with peanut and palm oil.
+- Cook the meat with the onion and chilli, and keep the broth.
+- Add {feuilles_manioc} and cook for a long time, covered.
+- Loosen the peanut butter in a little broth and pour it in, with the smoked fish.
+- Add {huile_palme}, let it thicken and serve over the rice.
+#gboma|Gboma dessi
+A leaf and tomato stew with meat and prawns.
+- Cook the meat with half the onion, the garlic and the ginger.
+- Fry the rest of the onion, the tomato and the chilli in the oil.
+- Add the meat, a little broth and {gboma}, chopped. Let them wilt.
+- Add the prawns at the end. Serve with a maize paste: flour poured into boiling water, beaten hard.
+#tajine|Chicken tagine
+Chicken simmered with preserved lemon and olives.
+- Mix the garlic, ginger, turmeric, saffron, oil and chopped herbs. Rub the chicken with this.
+- Put {smen} and the onions at the bottom of the dish, the chicken on top, and brown gently.
+- Add a glass of water, cover and simmer for an hour over very low heat.
+- Add {citron_confit} and the olives, then reduce the sauce uncovered.
+#couscous|Seven-vegetable couscous
+Steamed couscous under seven vegetables and their broth.
+- Soak the chickpeas the day before. Brown the meat with the onion, tomato, turmeric and {ras_el_hanout}.
+- Cover with water, add the chickpeas and a bunch of coriander, and cook for forty-five minutes.
+- Add the hard vegetables, carrot, turnip and cabbage, then the soft ones: courgette, aubergine and pumpkin.
+- Moisten the couscous, steam it over the broth, separate the grains with {smen} and repeat once.
+- Mound the couscous, put the meat in the middle, the vegetables around it, and ladle over the broth.
+#harira|Harira
+The tomato and pulse soup of Ramadan.
+- Soak the chickpeas the day before. Brown the meat with {smen}, the onion, celery and spices.
+- Add the blended tomatoes, the chickpeas and the lentils, cover with water and cook for an hour.
+- Mix the flour and tomato paste with cold water, then pour in slowly, stirring all the time.
+- Add the vermicelli, coriander and parsley. Five minutes is enough. Serve with lemon.
+#the|Mint tea
+Very sweet green tea, poured from high up to make it foam.
+- Rinse the tea with a little boiling water, swirl and throw that water away: it takes the bitterness with it.
+- Cover with boiling water and leave to steep for three minutes.
+- Add the mint and sugar, bring back to a simmer, then pour from high up to make the foam.
+#chorba|Chorba frik
+The red soup of Ramadan, with smoked green wheat.
+- Soak the chickpeas the day before. Brown the meat with the onion, celery and {ras_el_hanout}.
+- Add the tomato, tomato paste and chickpeas, then cover with plenty of water.
+- After an hour, add the rinsed freekeh and let it swell, stirring.
+- Add the chopped coriander and mint, and serve with lemon.
+#koshari|Koshari
+Rice, lentils, pasta and chickpeas under a spiced tomato sauce.
+- Slice the onions very thinly and fry until crisp. Keep the oil.
+- Half-cook the lentils, add the rice and a little of that oil, and finish covered.
+- Cook the macaroni separately. Reduce the tomato with the garlic, vinegar, cumin and chilli.
+- Build it in layers: rice and lentils, pasta, sauce, chickpeas, and the onions on top.
+#molokhia|Molokhia
+A velvety jute mallow soup with garlic and coriander.
+- Cook the chicken with the onion and cardamom. Strain the broth.
+- Bring the broth to a simmer and add the crumbled leaves. Never let it boil: they would sink.
+- Brown the garlic and coriander in the butter, then tip them into the soup all at once.
+- Serve with the rice, the browned chicken and some lemon.
+#bazin|Bazin
+A dome of barley dough in the middle of a lamb stew.
+- Fry the onion and meat in the olive oil with the turmeric, fenugreek and chilli.
+- Add the tomato paste and water, then the potatoes halfway through.
+- Cook the barley flour in salted water, then work it hard until smooth.
+- Shape a dome in the centre of the dish, pour the sauce around it and add the hard-boiled eggs.
+#ful|Ful medames
+Broad beans mashed with sesame oil, with bread.
+- Soak the beans overnight, then cook them for a long time, until they crush easily.
+- Mash them roughly with the garlic, cumin and lemon. In Sudan, the bottom of a bottle does the job.
+- Drizzle with sesame oil, then cover with finely chopped tomato and onion.
+- Serve with a hard-boiled egg and warm bread, which replaces the fork.
+#lablabi|Lablabi
+A piping hot chickpea broth poured over bread.
+- Soak the chickpeas the day before, then cook them until very tender.
+- Add the crushed garlic, cumin and {harissa} to the broth.
+- Put pieces of stale bread at the bottom of the bowl and pour the broth over them.
+- Add a soft-boiled egg, the lemon juice and a good drizzle of olive oil.
+#chakchouka|Shakshuka
+Eggs poached in a pepper and tomato sauce.
+- Soften the onion and peppers in the olive oil.
+- Add the garlic, cumin, paprika and {harissa}, then the chopped tomatoes.
+- Reduce until the sauce is thick, then make hollows and break an egg into each.
+- Cover: the white should set and the yolk stay runny. Serve in the pan, with bread.
+#ndole|Ndolé
+Bitter leaves in a peanut cream, with prawns.
+- Cook the meat in salted water with half the onion.
+- Boil the peanuts for ten minutes, then blend them with the garlic, ginger and the rest of the onion.
+- Wash and blanch {ndole}, then squeeze out the water.
+- Pour the peanut paste into the broth, add the dried shrimp, then the leaves. Stir for ten minutes.
+- Sauté the fresh prawns in the oil, pour them on top and serve with the plantain.
+#poulet_dg|Poulet DG
+Sautéed chicken with fried plantain and vegetables.
+- Brown the chicken with the garlic, ginger and pepper.
+- Slice the plantain and fry it separately.
+- Soften the onion and tomato, put the chicken back with a glass of water and simmer.
+- Add the carrot, green beans and red pepper: they should keep some bite.
+- Mix gently with the fried plantain and serve at once.
+#koki|Koki
+A steamed bean cake with palm oil.
+- Soak the black-eyed peas overnight, rub off the skins, then blend with a little water.
+- Beat the batter for several minutes to get air into it: this is what makes koki light.
+- Fold in {huile_palme}, lukewarm, with the chopped chilli and some salt.
+- Wrap the batter in banana leaves, or baking paper, and steam for an hour.
+- Serve with boiled plantain.
+#kanda|Kanda
+Beef meatballs bound with pumpkin seeds.
+- Grind the pumpkin seeds, then mix them into the beef with the garlic and half the onion, grated.
+- Shape into walnut-sized balls.
+- Fry the rest of the onion, the tomato, tomato paste and chilli, then add a glass of water.
+- Place the meatballs in the sauce and simmer for half an hour. Serve with the rice.
+#moambe|Moambe chicken
+Chicken in a palm nut cream.
+- Brown the chicken with the onion and garlic.
+- Add the tomato, {noix_palme} and a little water.
+- Simmer gently with the chilli until the sauce thickens and the fat rises.
+- Serve with sautéed spinach and a ball made with {foufou}.
+#pondu|Pondu
+Pounded cassava leaves, slowly cooked in palm oil.
+- Boil {feuilles_manioc} for a long time: this cooking is what makes them good to eat.
+- Add the onion, garlic, red pepper and aubergine, cut small.
+- Pour in {huile_palme}, add the smoked fish and reduce over low heat.
+- Serve with a ball made with {foufou}.
+#liboke|Fish liboke
+Fish steamed in a banana leaf parcel.
+- Pound the garlic, ginger and chilli with the lemon and a little oil, then rub the fish.
+- Lay it on a banana leaf, or baking paper, with the sliced tomato and onion.
+- Close the parcel tightly and cook over embers or in the oven for half an hour.
+- Open it at the table and serve with plantain.
+#nyembwe|Nyembwe chicken
+Smoky chicken in palm nut pulp, with okra.
+- Grill the chicken until the skin is well browned: that taste stands in for the smoke.
+- Heat {noix_palme} with the onion, garlic and a glass of water.
+- Add the chicken, pepper and whole chilli, and simmer covered.
+- Add the okra ten minutes before the end. Serve with plantain and rice.
+#pepesup|Pepesup
+A clear and seriously hot fish soup.
+- Blend the onion, tomato, garlic, ginger and chilli, then boil with a litre of water.
+- Add the nutmeg and pepper and simmer for fifteen minutes. The broth should stay clear.
+- Lay in the sliced fish and cook without stirring for about ten minutes.
+- Squeeze in the lime and serve with boiled plantain.
+#calulu|Fish calulu
+Smoked fish and leaves in palm oil.
+- Fry the onion and garlic in {huile_palme}, then add the tomato.
+- Add the chopped aubergine and okra, the bay leaf, the chilli and a little water.
+- Add the smoked fish and spinach, and simmer until the sauce thickens.
+- Add the prawns at the end and serve with the rice.
+#daraba|Daraba
+An okra and vegetable stew, thickened with peanut.
+- Slice the okra and boil it with the onion and tomato.
+- Add the diced sweet potato and aubergine, then the chilli.
+- Loosen the peanut butter and pour it in when the vegetables are tender. Add the spinach.
+- Serve with a ball made with {farine_mil}.
+#doro|Doro wat
+The feast-day chicken stew, red and spicy.
+- Cook the very finely chopped onions, without fat, until brown and melted: allow forty minutes.
+- Add {niter_kibbeh}, the garlic and ginger, then {berbere}. Cook gently for fifteen minutes.
+- Rub the chicken with lemon, add it with a little water and simmer for forty-five minutes.
+- Add the hard-boiled eggs, slashed so they take up the sauce.
+- Pour over {injera}: you eat with your fingers.
+#misir|Misir wat
+Red lentils melted into a berbere sauce.
+- Soften the chopped onion over low heat until brown.
+- Add {niter_kibbeh}, the garlic, ginger, tomato paste and {berbere}.
+- Add the rinsed lentils and three times their volume of water. Cook until they fall apart.
+- Serve in the middle of {injera}.
+#atkilt|Atakilt wat
+Cabbage, carrots and potatoes with turmeric.
+- Soften the onion in the oil, then add the garlic, ginger and turmeric.
+- Add the carrots and potatoes in batons with a little water, and cover for ten minutes.
+- Add the shredded cabbage and cook until everything is tender.
+- Serve warm with {injera}.
+#ibiharage|Ibiharage
+Red beans with onions and plantain.
+- Soak the beans overnight and cook them until tender.
+- Brown the onions and garlic in {huile_palme}.
+- Add the tomato, the plantain in thick slices and a little water.
+- Pour in the beans and chilli, and simmer for fifteen minutes.
+#mataba|Mataba
+Cassava leaves melted into coconut milk.
+- Boil {feuilles_manioc} for a long time with the onion and garlic.
+- Throw the water away, pour in the coconut milk and add the whole chilli.
+- Reduce over very low heat until the coconut releases its oil.
+- Add the grilled tuna in pieces and serve with the rice.
+#skoudehkaris|Skoudehkaris
+Rice and lamb with caravan spices.
+- Soften the onion in the butter and brown the meat in it.
+- Add the garlic and all the spices, and stir for a minute, just until fragrant.
+- Add the tomato, cover with water and simmer until the meat is tender.
+- Pour in the rice and cook covered until it has absorbed everything.
+#zigni|Zigni
+A red, fiery beef stew served on injera.
+- Slowly soften the onions with no fat, then add {niter_kibbeh}.
+- Add {berbere} and the garlic, and cook over low heat without burning.
+- Add the meat, tomato and tomato paste, and simmer for two hours.
+- Pour over {injera} and eat with your fingers.
+#sukuma|Ugali and sukuma wiki
+A ball of maize with sautéed collard greens.
+- Brown the meat in small pieces, then add the onion, garlic and tomato.
+- Roll up the leaves and slice them into thin strips. Sauté them briefly: they should stay green.
+- Sprinkle the flour into boiling water, stirring until the dough comes away from the pan.
+- Turn the ugali out onto a plate. You take a piece of it to pick up the greens.
+#githeri|Githeri
+Maize and beans, simple and filling.
+- Soak the maize and beans, then cook them together for a good hour.
+- Fry the onion and tomato with the curry powder.
+- Add the diced carrot and potato, then the maize and beans with a little of their water.
+- Simmer for twenty minutes and finish with the coriander.
+#vindaye|Fish vindaye
+Fried fish marinated in mustard and turmeric.
+- Fry the sliced fish and drain it.
+- Pound the mustard seeds, then fry them with the turmeric, garlic and ginger.
+- Add the onion in wedges and the chilli, for one minute only, then the vinegar.
+- Pour over the fish. It is better the next day, with rice.
+#rolex|Rolex
+A vegetable omelette rolled in a chapati.
+- Beat the eggs with the onion, red pepper and cabbage, all very finely chopped.
+- Pour into an oiled pan and let it set.
+- Place {chapati} on the omelette while still moist and flip it all over.
+- Add slices of tomato, roll up tightly and eat standing: the name comes from "rolled eggs".
+#matoke|Matoke
+Green bananas simmered in a meat sauce.
+- Brown the meat with the onion, garlic and ginger.
+- Add the curry powder and tomato, cover with water and cook until tender.
+- Add {matoke} in large pieces and cook covered.
+- Mash a few pieces to thicken the sauce and finish with the coriander.
+#isombe|Isombe
+Cassava leaves with peanut, aubergine and red pepper.
+- Boil {feuilles_manioc} until very tender.
+- Add the onion, red pepper and aubergine, cut small.
+- Mix the peanut butter and {huile_palme}, then pour into the pot.
+- Let it thicken for ten minutes and serve with the rice.
+#ladob|Ladob
+Bananas and sweet potato in vanilla coconut milk.
+- Cut the ripe plantains lengthways and slice the sweet potato.
+- Cover with coconut milk, then add the sugar, vanilla and nutmeg.
+- Simmer for twenty minutes without stirring, so the bananas stay whole.
+- Serve warm or cold, coated in its own cream.
+#bariis|Bariis iskukaris
+Wedding rice, with lamb, raisins and saffron.
+- Cook the meat in water with the cinnamon and cardamom. Keep the broth.
+- Soften the onion in the butter, then add the garlic, cumin, coriander and tomato.
+- Add the rice, cover with broth and drizzle with steeped saffron.
+- Brown the meat in the oven, lay it on the rice and scatter with raisins.
+#combo|Combo
+A thick spinach and peanut stew with beef.
+- Brown the meat with the onion and garlic, then cover with water and cook until tender.
+- Stir in the peanut butter: the sauce gets very thick, as it should.
+- Add the tomato and spinach, and cook until the peanut oil shines on the surface.
+- Serve with {kisra}.
+#chipsi|Chipsi mayai
+A chip omelette, queen of the street.
+- Cut the potatoes into chips and fry until golden.
+- Put them in a pan with the onion and chilli.
+- Pour over the beaten eggs and let them set, then flip like a tortilla.
+- Serve with a tomato and cabbage salad.
+#vitumbua|Vitumbua
+Little rice cakes with coconut milk and cardamom.
+- Mix the rice flour, sugar, yeast and cardamom with lukewarm coconut milk.
+- Cover and leave to rise until the batter bubbles.
+- Pour into a well-oiled pan with small hollows.
+- Turn the cakes when the edges are golden. Serve hot.
+#bobotie|Bobotie
+Curried mince under a golden egg custard.
+- Soak the bread in half the milk, then mash it.
+- Fry the onion and meat with the curry powder and turmeric.
+- Add the bread, jam, raisins and vinegar, and press into an ovenproof dish.
+- Beat the eggs with the rest of the milk, pour over, lay the bay leaves on top and bake until golden.
+#bunny|Bunny chow
+A curry served in a hollowed-out loaf, born in Durban.
+- Fry the onion, garlic and ginger, then the curry powder and cinnamon.
+- Add the meat and tomato, cover with water and simmer for an hour.
+- Add the potatoes and the cooked beans, and let it thicken.
+- Cut an unsliced loaf in half, hollow it out, fill with curry and put the crumb back on top.
+#muamba|Muamba de galinha
+Chicken in palm oil, with pumpkin and okra.
+- Marinate the chicken with the lemon, garlic and chilli.
+- Brown it in {huile_palme}, then add the onion and tomato.
+- Add the pumpkin and a little water, then the okra at the end.
+- Serve with funge: flour cooked in water, beaten until smooth.
+#seswaa|Seswaa
+Beef boiled for hours, then pounded.
+- Put the meat in a pot with the onion, bay leaf, pepper and salt, and cover with water.
+- Cook for three hours over low heat, until it falls apart by itself.
+- Drain and pound the meat with a wooden spoon, then return it to a little of its juice.
+- Serve with a thick maize porridge and sautéed collard greens.
+#umbidvo|Umbidvo wetintsanga
+Pumpkin leaves with pounded peanuts.
+- Wash {feuilles_courge}, chop them and cook in very little water.
+- Add the onion and tomato.
+- Pound the peanuts to a powder and mix into the leaves. Let it thicken.
+- Serve with a thick maize porridge.
+#moroho|Papa le moroho
+Firm maize porridge with sautéed leaves.
+- Sprinkle the flour into salted boiling water and stir until the dough is firm.
+- Cover and cook for twenty minutes over very low heat.
+- Fry the onion, then the chopped collard greens and spinach, with the chilli.
+- Let them wilt in their own water and serve beside the papa.
+#chambo|Chambo and nsima
+Grilled lake fish with its maize paste.
+- Slash the fish, rub it with salt and lemon, then fry or grill it.
+- Soften the onion and tomato with the curry powder for the sauce.
+- Sauté the collard greens, cut into strips.
+- Make the nsima: flour in boiling water, worked until very firm.
+#matapa|Matapa
+Cassava leaves with peanut, coconut and prawns.
+- Pound {feuilles_manioc} with the garlic and boil them for a long time.
+- Grind the peanuts and add them with the onion and coconut milk.
+- Simmer until the sauce is thick.
+- Add the prawns just before serving, with the rice.
+#piripiri|Frango piri-piri
+Grilled chicken marinated in chilli, garlic and lemon.
+- Blend the chilli, garlic, lemon, paprika and oil.
+- Open the chicken out flat and marinate it for several hours with the bay leaf.
+- Grill over medium heat, basting often.
+- Serve with chips and the rest of the sauce, which you must boil first.
+#kapana|Kapana
+Beef strips grilled at the market and dipped in chilli.
+- Cut the meat into strips and grill over very high heat.
+- Cut the tomato, onion and chilli into small dice, with some salt.
+- Mix salt and the chilli powder on a sheet of paper.
+- Dip each hot piece in the chilli, then in the salad, with bread.
+#ifisashi|Ifisashi
+Green leaves in a peanut cream.
+- Pound the raw peanuts to a fine powder.
+- Boil the peanuts with the tomato and onion, stirring: it sticks easily.
+- Add the shredded collard greens and cook until the sauce is creamy.
+- Serve with a firm nshima.
+#sadza|Sadza ne nyama
+Maize paste with a beef stew and leaves.
+- Brown the meat, then add the onion, garlic and tomato.
+- Cover with water and simmer until the sauce has reduced.
+- Mix a little flour with cold water, bring to the boil, then beat in the rest.
+- Sauté the collard greens and serve it all together.

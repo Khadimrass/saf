@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from . import donnees, moteur
+from .langue import t
 
 PAS = {"g": 5, "ml": 5, "pièce": 0.5, "c. à soupe": 0.5, "gousse": 1, "botte": 0.5, "feuille": 1, "pincée": 1, "sachet": 0.5}
 PLURIEL = {"pièce": "pièces", "gousse": "gousses", "botte": "bottes", "feuille": "feuilles", "pincée": "pincées", "sachet": "sachets"}
@@ -30,6 +31,17 @@ MEME_POIDS = {
     "perles",
     "pates",
 }
+UNITES_EN = {
+    "g": ("g", "g"),
+    "ml": ("ml", "ml"),
+    "pièce": ("piece", "pieces"),
+    "c. à soupe": ("tbsp", "tbsp"),
+    "gousse": ("clove", "cloves"),
+    "botte": ("bunch", "bunches"),
+    "feuille": ("leaf", "leaves"),
+    "pincée": ("pinch", "pinches"),
+    "sachet": ("sachet", "sachets"),
+}
 SECS = {"corete"}  # des feuilles séchées pèsent bien moins que des fraîches : le même poids n'aurait pas de sens
 AGRUMES = {"citron", "citron_vert"}  # entre eux, un pour un ; du vinaigre ou du tamarin à la place, cela se dose en goûtant
 
@@ -52,6 +64,8 @@ def quantite(par_personne: float, unite: str, personnes: int) -> str:
     if brut >= 200 and unite in ("g", "ml"):
         pas = 50
     n = max(pas, math.ceil(brut / pas - 1e-9) * pas if unite not in ("g", "ml") else round(brut / pas) * pas)
+    if t(False, True):
+        return f"{n:g} {UNITES_EN[unite][n > 1]}"
     texte = f"{n:g}".replace(".", ",")
     return f"{texte} {PLURIEL.get(unite, unite) if n >= 2 else unite}"
 
@@ -59,6 +73,10 @@ def quantite(par_personne: float, unite: str, personnes: int) -> str:
 def majuscule_turque(s: str) -> str:
     """En turc, la majuscule de « i » est « İ »."""
     return ("İ" if s[0] == "i" else s[0].upper()) + s[1:]
+
+
+def allergene(nom: str) -> str:
+    return t(nom, moteur.ALLERGENES_EN[nom])
 
 
 def _produit(ident: str, comptoir: str | None = None) -> dict:
@@ -71,18 +89,22 @@ def _produit(ident: str, comptoir: str | None = None) -> dict:
         "wolof": i["wolof"],
         "turc": i["turc"],
         "phrase": f"{majuscule_turque(i['turc'])} var mı?" if i["turc"] else None,
-        "traduction": f"Avez-vous {i['article']} ?",
+        "traduction": t(f"Avez-vous {i['article']} ?", f"Do you have {i['article']}?"),
         "demande": comptoir,
         "rare": i["dispo"] == "cherche",
-        "lieu": {"id": i["lieu"], **lieu} if lieu else None,
-        "allergenes": i["allergenes"],
+        "lieu": {"id": i["lieu"], **lieu, "nom": t(lieu["nom"], donnees.LIEUX_EN[i["lieu"]])} if lieu else None,
+        "allergenes": [allergene(a) for a in i["allergenes"]],
     }
 
 
 def _et(noms) -> str:
     """« paprika, piment et fenugrec »"""
     *debut, fin = noms
-    return f"{', '.join(debut)} et {fin}" if debut else fin
+    return f"{', '.join(debut)} {t('et', 'and')} {fin}" if debut else fin
+
+
+def _avec(q: str, suite: str) -> str:
+    return t(f"{q}, {suite} à ajouter peu à peu", f"{q}, then add {suite} little by little")
 
 
 def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
@@ -102,13 +124,13 @@ def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
         "nom": _et(p["nom"] for p in produits),
         "note": c.note,
         "explication": moteur.expliquer(c),
-        "garde": [moteur.NOMS_ROLES[r] for r in c.garde],
-        "perd": [moteur.NOMS_ROLES[r] for r in c.perd],
-        "nouveaux_allergenes": moteur.nouveaux_allergenes(de, c.ids),
+        "garde": [t(*moteur.NOMS_ROLES[r]) for r in c.garde],
+        "perd": [t(*moteur.NOMS_ROLES[r]) for r in c.perd],
+        "nouveaux_allergenes": [allergene(a) for a in moteur.nouveaux_allergenes(de, c.ids)],
         "deja_vu": c.deja_vu,
         "sources": c.sources,
-        "quantite": (f"{q}, {_et(p['nom'] for p in produits[1:])} à ajouter peu à peu" if q and len(produits) > 1 else q)
-        or "peu à peu, en goûtant",
+        "quantite": (_avec(q, _et(p["nom"] for p in produits[1:])) if q and len(produits) > 1 else q)
+        or t("peu à peu, en goûtant", "little by little, to taste"),
     }
 
 
@@ -119,7 +141,9 @@ def _preuve(ident: str) -> str | None:
         return None
     turcs = donnees.especes().get(i["espece"], {}).get("noms", {}).get("tr", [])
     connu = any(i["turc"].lower() == t.lower() for t in turcs)
-    return f"Même espèce : {i['espece']}" + (", nom turc vérifié sur GBIF" if connu else "")
+    return t(f"Même espèce : {i['espece']}", f"Same species: {i['espece']}") + (
+        t(", nom turc vérifié sur GBIF", ", Turkish name checked on GBIF") if connu else ""
+    )
 
 
 def ligne(l: dict, personnes: int, manque: set[str]) -> dict:
@@ -130,7 +154,7 @@ def ligne(l: dict, personnes: int, manque: set[str]) -> dict:
     base = {
         "id": ids[0],
         "ids": ids,
-        "pays": " et ".join(tous[i]["nom"] for i in ids),
+        "pays": _et(tous[i]["nom"] for i in ids),
         "wolof": tous[ids[0]]["wolof"],
         "quantite_pays": quantite(l["quantite"], l["unite"], personnes),
         "ecartes": sorted(manque & connus),
@@ -139,7 +163,7 @@ def ligne(l: dict, personnes: int, manque: set[str]) -> dict:
     }
     if all(moteur.vendu_ici(i) for i in ids) and not manque & set(ids):
         p = _produit(ids[0], demande(ids[0], l["quantite"], l["unite"], personnes))
-        change = p["turc"].lower() != tous[ids[0]]["nom"].lower()
+        change = p["turc"].lower() != donnees.francais(ids[0]).lower()  # le statut ne dépend pas de la langue du lecteur
         statut = "autre_nom" if change else "pareil"
         return {**base, "statut": statut, "ici": p, "quantite": base["quantite_pays"], "preuve": _preuve(ids[0]), "autres": choix}
     if not choix:
@@ -152,7 +176,7 @@ def _etape(e: dict, lignes: dict[str, dict]) -> dict:
     tous = donnees.ingredients()
     ici, pays = e["texte"], e["texte"]
     for ident, l in lignes.items():
-        au_pays = " et ".join(tous[i]["article"] for i in l["ids"])
+        au_pays = _et(tous[i]["article"] for i in l["ids"])
         produits = l["remplacant"]["produits"] if l["statut"] == "remplace" else None
         chez_nous = _et(tous[p["id"]]["article"] for p in produits) if produits else au_pays
         ici, pays = ici.replace("{" + ident + "}", chez_nous), pays.replace("{" + ident + "}", au_pays)
@@ -183,6 +207,13 @@ def plat(ident: str, personnes: int = 4, manque: set[str] | None = None) -> dict
 def resume(lignes: list[dict]) -> str:
     n = sum(l["statut"] == "remplace" for l in lignes)
     rares = [l["pays"] for l in lignes if l["ici"] and l["ici"]["rare"]]
+    if t(False, True):
+        debut = (
+            "Nothing to replace: everything can be found in Turkey."
+            if n == 0
+            else f"{'One ingredient' if n == 1 else f'{n} ingredients'} to replace, the rest can be found in Turkey."
+        )
+        return debut + (f" Harder to find: {', '.join(rares)}." if rares else "")
     debut = (
         "Rien à remplacer : tout se trouve en Turquie."
         if n == 0

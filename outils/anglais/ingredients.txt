@@ -1,0 +1,150 @@
+thiof|thiof|white grouper
+bar|sea bass
+daurade|sea bream
+guedj|guedj
+yet|yét
+netetou|nététou
+kethiakh|kéthiakh
+sauce_poisson|fish sauce
+anchois|salted anchovies|salted anchovy fillets
+crevettes_sechees|dried shrimp
+maquereau_fume|smoked mackerel
+miso|miso
+sauce_soja|soy sauce
+riz_brise|broken rice
+riz_jasmin|jasmine rice
+riz_baldo|baldo rice
+gombo|okra
+courgette|courgette|courgettes
+manioc|cassava
+patate_douce|sweet potato|sweet potatoes
+pomme_de_terre|potato|potatoes
+chou|cabbage
+aubergine|aubergine|aubergines
+carotte|carrot|carrots
+citron_vert|lime|limes
+citron|lemon|lemons
+kaani|kaani|habanero chilli
+piment_rouge|red chilli|hot red chillies
+tamarin|tamarind
+concentre_tomate|tomato paste
+oignon|onion|onions
+ail|garlic
+persil|parsley
+laurier|bay leaf|bay leaves
+huile|sunflower oil
+huile_palme|red palm oil
+paprika|sweet paprika
+beurre|butter
+poulet|chicken
+boeuf|beef|diced beef
+moutarde|mustard
+olives|green olives
+vinaigre|vinegar
+pate_arachide|peanut butter|unsweetened peanut butter
+semoule_mil|thiakry (millet pearls)|millet pearls
+kuskus|Turkish kuskus|kuskus
+boulgour_fin|fine bulgur
+lait_caille|soured milk
+yaourt|yoghurt|plain yoghurt
+kefir|kefir
+sucre|sugar
+raisins_secs|raisins
+muscade|nutmeg
+vanille|vanilla
+bissap|bissap flowers|dried hibiscus flowers
+menthe|mint|fresh mint
+gingembre|ginger|fresh ginger
+agneau|lamb|diced lamb
+palamut|bonito
+thon|fresh tuna
+crevettes|fresh prawns
+oeuf|eggs
+tomate|tomato|tomatoes
+poivron|red pepper|red peppers
+navet|turnip|turnips
+potiron|pumpkin
+celeri|celery
+haricots_verts|green beans
+concombre|cucumber
+epinards|spinach
+cresson|watercress
+oseille|sorrel
+oseille_guinee|bissap leaves
+ndole|ndolé leaves
+feuilles_manioc|pounded cassava leaves
+plantain|plantain|ripe plantains
+igname|yam
+niebe|black-eyed peas
+pois_chiches|chickpeas
+lentilles|green lentils
+lentilles_corail|red lentils
+couscous|fine couscous
+attieke|attiéké
+vermicelles|vermicelli
+riz_long|long-grain basmati rice|long-grain rice
+farine|wheat flour
+farine_riz|rice flour
+levure|baker's yeast
+injera|injera
+lavas|lavaş
+arachides|raw peanuts
+egusi|egusi seeds|ground egusi seeds
+graines_courge|pumpkin seeds|ground pumpkin seeds
+lait_coco|coconut milk
+huile_olive|olive oil
+smen|smen (aged butter)|smen
+niter_kibbeh|niter kibbeh (spiced butter)|niter kibbeh
+citron_confit|preserved lemon
+bouye|bouye (baobab fruit)|baobab powder
+fleur_oranger|orange blossom water
+coriandre|fresh coriander
+the_vert|green tea
+poivre|black pepper
+safran|saffron
+curcuma|turmeric
+cumin|cumin
+gingembre_poudre|ground ginger
+ras_el_hanout|ras el hanout
+curry|curry powder
+thym|thyme
+piment_poudre|chilli powder
+fenugrec|fenugreek
+berbere|berbere
+frik|freekeh (smoked green wheat)|freekeh
+macaronis|macaroni
+corete|dried jute mallow leaves
+coriandre_moulue|ground coriander
+cardamome|cardamom
+cannelle|cinnamon
+clou_girofle|cloves
+farine_orge|barley flour
+feves|dried broad beans
+haricots_rouges|red kidney beans
+huile_sesame|sesame oil
+harissa|harissa
+pate_piment|chilli paste
+pain|bread
+farine_mais|maize flour
+farine_mil|millet flour
+foufou|fufu flour (cassava)|fufu flour
+moringa|moringa leaves
+gboma|gboma leaves
+feuilles_patate|sweet potato leaves
+feuilles_courge|pumpkin leaves
+feuilles_sorgho|sorghum leaves
+bicarbonate|baking soda|a pinch of baking soda
+chou_vert|collard greens
+mais|cracked maize
+linguica|linguiça (smoked sausage)|linguiça
+sucuk|sucuk
+noix_palme|palm nut sauce
+tilapia|tilapia
+chapati|chapati|chapatis
+kisra|kisra (sorghum flatbread)|kisra
+matoke|green cooking banana|green cooking bananas
+moutarde_graines|mustard seeds
+boeuf_hache|minced beef
+lait|milk
+confiture_abricot|apricot jam
+beurre_karite|shea butter

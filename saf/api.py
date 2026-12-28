@@ -6,11 +6,12 @@ import mimetypes
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 
-from . import donnees, moteur, preparer
+from . import donnees, langue, moteur, preparer
+from .langue import t
 
 RACINE = Path(__file__).resolve().parent.parent
 WEB_DIR = Path(os.environ.get("WEB_DIR", RACINE / "frontend" / "dist"))
@@ -20,7 +21,7 @@ SANS = Query([], max_length=30, description="Produits que le marché n'avait pas
 # L'image Docker allégée ne connaît pas ce type : les vignettes partaient comme du texte
 mimetypes.add_type("image/webp", ".webp")
 
-app = FastAPI(title="Saf", version="1.0")
+app = FastAPI(title="Saf", version="1.0", dependencies=[Depends(langue.choisir)])
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
@@ -50,7 +51,7 @@ def pays():
 def plat(ident: str, personnes: int = PERSONNES, sans: list[str] = SANS):
     p = preparer.plat(ident, personnes, set(sans))
     if not p:
-        raise HTTPException(404, "Ce plat n'est pas encore dans Saf.")
+        raise HTTPException(404, t("Ce plat n'est pas encore dans Saf.", "This dish is not in Saf yet."))
     return p
 
 
@@ -75,7 +76,7 @@ def methode():
         "publies": [
             {
                 "de": donnees.ingredients()[p["de"]]["nom"],
-                "vers": " et ".join(donnees.ingredients()[v]["nom"] for v in p["vers"]),
+                "vers": t(" et ", " and ").join(donnees.ingredients()[v]["nom"] for v in p["vers"]),
                 "sources": p["sources"],
             }
             for p in donnees.publies()

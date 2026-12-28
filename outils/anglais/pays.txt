@@ -1,0 +1,53 @@
+senegal|Senegal
+benin|Benin
+burkina|Burkina Faso
+capvert|Cape Verde
+ivoire|Ivory Coast
+gambie|The Gambia
+ghana|Ghana
+guinee|Guinea
+bissau|Guinea-Bissau
+liberia|Liberia
+mali|Mali
+mauritanie|Mauritania
+niger|Niger
+nigeria|Nigeria
+sierraleone|Sierra Leone
+togo|Togo
+maroc|Morocco
+algerie|Algeria
+egypte|Egypt
+libye|Libya
+soudan|Sudan
+tunisie|Tunisia
+cameroun|Cameroon
+centrafrique|Central African Republic
+congo|Congo
+rdc|DR Congo
+gabon|Gabon
+guineeequatoriale|Equatorial Guinea
+saotome|São Tomé and Príncipe
+tchad|Chad
+ethiopie|Ethiopia
+burundi|Burundi
+comores|Comoros
+djibouti|Djibouti
+erythree|Eritrea
+kenya|Kenya
+maurice|Mauritius
+ouganda|Uganda
+rwanda|Rwanda
+seychelles|Seychelles
+somalie|Somalia
+soudansud|South Sudan
+tanzanie|Tanzania
+afriquesud|South Africa
+angola|Angola
+botswana|Botswana
+eswatini|Eswatini
+lesotho|Lesotho
+malawi|Malawi
+mozambique|Mozambique
+namibie|Namibia
+zambie|Zambia
+zimbabwe|Zimbabwe
