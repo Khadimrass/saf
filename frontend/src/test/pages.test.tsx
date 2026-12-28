@@ -7,7 +7,9 @@ import { panier } from "../lib/panier";
 import reponses from "./reponses.json";
 
 const API: [RegExp, unknown][] = [
+  [/^\/api\/pays$/, reponses.pays],
   [/^\/api\/plats$/, reponses.plats],
+  [/^\/api\/plats\/tajine/, reponses.tajine],
   [/^\/api\/ingredients$/, reponses.ingredients],
   [/^\/api\/plats\/thieb.*sans=sauce_poisson/, reponses.thieb_sans_sauce],
   [/^\/api\/plats\/thieb/, reponses.thieb],
@@ -61,10 +63,30 @@ it("la préparation suit la version choisie", async () => {
 it("la recherche ouvre le bon plat au clavier", async () => {
   const u = ouvrir("/plat/thieb");
   await screen.findAllByText("beyaz lahos");
-  await u.click(screen.getByRole("button", { name: "Chercher un ingrédient" }));
+  await u.click(screen.getByRole("button", { name: "Chercher un plat ou un ingrédient" }));
   await u.type(screen.getByRole("combobox"), "palme{Enter}");
   expect(await screen.findByRole("heading", { name: "Soupou kandja" })).toBeVisible();
   expect(await screen.findByRole("heading", { name: "huile et paprika doux" })).toBeVisible();
+});
+
+it("choisir un pays ouvre ses plats, et seulement les siens", async () => {
+  const u = ouvrir("/plat/thieb");
+  await u.click(await screen.findByRole("button", { name: "Maroc" }));
+  expect(await screen.findByRole("heading", { name: "Tajine de poulet" })).toBeVisible();
+  const plats = within(screen.getByRole("group", { name: "Plats, Maroc" })).getAllByRole("button");
+  expect(plats.map((p) => p.textContent)).toEqual(["Tajine de poulet", "Couscous aux sept légumes", "Harira", "Thé à la menthe"]);
+  expect(screen.getByRole("button", { name: "Maroc" })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.queryByRole("button", { name: "Mafé" })).not.toBeInTheDocument();
+});
+
+it("chercher un pays montre ses plats", async () => {
+  const u = ouvrir("/plat/thieb");
+  await screen.findByRole("button", { name: "Maroc" });
+  await u.click(screen.getByRole("button", { name: "Chercher un plat ou un ingrédient" }));
+  await u.type(screen.getByRole("combobox"), "maroc");
+  expect(screen.getAllByRole("option")).toHaveLength(4);
+  await u.keyboard("{Enter}");
+  expect(await screen.findByRole("heading", { name: "Tajine de poulet" })).toBeVisible();
 });
 
 it("cocher un article fait avancer la jauge, et tout décocher se rattrape", async () => {

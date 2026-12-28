@@ -82,6 +82,9 @@ describe("les gestes", () => {
 });
 
 describe("le bol", () => {
+  // jsdom ne sait pas dessiner : un pinceau qui accepte tout suffit pour construire les objets
+  const pinceau: object = new Proxy({}, { get: (_, nom) => (nom === "createRadialGradient" ? () => ({ addColorStop: () => {} }) : () => {}), set: () => true });
+  beforeAll(() => void vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(pinceau as never));
   it("deux noms ne se couvrent jamais", () => {
     const poses = [cadre(200, 100, 90, "droite")];
     expect(placer(200, 300, 90, 800, poses)).toBe("droite");
@@ -90,8 +93,15 @@ describe("le bol", () => {
   });
   it("chaque plat a son décor et des étiquettes qui existent dans la recette", () => {
     expect(Object.keys(DECORS).sort()).toEqual(reponses.plats.map((p) => p.id).sort());
-    const lignes = new Set(thieb.ingredients.map((l) => l.id));
-    for (const id of ETIQUETTES.thieb) expect(lignes).toContain(id);
+    expect(Object.keys(ETIQUETTES).sort()).toEqual(Object.keys(DECORS).sort());
+    const dans = new Map(reponses.plats.map((p) => [p.id, new Set(reponses.ingredients.filter((i) => i.plats.includes(p.id)).map((i) => i.id))]));
+    for (const [plat, ids] of Object.entries(ETIQUETTES)) for (const id of ids) expect(dans.get(plat), `${plat} : ${id}`).toContain(id);
+  });
+  it.each(Object.keys(ETIQUETTES))("%s : chaque étiquette a un objet où s'accrocher", (plat) => {
+    const d = DECORS[plat]();
+    const objets = [...d.objets, ...d.echanges].map((x) => x.id);
+    expect(new Set(objets).size, "deux objets portent le même nom").toBe(objets.length);
+    for (const id of ETIQUETTES[plat]) expect(objets).toContain(id);
   });
   it("chaque produit de la recette est dessiné", () => {
     for (const p of [thieb, kandja]) for (const a of articles(p)) expect(PRODUITS).toHaveProperty(a.produit.id);
