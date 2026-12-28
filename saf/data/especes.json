@@ -16,6 +16,35 @@
    ]
   }
  },
+ "Acmella oleracea": {
+  "trouve": true,
+  "gbif": 5386764,
+  "nom_accepte": "Acmella oleracea",
+  "noms": {
+   "fr": [
+    "Brède mafane",
+    "Brèdes mafane",
+    "Créosote",
+    "cresson du Brazil",
+    "cresson du Para"
+   ]
+  }
+ },
+ "Adansonia digitata": {
+  "trouve": true,
+  "gbif": 5406695,
+  "nom_accepte": "Adansonia digitata",
+  "noms": {
+   "fr": [
+    "Baobab",
+    "Baobab digité, Baobab, Calebassier du Sénégal, Pain de singe",
+    "Baobab digité, Baobab, Pain de singe, Calebassier du Sénégal",
+    "baobab africain",
+    "calebassier du Sénégal",
+    "pain de singe"
+   ]
+  }
+ },
  "Allium cepa": {
   "trouve": true,
   "gbif": 2857697,
@@ -56,6 +85,23 @@
     "Sarmisak disi",
     "Sarmısak",
     "sarımsak"
+   ]
+  }
+ },
+ "Apium graveolens": {
+  "trouve": true,
+  "gbif": 5371879,
+  "nom_accepte": "Apium graveolens",
+  "noms": {
+   "fr": [
+    "Celeri",
+    "Cèleri",
+    "Céleri",
+    "Céleri, Céleri odorant",
+    "Céleri-branche",
+    "céleri",
+    "céleri à côte",
+    "céleri à côtes"
    ]
   }
  },
@@ -100,6 +146,49 @@
     "Lahana/Karnabahar/Brokoli",
     "karnabahar",
     "lahana"
+   ]
+  }
+ },
+ "Brassica rapa": {
+  "trouve": true,
+  "gbif": 7903057,
+  "nom_accepte": "Brassica rapa",
+  "noms": {
+   "fr": [
+    "Chou champêtre",
+    "Chou champêtre, Navette des champs",
+    "Chou navet",
+    "Chou navet, Navet, Navet potager",
+    "Navet",
+    "Navet potager",
+    "Navette des champs",
+    "Rave",
+    "chou-rave",
+    "moutarde des oiseaux",
+    "navet",
+    "navette",
+    "navette d'été",
+    "navette dété"
+   ],
+   "tr": [
+    "Şalgam"
+   ]
+  }
+ },
+ "Camellia sinensis": {
+  "trouve": true,
+  "gbif": 3189635,
+  "nom_accepte": "Camellia sinensis",
+  "noms": {
+   "fr": [
+    "Camélia de Chine",
+    "Thé, Théier",
+    "arbre à thé",
+    "thé",
+    "théier"
+   ],
+   "tr": [
+    "çay"
    ]
   }
  },
@@ -154,6 +243,23 @@
    ]
   }
  },
+ "Cicer arietinum": {
+  "trouve": true,
+  "gbif": 2947311,
+  "nom_accepte": "Cicer arietinum",
+  "noms": {
+   "fr": [
+    "Cicer tete de belier",
+    "Pois chiche",
+    "Pois chiche, Tête-de-bélier",
+    "Pois-chiche",
+    "pois chiche"
+   ],
+   "tr": [
+    "Nohut"
+   ]
+  }
+ },
  "Citrus aurantiifolia": {
   "trouve": true,
   "gbif": 3190164,
@@ -170,6 +276,26 @@
     "limettier des Antilles",
     "limettier mexicain",
     "pomme d'Adam"
+   ]
+  }
+ },
+ "Citrus aurantium": {
+  "trouve": true,
+  "gbif": 8077391,
+  "nom_accepte": "Citrus aurantium",
+  "noms": {
+   "fr": [
+    "Bigarade, Bigaradier",
+    "Bigaradier",
+    "Bigaradier, Bigarade, Oranger amer, Orange amère",
+    "Oranger amer",
+    "Oranger amer, Bigaradier",
+    "bigaradier",
+    "clémentinier",
+    "oranger amer"
+   ],
+   "tr": [
+    "Turunç"
    ]
   }
  },
@@ -193,6 +319,95 @@
    ]
   }
  },
+ "Cocos nucifera": {
+  "trouve": true,
+  "gbif": 2735117,
+  "nom_accepte": "Cocos nucifera",
+  "noms": {
+   "fr": [
+    "Cocotier",
+    "Cocotier commun, Cocotier",
+    "Cocotier commun, Cocotier, Coco, Pied coco",
+    "cocotier"
+   ],
+   "tr": [
+    "Hindistan cevizi"
+   ]
+  }
+ },
+ "Coriandrum sativum": {
+  "trouve": true,
+  "gbif": 3034871,
+  "nom_accepte": "Coriandrum sativum",
+  "noms": {
+   "fr": [
+    "Coriandre",
+    "Coriandre cultivee",
+    "Coriandre cultivé, Coriandre",
+    "Coriandre cultivée",
+    "Coriandre cultivée, Cotomili, Coriandre, Persil arabe",
+    "coriandre",
+    "coriandre cultivé",
+    "coriandre cultivée"
+   ],
+   "tr": [
+    "Kişniş"
+   ]
+  }
+ },
+ "Crocus sativus": {
+  "trouve": true,
+  "gbif": 2747430,
+  "nom_accepte": "Crocus sativus",
+  "noms": {
+   "fr": [
+    "Crocus cultive",
+    "Crocus cultivé",
+    "Crocus cultivé, Safran cultivé, Safran",
+    "Crocus à safran",
+    "Safran",
+    "Safran cultivé",
+    "Safran d'Europe",
+    "safran"
+   ],
+   "tr": [
+    "Safran"
+   ]
+  }
+ },
+ "Cucumis sativus": {
+  "trouve": true,
+  "gbif": 2874569,
+  "nom_accepte": "Cucumis sativus",
+  "noms": {
+   "fr": [
+    "Concombre",
+    "Concombre cultivé, Concombre, Cornichon",
+    "Concombre cultivé, Cornichon",
+    "Cornichon cultivé, Concombre cultivé, Concombre, Cornichon",
+    "Courgette",
+    "concombre cultivé"
+   ],
+   "tr": [
+    "hıyar"
+   ]
+  }
+ },
+ "Cucurbita moschata": {
+  "trouve": true,
+  "gbif": 7393329,
+  "nom_accepte": "Cucurbita moschata",
+  "noms": {
+   "fr": [
+    "citrouille",
+    "courge musquée",
+    "pâtisson"
+   ],
+   "tr": [
+    "Bal kabağı"
+   ]
+  }
+ },
  "Cucurbita pepo": {
   "trouve": true,
   "gbif": 2874508,
@@ -213,6 +428,40 @@
    ],
    "tr": [
     "Sakız Kabağı"
+   ]
+  }
+ },
+ "Cuminum cyminum": {
+  "trouve": true,
+  "gbif": 3034775,
+  "nom_accepte": "Cuminum cyminum",
+  "noms": {
+   "fr": [
+    "Cumin",
+    "Cumin commun, Cumin",
+    "Cumin vrai",
+    "cumin de Malte"
+   ],
+   "tr": [
+    "Kimyon",
+    "Çemen"
+   ]
+  }
+ },
+ "Curcuma longa": {
+  "trouve": true,
+  "gbif": 2757624,
+  "nom_accepte": "Curcuma longa",
+  "noms": {
+   "fr": [
+    "Curcuma",
+    "Curcuma long, Safran, Curcuma, Curry, Safran des Indes, Safran pays",
+    "Curcuma, Safran des Indes, Safran calédonien, Safran des îles, Safran de montagne, Safran du pays, Faux safran, Safran",
+    "curcuma",
+    "safran des Indes"
+   ],
+   "tr": [
+    "zerdeçal"
    ]
   }
  },
@@ -292,6 +541,17 @@
    ]
   }
  },
+ "Dioscorea": {
+  "trouve": true,
+  "gbif": 2754367,
+  "nom_accepte": "Dioscorea",
+  "noms": {
+   "fr": [
+    "Dioscorée",
+    "Ignames"
+   ]
+  }
+ },
  "Elaeis guineensis": {
   "trouve": true,
   "gbif": 2731882,
@@ -325,6 +585,21 @@
    ],
    "wo": [
     "Thiof"
+   ]
+  }
+ },
+ "Eragrostis tef": {
+  "trouve": true,
+  "gbif": 2705325,
+  "nom_accepte": "Eragrostis tef",
+  "noms": {
+   "fr": [
+    "Tef",
+    "mil éthiopien",
+    "Éragrostide d'Abyssinie",
+    "Éragrostide tef",
+    "Éragrostide tef, Éragrostis tef, Tef, Teff",
+    "Éragrostis d'Abyssinie"
    ]
   }
  },
@@ -372,11 +647,44 @@
    ]
   }
  },
+ "Lens culinaris": {
+  "trouve": true,
+  "gbif": 3973001,
+  "nom_accepte": "Vicia lens",
+  "noms": {
+   "fr": [
+    "Lentille",
+    "Lentille alimentaire",
+    "Lentille comestible",
+    "Lentille culinaire, Lentille comestible",
+    "Lentille cultivée",
+    "Lentille cultivée, Lentille alimentaire, Lentille",
+    "lentille",
+    "lentille cultivée"
+   ],
+   "tr": [
+    "Ferrini",
+    "Mercimek"
+   ]
+  }
+ },
  "Manihot esculenta": {
   "trouve": true,
   "gbif": 3060998,
   "nom_accepte": "Manihot esculenta",
   "noms": {}
+ },
+ "Melothria sphaerocarpa": {
+  "trouve": true,
+  "gbif": 4939916,
+  "nom_accepte": "Melothria sphaerocarpa",
+  "noms": {
+   "fr": [
+    "egousi-itoo",
+    "gousi",
+    "égousi"
+   ]
+  }
  },
  "Mentha spicata": {
   "trouve": true,
@@ -398,6 +706,19 @@
    ]
   }
  },
+ "Musa paradisiaca": {
+  "trouve": true,
+  "gbif": 2762752,
+  "nom_accepte": "Musa paradisiaca",
+  "noms": {
+   "fr": [
+    "Banane carrée, Banane cornée, Figue blanc, Bananier, Plantain",
+    "Bananier",
+    "banane plantain",
+    "bananier"
+   ]
+  }
+ },
  "Myristica fragrans": {
   "trouve": true,
   "gbif": 5406817,
@@ -414,6 +735,33 @@
     "Küçük hindistan cevizi",
     "besbase",
     "masis"
+   ]
+  }
+ },
+ "Nasturtium officinale": {
+  "trouve": true,
+  "gbif": 7701037,
+  "nom_accepte": "Nasturtium officinale",
+  "noms": {
+   "fr": [
+    "Cresson d'eau"
+   ]
+  }
+ },
+ "Olea europaea": {
+  "trouve": true,
+  "gbif": 5415040,
+  "nom_accepte": "Olea europaea",
+  "noms": {
+   "fr": [
+    "Olivier",
+    "Olivier d'Europe",
+    "Olivier européen",
+    "Oliviers",
+    "olivier"
+   ],
+   "tr": [
+    "Zeytin"
    ]
   }
  },
@@ -466,6 +814,88 @@
    ]
   }
  },
+ "Phaseolus vulgaris": {
+  "trouve": true,
+  "gbif": 5350452,
+  "nom_accepte": "Phaseolus vulgaris",
+  "noms": {
+   "fr": [
+    "Haricot",
+    "Haricot commun",
+    "Haricot commun, Haricot",
+    "Haricot cultive",
+    "haricot",
+    "haricot commun"
+   ],
+   "tr": [
+    "Fasulye",
+    "fasulye"
+   ]
+  }
+ },
+ "Piper nigrum": {
+  "trouve": true,
+  "gbif": 3086357,
+  "nom_accepte": "Piper nigrum",
+  "noms": {
+   "fr": [
+    "Poivrier noir",
+    "Poivrier noir, Poivre, Poivre blanc, Poivre noir, Poivre vert, Poivrier",
+    "poivre",
+    "poivre blanc",
+    "poivre noir"
+   ]
+  }
+ },
+ "Rumex acetosa": {
+  "trouve": true,
+  "gbif": 2888951,
+  "nom_accepte": "Rumex acetosa",
+  "noms": {
+   "fr": [
+    "Grande Oseille",
+    "Oseille commune",
+    "Oseille des prés",
+    "Patience oseille, Oseille des prés, Rumex oseille, Grande oseille, Oseille commune, Surelle",
+    "Rumex oseille",
+    "Surette",
+    "grande oseille",
+    "oseille commune",
+    "oseille de prés",
+    "oseille des prés",
+    "oseille sauvage",
+    "patience grande oseille",
+    "rumex oseille"
+   ]
+  }
+ },
+ "Sarda sarda": {
+  "trouve": true,
+  "gbif": 5208593,
+  "nom_accepte": "Sarda sarda",
+  "noms": {
+   "fr": [
+    "Bonite",
+    "Bonite à dos Rayé",
+    "Bonite à dos rayé",
+    "Bonite à dos rayé, Pelamide",
+    "Pélamide",
+    "bonite à dos rayé",
+    "pélamide"
+   ],
+   "tr": [
+    "Palammete cuvarita",
+    "Palamut",
+    "Palamut torik",
+    "Picaggia",
+    "Sirviola",
+    "Tordo rosso",
+    "Torik",
+    "Zilleyq",
+    "palamut"
+   ]
+  }
+ },
  "Scomber scombrus": {
   "trouve": true,
   "gbif": 2374149,
@@ -481,6 +911,22 @@
    "tr": [
     "Uskumru",
     "uskumru"
+   ]
+  }
+ },
+ "Solanum lycopersicum": {
+  "trouve": true,
+  "gbif": 2930137,
+  "nom_accepte": "Solanum lycopersicum",
+  "noms": {
+   "fr": [
+    "Pomme d'amour",
+    "Tomate comestible",
+    "Tomate comestible, Pomme d'amour",
+    "Tomate, Morelle tomate, Pomme d'amour",
+    "lyciet",
+    "tomate",
+    "tomate comestible"
    ]
   }
  },
@@ -542,6 +988,22 @@
    ]
   }
  },
+ "Spinacia oleracea": {
+  "trouve": true,
+  "gbif": 3083647,
+  "nom_accepte": "Spinacia oleracea",
+  "noms": {
+   "fr": [
+    "Epinard",
+    "Épinard",
+    "Épinard potager, Épinard, Épinard cultivé",
+    "épinard"
+   ],
+   "tr": [
+    "ıspanak"
+   ]
+  }
+ },
  "Tamarindus indica": {
   "trouve": true,
   "gbif": 2975768,
@@ -557,6 +1019,89 @@
    ],
    "tr": [
     "demirhindi"
+   ]
+  }
+ },
+ "Thunnus albacares": {
+  "trouve": true,
+  "gbif": 2374013,
+  "nom_accepte": "Thunnus albacares",
+  "noms": {
+   "fr": [
+    "Albacore",
+    "Grand fouet",
+    "Grand fouet, Thon jaune, Thon rouge",
+    "Thon jaune",
+    "Thon à nageoires jaunes",
+    "albacore",
+    "albacore à nageoires jaunes",
+    "thon à nageoires jaunes"
+   ],
+   "tr": [
+    "sari yuzgecli orkinos",
+    "sarı yüzgeçli orkinos"
+   ]
+  }
+ },
+ "Thymus vulgaris": {
+  "trouve": true,
+  "gbif": 5341442,
+  "nom_accepte": "Thymus vulgaris",
+  "noms": {
+   "fr": [
+    "Farigoule",
+    "Frigoule",
+    "Thym Commun",
+    "Thym commun",
+    "Thym commun, Farigoule",
+    "Thym commun, Thym",
+    "Thym des jardins",
+    "farigoule",
+    "frigoule",
+    "thym",
+    "thym commun",
+    "thym cultivé"
+   ]
+  }
+ },
+ "Trigonella foenum-graecum": {
+  "trouve": true,
+  "gbif": 5360475,
+  "nom_accepte": "Trigonella foenum-graecum",
+  "noms": {
+   "fr": [
+    "Fenugrec",
+    "Sénégrain",
+    "Trigonelle Fenugrec",
+    "Trigonelle fenugrec",
+    "Trigonelle fenugrec, Fenugrec, Sénégrain",
+    "fenugrec"
+   ],
+   "tr": [
+    "Çemen otu"
+   ]
+  }
+ },
+ "Vernonia amygdalina": {
+  "trouve": true,
+  "gbif": 3130899,
+  "nom_accepte": "Gymnanthemum amygdalinum",
+  "noms": {}
+ },
+ "Vigna unguiculata": {
+  "trouve": true,
+  "gbif": 2982583,
+  "nom_accepte": "Vigna unguiculata",
+  "noms": {
+   "fr": [
+    "Haricot kilomètre",
+    "Niébé",
+    "Voème",
+    "dolique de Chine"
+   ],
+   "tr": [
+    "Borulce",
+    "Börülce"
    ]
   }
  },
