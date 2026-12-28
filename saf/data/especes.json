@@ -16,20 +16,6 @@
    ]
   }
  },
- "Acmella oleracea": {
-  "trouve": true,
-  "gbif": 5386764,
-  "nom_accepte": "Acmella oleracea",
-  "noms": {
-   "fr": [
-    "Brède mafane",
-    "Brèdes mafane",
-    "Créosote",
-    "cresson du Brazil",
-    "cresson du Para"
-   ]
-  }
- },
  "Adansonia digitata": {
   "trouve": true,
   "gbif": 5406695,
@@ -123,6 +109,20 @@
    "tr": [
     "Yerfistigi",
     "yer fıstığı"
+   ]
+  }
+ },
+ "Brassica nigra": {
+  "trouve": true,
+  "gbif": 3042658,
+  "nom_accepte": "Brassica nigra",
+  "noms": {
+   "fr": [
+    "Chou noir",
+    "Chou noir, Moutarde noire",
+    "Moutarde noire",
+    "Sénevé noir",
+    "moutarde noire"
    ]
   }
  },
@@ -260,6 +260,23 @@
    ]
   }
  },
+ "Cinnamomum verum": {
+  "trouve": true,
+  "gbif": 3033987,
+  "nom_accepte": "Cinnamomum verum",
+  "noms": {
+   "fr": [
+    "Cannelier",
+    "Cannelier, Cannelier de Ceylan",
+    "Cannellier",
+    "cannelier de Ceylan"
+   ],
+   "tr": [
+    "Seylan tarçını",
+    "tarçın"
+   ]
+  }
+ },
  "Citrus aurantiifolia": {
   "trouve": true,
   "gbif": 3190164,
@@ -332,6 +349,21 @@
    ],
    "tr": [
     "Hindistan cevizi"
+   ]
+  }
+ },
+ "Corchorus olitorius": {
+  "trouve": true,
+  "gbif": 3152084,
+  "nom_accepte": "Corchorus olitorius",
+  "noms": {
+   "fr": [
+    "Corètte potagère, Jute potager, Jute rouge",
+    "Jute",
+    "corète potagère"
+   ],
+   "tr": [
+    "Mühliye"
    ]
   }
  },
@@ -565,6 +597,20 @@
    ]
   }
  },
+ "Elettaria cardamomum": {
+  "trouve": true,
+  "gbif": 2759871,
+  "nom_accepte": "Elettaria cardamomum",
+  "noms": {
+   "fr": [
+    "Cardamome",
+    "Élettari cardamone, Cardamome, Cœur d'amant, Petit cardamome"
+   ],
+   "tr": [
+    "Kakule"
+   ]
+  }
+ },
  "Epinephelus aeneus": {
   "trouve": true,
   "gbif": 2388415,
@@ -613,6 +659,32 @@
     "Oseille de Guinée",
     "oseille de Guinée",
     "roselle"
+   ]
+  }
+ },
+ "Hordeum vulgare": {
+  "trouve": true,
+  "gbif": 2706056,
+  "nom_accepte": "Hordeum vulgare",
+  "noms": {
+   "fr": [
+    "Escourgeon",
+    "Orge carrée",
+    "Orge commune",
+    "Orge commune, Escourgeon, Orge d'hiver, Orge à six rangs",
+    "Orge cultivee",
+    "Orge d'hiver",
+    "Orge à quatre rangs",
+    "Orge à six rangs",
+    "escourgeon",
+    "orge",
+    "orge carrée",
+    "orge commune",
+    "orge d'hiver",
+    "orge vulgaire"
+   ],
+   "tr": [
+    "Arpa"
    ]
   }
  },
@@ -706,6 +778,42 @@
    ]
   }
  },
+ "Moringa oleifera": {
+  "trouve": true,
+  "gbif": 3054181,
+  "nom_accepte": "Moringa oleifera",
+  "noms": {
+   "fr": [
+    "Brède médaille",
+    "Morongue",
+    "Morongue à huile",
+    "Morongue à huile, Brède fin de mois, Brède médaille, Brède morongue, Mouroungue",
+    "Morongue à huile, Morongue",
+    "Néverdier",
+    "ben ailée",
+    "ben-oléifere",
+    "maloko",
+    "moringa ailée",
+    "moulen kilé",
+    "mouroungue",
+    "néverdié",
+    "pois quénique"
+   ]
+  }
+ },
+ "Musa acuminata": {
+  "trouve": true,
+  "gbif": 2762680,
+  "nom_accepte": "Musa acuminata",
+  "noms": {
+   "fr": [
+    "Bananier, Bananier nain",
+    "Figue-banane, Figue bigarreau, Figue gabou, Figue gengeli, Figue gingéli, Figue mignonne, Figue nain, Figue rose, Figue rouge, Figue Saint Joseph, Figue val'ri, Mignonnette, Petite naine, Bananier, Bananier nain",
+    "bananier",
+    "bananier nain"
+   ]
+  }
+ },
  "Musa paradisiaca": {
   "trouve": true,
   "gbif": 2762752,
@@ -762,6 +870,18 @@
    ],
    "tr": [
     "Zeytin"
+   ]
+  }
+ },
+ "Oreochromis niloticus": {
+  "trouve": true,
+  "gbif": 4285694,
+  "nom_accepte": "Oreochromis niloticus",
+  "noms": {
+   "fr": [
+    "Tilapia du Nil",
+    "Tilapia du Nil, Tilapia, Lapia",
+    "tilapia du Nil"
    ]
   }
  },
@@ -914,6 +1034,22 @@
    ]
   }
  },
+ "Sesamum indicum": {
+  "trouve": true,
+  "gbif": 3172622,
+  "nom_accepte": "Sesamum indicum",
+  "noms": {
+   "fr": [
+    "Sésame",
+    "Sésame de l'Inde, Sésame",
+    "sésame"
+   ],
+   "tr": [
+    "Susam",
+    "susam"
+   ]
+  }
+ },
  "Solanum lycopersicum": {
   "trouve": true,
   "gbif": 2930137,
@@ -927,6 +1063,21 @@
     "lyciet",
     "tomate",
     "tomate comestible"
+   ]
+  }
+ },
+ "Solanum macrocarpon": {
+  "trouve": true,
+  "gbif": 2931415,
+  "nom_accepte": "Solanum macrocarpon",
+  "noms": {
+   "fr": [
+    "Petite bringelle marronne, Bringelle",
+    "anghive",
+    "aubergine africaine",
+    "aubergine gboma",
+    "gboma",
+    "grosse anghive"
    ]
   }
  },
@@ -968,6 +1119,29 @@
    ]
   }
  },
+ "Sorghum bicolor": {
+  "trouve": true,
+  "gbif": 2705181,
+  "nom_accepte": "Sorghum bicolor",
+  "noms": {
+   "fr": [
+    "Millet à balai",
+    "Sorgho",
+    "Sorgho bicolore",
+    "Sorgho bicolore, Sorgho commun, Millet à balai, Sorgho cultivé",
+    "Sorgho commun",
+    "Sorgho commun, Maïs cafre, Mapimbe",
+    "gran-millet",
+    "millet grand",
+    "sorgho",
+    "sorgho commun",
+    "sorgho-sucré"
+   ],
+   "tr": [
+    "Süpürge darisi"
+   ]
+  }
+ },
  "Sparus aurata": {
   "trouve": true,
   "gbif": 2392508,
@@ -1001,6 +1175,20 @@
    ],
    "tr": [
     "ıspanak"
+   ]
+  }
+ },
+ "Syzygium aromaticum": {
+  "trouve": true,
+  "gbif": 3183002,
+  "nom_accepte": "Syzygium aromaticum",
+  "noms": {
+   "fr": [
+    "Giroflier",
+    "giroflier"
+   ],
+   "tr": [
+    "karanfil"
    ]
   }
  },
@@ -1082,11 +1270,42 @@
    ]
   }
  },
+ "Triticum durum": {
+  "trouve": true,
+  "gbif": 12225945,
+  "nom_accepte": "Triticum durum",
+  "noms": {}
+ },
  "Vernonia amygdalina": {
   "trouve": true,
   "gbif": 3130899,
   "nom_accepte": "Gymnanthemum amygdalinum",
   "noms": {}
+ },
+ "Vicia faba": {
+  "trouve": true,
+  "gbif": 2974832,
+  "nom_accepte": "Vicia faba",
+  "noms": {
+   "fr": [
+    "Feve",
+    "Fève",
+    "Féverole",
+    "Vesce Fève",
+    "Vesce fève, Fève",
+    "Vesce fève, Fève, Féverole, Féverolle",
+    "fève",
+    "fève de marais",
+    "fève-commune",
+    "féverole",
+    "gourganne",
+    "vesce comestible",
+    "vesce fève"
+   ],
+   "tr": [
+    "Bakla"
+   ]
+  }
  },
  "Vigna unguiculata": {
   "trouve": true,
@@ -1102,6 +1321,17 @@
    "tr": [
     "Borulce",
     "Börülce"
+   ]
+  }
+ },
+ "Vitellaria paradoxa": {
+  "trouve": true,
+  "gbif": 2886750,
+  "nom_accepte": "Vitellaria paradoxa",
+  "noms": {
+   "fr": [
+    "arbre à beurre",
+    "karité"
    ]
   }
  },
@@ -1124,6 +1354,25 @@
    "tr": [
     "Asma",
     "üzüm"
+   ]
+  }
+ },
+ "Zea mays": {
+  "trouve": true,
+  "gbif": 5290052,
+  "nom_accepte": "Zea mays",
+  "noms": {
+   "fr": [
+    "Maïs",
+    "Maïs commun",
+    "Maïs cultivé, Maïs",
+    "blé d'Inde",
+    "maïs",
+    "maïs cultivé"
+   ],
+   "tr": [
+    "Misir",
+    "mısır"
    ]
   }
  },
