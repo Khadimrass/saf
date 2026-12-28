@@ -1288,22 +1288,6 @@
   "noeud": null,
   "allergenes": []
  },
- "bredes_mafane": {
-  "id": "bredes_mafane",
-  "nom": "brèdes mafane",
-  "article": "des brèdes mafane",
-  "wolof": null,
-  "turc": null,
-  "espece": "Acmella oleracea",
-  "roles": {
-   "feuille": 3,
-   "picote": 2
-  },
-  "dispo": "absent",
-  "lieu": null,
-  "noeud": null,
-  "allergenes": []
- },
  "plantain": {
   "id": "plantain",
   "nom": "banane plantain",
@@ -1937,6 +1921,618 @@
   "dispo": "absent",
   "lieu": null,
   "noeud": "berbere",
+  "allergenes": []
+ },
+ "frik": {
+  "id": "frik",
+  "nom": "frik (blé vert fumé)",
+  "article": "du frik",
+  "wolof": null,
+  "turc": "firik",
+  "espece": "Triticum durum",
+  "roles": {
+   "amidon": 3,
+   "fume": 1
+  },
+  "dispo": "cherche",
+  "lieu": "market",
+  "noeud": null,
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "macaronis": {
+  "id": "macaronis",
+  "nom": "macaronis",
+  "article": "des macaronis",
+  "wolof": null,
+  "turc": "makarna",
+  "espece": null,
+  "roles": {
+   "pates": 3,
+   "amidon": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "macaroni",
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "corete": {
+  "id": "corete",
+  "nom": "feuilles de corète séchées",
+  "article": "des feuilles de corète séchées",
+  "wolof": null,
+  "turc": "kuru molehiya",
+  "espece": "Corchorus olitorius",
+  "roles": {
+   "feuille": 3,
+   "liant": 2,
+   "fondant": 1
+  },
+  "dispo": "cherche",
+  "lieu": "aktar",
+  "noeud": null,
+  "allergenes": []
+ },
+ "coriandre_moulue": {
+  "id": "coriandre_moulue",
+  "nom": "coriandre moulue",
+  "article": "de la coriandre moulue",
+  "wolof": null,
+  "turc": "toz kişniş",
+  "espece": "Coriandrum sativum",
+  "roles": {
+   "parfum": 3
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "ground_coriander",
+  "allergenes": []
+ },
+ "cardamome": {
+  "id": "cardamome",
+  "nom": "cardamome",
+  "article": "de la cardamome",
+  "wolof": null,
+  "turc": "kakule",
+  "espece": "Elettaria cardamomum",
+  "roles": {
+   "parfum": 3,
+   "chaud": 1
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "cardamom",
+  "allergenes": []
+ },
+ "cannelle": {
+  "id": "cannelle",
+  "nom": "cannelle",
+  "article": "de la cannelle",
+  "wolof": null,
+  "turc": "tarçın",
+  "espece": "Cinnamomum verum",
+  "roles": {
+   "parfum": 3,
+   "chaud": 2
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "ground_cinnamon",
+  "allergenes": []
+ },
+ "clou_girofle": {
+  "id": "clou_girofle",
+  "nom": "clous de girofle",
+  "article": "des clous de girofle",
+  "wolof": null,
+  "turc": "karanfil",
+  "espece": "Syzygium aromaticum",
+  "roles": {
+   "parfum": 3,
+   "chaud": 2
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "clove",
+  "allergenes": []
+ },
+ "farine_orge": {
+  "id": "farine_orge",
+  "nom": "farine d’orge",
+  "article": "de la farine d’orge",
+  "wolof": null,
+  "turc": "arpa unu",
+  "espece": "Hordeum vulgare",
+  "roles": {
+   "farineux": 3,
+   "amidon": 1
+  },
+  "dispo": "cherche",
+  "lieu": "market",
+  "noeud": "barley_flour",
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "feves": {
+  "id": "feves",
+  "nom": "fèves sèches",
+  "article": "des fèves sèches",
+  "wolof": null,
+  "turc": "kuru iç bakla",
+  "espece": "Vicia faba",
+  "roles": {
+   "legumineuse": 3,
+   "amidon": 1,
+   "fondant": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "fava_bean",
+  "allergenes": []
+ },
+ "haricots_rouges": {
+  "id": "haricots_rouges",
+  "nom": "haricots rouges",
+  "article": "des haricots rouges",
+  "wolof": null,
+  "turc": "barbunya",
+  "espece": "Phaseolus vulgaris",
+  "roles": {
+   "legumineuse": 3,
+   "amidon": 1,
+   "fondant": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "red_kidney_bean",
+  "allergenes": []
+ },
+ "huile_sesame": {
+  "id": "huile_sesame",
+  "nom": "huile de sésame",
+  "article": "de l’huile de sésame",
+  "wolof": null,
+  "turc": "susam yağı",
+  "espece": "Sesamum indicum",
+  "roles": {
+   "gras": 3,
+   "noisette": 1
+  },
+  "dispo": "cherche",
+  "lieu": "aktar",
+  "noeud": "sesame_oil",
+  "allergenes": [
+   "sésame"
+  ]
+ },
+ "harissa": {
+  "id": "harissa",
+  "nom": "harissa",
+  "article": "de la harissa",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "piquant": 3,
+   "couleur": 2,
+   "parfum": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": "harissa",
+  "allergenes": []
+ },
+ "pate_piment": {
+  "id": "pate_piment",
+  "nom": "pâte de piment",
+  "article": "de la pâte de piment",
+  "wolof": null,
+  "turc": "acı biber salçası",
+  "espece": "Capsicum annuum",
+  "roles": {
+   "piquant": 3,
+   "couleur": 2
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": null,
+  "allergenes": []
+ },
+ "pain": {
+  "id": "pain",
+  "nom": "pain",
+  "article": "du pain",
+  "wolof": null,
+  "turc": "ekmek",
+  "espece": null,
+  "roles": {
+   "pain": 3
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "bread",
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "farine_mais": {
+  "id": "farine_mais",
+  "nom": "farine de maïs",
+  "article": "de la farine de maïs",
+  "wolof": null,
+  "turc": "mısır unu",
+  "espece": "Zea mays",
+  "roles": {
+   "boule": 3,
+   "amidon": 1
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "cornmeal",
+  "allergenes": []
+ },
+ "farine_mil": {
+  "id": "farine_mil",
+  "nom": "farine de mil",
+  "article": "de la farine de mil",
+  "wolof": null,
+  "turc": null,
+  "espece": "Cenchrus americanus",
+  "roles": {
+   "boule": 3,
+   "amidon": 1,
+   "noisette": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "foufou": {
+  "id": "foufou",
+  "nom": "farine de foufou (manioc)",
+  "article": "de la farine de foufou",
+  "wolof": null,
+  "turc": null,
+  "espece": "Manihot esculenta",
+  "roles": {
+   "boule": 3,
+   "collant": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "moringa": {
+  "id": "moringa",
+  "nom": "feuilles de moringa",
+  "article": "des feuilles de moringa",
+  "wolof": null,
+  "turc": null,
+  "espece": "Moringa oleifera",
+  "roles": {
+   "feuille": 3
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "gboma": {
+  "id": "gboma",
+  "nom": "feuilles de gboma",
+  "article": "des feuilles de gboma",
+  "wolof": null,
+  "turc": null,
+  "espece": "Solanum macrocarpon",
+  "roles": {
+   "feuille": 3,
+   "amer": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "feuilles_patate": {
+  "id": "feuilles_patate",
+  "nom": "feuilles de patate douce",
+  "article": "des feuilles de patate douce",
+  "wolof": null,
+  "turc": null,
+  "espece": "Ipomoea batatas",
+  "roles": {
+   "feuille": 3,
+   "fondant": 2
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "feuilles_courge": {
+  "id": "feuilles_courge",
+  "nom": "feuilles de courge",
+  "article": "des feuilles de courge",
+  "wolof": null,
+  "turc": null,
+  "espece": "Cucurbita moschata",
+  "roles": {
+   "feuille": 3,
+   "fondant": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "feuilles_sorgho": {
+  "id": "feuilles_sorgho",
+  "nom": "feuilles de sorgho",
+  "article": "des feuilles de sorgho",
+  "wolof": null,
+  "turc": null,
+  "espece": "Sorghum bicolor",
+  "roles": {
+   "teinte": 3
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "bicarbonate": {
+  "id": "bicarbonate",
+  "nom": "bicarbonate",
+  "article": "une pincée de bicarbonate",
+  "wolof": null,
+  "turc": "karbonat",
+  "espece": null,
+  "roles": {
+   "teinte": 2
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "baking_soda",
+  "allergenes": []
+ },
+ "chou_vert": {
+  "id": "chou_vert",
+  "nom": "chou vert à feuilles",
+  "article": "du chou vert à feuilles",
+  "wolof": null,
+  "turc": "karalahana",
+  "espece": "Brassica oleracea",
+  "roles": {
+   "feuille": 3,
+   "vegetal": 1
+  },
+  "dispo": "partout",
+  "lieu": "manav",
+  "noeud": "kale",
+  "allergenes": []
+ },
+ "mais": {
+  "id": "mais",
+  "nom": "maïs concassé",
+  "article": "du maïs concassé",
+  "wolof": null,
+  "turc": "mısır yarması",
+  "espece": "Zea mays",
+  "roles": {
+   "grain": 3,
+   "amidon": 2
+  },
+  "dispo": "cherche",
+  "lieu": "market",
+  "noeud": "hominy",
+  "allergenes": []
+ },
+ "linguica": {
+  "id": "linguica",
+  "nom": "linguiça (saucisse fumée)",
+  "article": "de la linguiça",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "fume": 2,
+   "viande": 2,
+   "gras": 2,
+   "sel": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "sucuk": {
+  "id": "sucuk",
+  "nom": "sucuk",
+  "article": "du sucuk",
+  "wolof": null,
+  "turc": "sucuk",
+  "espece": null,
+  "roles": {
+   "viande": 2,
+   "gras": 2,
+   "chaud": 1,
+   "sel": 1
+  },
+  "dispo": "partout",
+  "lieu": "kasap",
+  "noeud": null,
+  "allergenes": []
+ },
+ "noix_palme": {
+  "id": "noix_palme",
+  "nom": "sauce de noix de palme",
+  "article": "de la sauce de noix de palme",
+  "wolof": null,
+  "turc": null,
+  "espece": "Elaeis guineensis",
+  "roles": {
+   "gras": 3,
+   "liant": 2,
+   "couleur": 2
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "tilapia": {
+  "id": "tilapia",
+  "nom": "tilapia",
+  "article": "du tilapia",
+  "wolof": null,
+  "turc": null,
+  "espece": "Oreochromis niloticus",
+  "roles": {
+   "mer": 2,
+   "morceaux": 3
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": "tilapia",
+  "allergenes": [
+   "poisson"
+  ]
+ },
+ "chapati": {
+  "id": "chapati",
+  "nom": "chapati",
+  "article": "des chapatis",
+  "wolof": null,
+  "turc": null,
+  "espece": null,
+  "roles": {
+   "galette": 3,
+   "gras": 1
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": [
+   "gluten"
+  ]
+ },
+ "kisra": {
+  "id": "kisra",
+  "nom": "kisra (galette de sorgho)",
+  "article": "de la kisra",
+  "wolof": null,
+  "turc": null,
+  "espece": "Sorghum bicolor",
+  "roles": {
+   "galette": 3
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "matoke": {
+  "id": "matoke",
+  "nom": "banane verte à cuire",
+  "article": "des bananes vertes à cuire",
+  "wolof": null,
+  "turc": null,
+  "espece": "Musa acuminata",
+  "roles": {
+   "amidon": 3,
+   "fondant": 2
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
+  "allergenes": []
+ },
+ "moutarde_graines": {
+  "id": "moutarde_graines",
+  "nom": "graines de moutarde",
+  "article": "des graines de moutarde",
+  "wolof": null,
+  "turc": "hardal tohumu",
+  "espece": "Brassica nigra",
+  "roles": {
+   "piquant": 1,
+   "parfum": 2
+  },
+  "dispo": "partout",
+  "lieu": "aktar",
+  "noeud": "mustard_seed",
+  "allergenes": [
+   "moutarde"
+  ]
+ },
+ "boeuf_hache": {
+  "id": "boeuf_hache",
+  "nom": "bœuf haché",
+  "article": "du bœuf haché",
+  "wolof": null,
+  "turc": "dana kıyma",
+  "espece": null,
+  "roles": {
+   "hache": 3,
+   "viande": 2
+  },
+  "dispo": "partout",
+  "lieu": "kasap",
+  "noeud": "ground_beef",
+  "allergenes": []
+ },
+ "lait": {
+  "id": "lait",
+  "nom": "lait",
+  "article": "du lait",
+  "wolof": null,
+  "turc": "süt",
+  "espece": null,
+  "roles": {
+   "lait": 3
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "milk",
+  "allergenes": [
+   "lait"
+  ]
+ },
+ "confiture_abricot": {
+  "id": "confiture_abricot",
+  "nom": "confiture d’abricot",
+  "article": "de la confiture d’abricot",
+  "wolof": null,
+  "turc": "kayısı reçeli",
+  "espece": null,
+  "roles": {
+   "sucre": 3,
+   "fruit": 2
+  },
+  "dispo": "partout",
+  "lieu": "market",
+  "noeud": "apricot_jam",
+  "allergenes": []
+ },
+ "beurre_karite": {
+  "id": "beurre_karite",
+  "nom": "beurre de karité",
+  "article": "du beurre de karité",
+  "wolof": null,
+  "turc": null,
+  "espece": "Vitellaria paradoxa",
+  "roles": {
+   "gras": 3
+  },
+  "dispo": "absent",
+  "lieu": null,
+  "noeud": null,
   "allergenes": []
  }
 }

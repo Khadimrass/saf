@@ -37,7 +37,6 @@ NOMS_ROLES = {
     "vegetal": "le goût de légume",
     "viande": "la viande",
     "feuille": "les feuilles vertes",
-    "picote": "le picotement sur la langue",
     "noisette": "le goût de graine",
     "chaud": "les épices chaudes",
     "poivre": "le poivre",
@@ -54,6 +53,13 @@ NOMS_ROLES = {
     "gingembre": "le gingembre",
     "pates": "les pâtes fines",
     "levee": "ce qui fait lever la pâte",
+    "boule": "la boule de pâte qui accompagne la sauce",
+    "teinte": "la couleur brune",
+    "pain": "le pain",
+    "lait": "le lait",
+    "hache": "la viande hachée",
+    "fruit": "le goût de fruit",
+    "grain": "les grains à mâcher",
 }
 BONUS_MODELE, BONUS_PUBLIE = 0.1, 0.15
 RANG_CONNU = 100  # au-delà, le modèle n'a rien vu d'utile : on ne tient pas compte de son avis

@@ -30,16 +30,37 @@ def test_personnes_refusees(n):
 def test_recherche_par_nom():
     par_id = {i["id"]: i for i in client.get("/api/ingredients").json()}
     assert par_id["gombo"]["turc"] == "bamya"
-    assert set(par_id["gombo"]["plats"]) == {"thieb", "kandja", "kaldu"}
+    assert {"thieb", "kandja", "daraba"} <= set(par_id["gombo"]["plats"])
     assert "miso" not in par_id, "un remplaçant n'est pas un ingrédient du pays"
 
 
 def test_chaque_pays_a_ses_plats():
-    pays = [p["id"] for p in client.get("/api/pays").json()]
+    lus = client.get("/api/pays").json()
+    pays = [p["id"] for p in lus]
     plats = client.get("/api/plats").json()
-    assert pays[0] == "senegal" and {"maroc", "ethiopie", "madagascar"} <= set(pays)
+    assert pays[0] == "senegal" and len(pays) == len(set(pays)) == 53
+    assert {p["region"] for p in lus} == {"ouest", "nord", "centre", "est", "australe"}
     assert {p["pays"] for p in plats} == set(pays), "un pays sans plat, ou un plat sans pays"
     assert [p["id"] for p in plats if p["pays"] == "maroc"][0] == "tajine"
+
+
+def test_chaque_plat_est_lisible():
+    """83 recettes écrites à la main : aucune ne doit montrer un ingrédient oublié ou une accolade perdue."""
+    for court in client.get("/api/plats").json():
+        p = client.get(f"/api/plats/{court['id']}").json()
+        connus = {l["id"] for l in p["ingredients"]}
+        assert p["description"].endswith(".") and len(p["description"]) < 80, p["id"]
+        assert len(p["etapes"]) >= 3, p["id"]
+        for e in p["etapes"]:
+            assert e["ingredients"] and set(e["ingredients"]) <= connus, (p["id"], e)
+            assert "{" not in e["ici"] + e["pays"], (p["id"], e)
+        assert all(l["statut"] != "introuvable" for l in p["ingredients"]), p["id"]
+
+
+def test_feuilles_sechees_et_fraiches_ne_se_pesent_pas_pareil():
+    p = client.get("/api/plats/palava", params={"sans": ["corete"]}).json()
+    corete = next(l for l in p["ingredients"] if l["id"] == "corete")
+    assert corete["remplacant"]["nom"] == "épinards" and corete["quantite"] == "peu à peu, en goûtant"
 
 
 def test_methode():

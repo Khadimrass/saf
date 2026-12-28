@@ -39,7 +39,7 @@ def plats():
 
 @app.get("/api/pays")
 def pays():
-    return [{"id": p["id"], "nom": p["nom"]} for p in donnees.pays().values()]
+    return list(donnees.pays().values())
 
 
 @app.get("/api/plats/{ident}")

@@ -167,18 +167,6 @@
   ]
  },
  {
-  "de": "bredes_mafane",
-  "vers": [
-   "cresson"
-  ],
-  "sources": [
-   {
-    "titre": "Paperblog, Romazava gasy : épinards et cresson",
-    "url": "https://www.paperblog.fr/8347777/romazava-gasy/"
-   }
-  ]
- },
- {
   "de": "feuilles_manioc",
   "vers": [
    "epinards"
@@ -187,6 +175,46 @@
    {
     "titre": "Afrik.com, Isombe : à défaut, des épinards",
     "url": "https://www.afrik.com/isombe"
+   }
+  ]
+ },
+ {
+  "de": "gboma",
+  "vers": [
+   "epinards"
+  ],
+  "sources": [
+   {
+    "titre": "Wikibooks, Gboma dessi : le ragoût d’épinards du Togo",
+    "url": "https://en.wikibooks.org/wiki/Cookbook:Gboma_Dessi_and_Akoume_(Togolese_Spinach_Stew_with_Corn_Swallow)"
+   }
+  ]
+ },
+ {
+  "de": "feuilles_sorgho",
+  "vers": [
+   "bicarbonate"
+  ],
+  "quantite": 0.5,
+  "unite": "pincée",
+  "sources": [
+   {
+    "titre": "IRRI, Rice Today : le bicarbonate pour la couleur du waakye",
+    "url": "https://ricetoday.irri.org/?p=983"
+   }
+  ]
+ },
+ {
+  "de": "noix_palme",
+  "vers": [
+   "pate_arachide"
+  ],
+  "quantite": 1.33,
+  "unite": "c. à soupe",
+  "sources": [
+   {
+    "titre": "Together Women Rise, Poulet à la moambe",
+    "url": "https://togetherwomenrise.org/the-proven-platter-democratic-republic-of-congo-drc/"
    }
   ]
  }

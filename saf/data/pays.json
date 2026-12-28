@@ -2,36 +2,319 @@
  {
   "id": "senegal",
   "nom": "Sénégal",
-  "langue": "wolof"
+  "drapeau": "sn",
+  "region": "ouest"
  },
  {
-  "id": "maroc",
-  "nom": "Maroc",
-  "langue": "darija"
+  "id": "benin",
+  "nom": "Bénin",
+  "drapeau": "bj",
+  "region": "ouest"
+ },
+ {
+  "id": "burkina",
+  "nom": "Burkina Faso",
+  "drapeau": "bf",
+  "region": "ouest"
+ },
+ {
+  "id": "capvert",
+  "nom": "Cap-Vert",
+  "drapeau": "cv",
+  "region": "ouest"
  },
  {
   "id": "ivoire",
   "nom": "Côte d’Ivoire",
-  "langue": null
+  "drapeau": "ci",
+  "region": "ouest"
  },
  {
-  "id": "cameroun",
-  "nom": "Cameroun",
-  "langue": null
+  "id": "gambie",
+  "nom": "Gambie",
+  "drapeau": "gm",
+  "region": "ouest"
+ },
+ {
+  "id": "ghana",
+  "nom": "Ghana",
+  "drapeau": "gh",
+  "region": "ouest"
+ },
+ {
+  "id": "guinee",
+  "nom": "Guinée",
+  "drapeau": "gn",
+  "region": "ouest"
+ },
+ {
+  "id": "bissau",
+  "nom": "Guinée-Bissau",
+  "drapeau": "gw",
+  "region": "ouest"
+ },
+ {
+  "id": "liberia",
+  "nom": "Liberia",
+  "drapeau": "lr",
+  "region": "ouest"
+ },
+ {
+  "id": "mali",
+  "nom": "Mali",
+  "drapeau": "ml",
+  "region": "ouest"
+ },
+ {
+  "id": "mauritanie",
+  "nom": "Mauritanie",
+  "drapeau": "mr",
+  "region": "ouest"
+ },
+ {
+  "id": "niger",
+  "nom": "Niger",
+  "drapeau": "ne",
+  "region": "ouest"
  },
  {
   "id": "nigeria",
   "nom": "Nigeria",
-  "langue": null
+  "drapeau": "ng",
+  "region": "ouest"
+ },
+ {
+  "id": "sierraleone",
+  "nom": "Sierra Leone",
+  "drapeau": "sl",
+  "region": "ouest"
+ },
+ {
+  "id": "togo",
+  "nom": "Togo",
+  "drapeau": "tg",
+  "region": "ouest"
+ },
+ {
+  "id": "maroc",
+  "nom": "Maroc",
+  "drapeau": "ma",
+  "region": "nord"
+ },
+ {
+  "id": "algerie",
+  "nom": "Algérie",
+  "drapeau": "dz",
+  "region": "nord"
+ },
+ {
+  "id": "egypte",
+  "nom": "Égypte",
+  "drapeau": "eg",
+  "region": "nord"
+ },
+ {
+  "id": "libye",
+  "nom": "Libye",
+  "drapeau": "ly",
+  "region": "nord"
+ },
+ {
+  "id": "soudan",
+  "nom": "Soudan",
+  "drapeau": "sd",
+  "region": "nord"
+ },
+ {
+  "id": "tunisie",
+  "nom": "Tunisie",
+  "drapeau": "tn",
+  "region": "nord"
+ },
+ {
+  "id": "cameroun",
+  "nom": "Cameroun",
+  "drapeau": "cm",
+  "region": "centre"
+ },
+ {
+  "id": "centrafrique",
+  "nom": "Centrafrique",
+  "drapeau": "cf",
+  "region": "centre"
+ },
+ {
+  "id": "congo",
+  "nom": "Congo",
+  "drapeau": "cg",
+  "region": "centre"
+ },
+ {
+  "id": "rdc",
+  "nom": "RD Congo",
+  "drapeau": "cd",
+  "region": "centre"
+ },
+ {
+  "id": "gabon",
+  "nom": "Gabon",
+  "drapeau": "ga",
+  "region": "centre"
+ },
+ {
+  "id": "guineeequatoriale",
+  "nom": "Guinée équatoriale",
+  "drapeau": "gq",
+  "region": "centre"
+ },
+ {
+  "id": "saotome",
+  "nom": "São Tomé-et-Príncipe",
+  "drapeau": "st",
+  "region": "centre"
+ },
+ {
+  "id": "tchad",
+  "nom": "Tchad",
+  "drapeau": "td",
+  "region": "centre"
  },
  {
   "id": "ethiopie",
   "nom": "Éthiopie",
-  "langue": "amharique"
+  "drapeau": "et",
+  "region": "est"
  },
  {
-  "id": "madagascar",
-  "nom": "Madagascar",
-  "langue": "malgache"
+  "id": "burundi",
+  "nom": "Burundi",
+  "drapeau": "bi",
+  "region": "est"
+ },
+ {
+  "id": "comores",
+  "nom": "Comores",
+  "drapeau": "km",
+  "region": "est"
+ },
+ {
+  "id": "djibouti",
+  "nom": "Djibouti",
+  "drapeau": "dj",
+  "region": "est"
+ },
+ {
+  "id": "erythree",
+  "nom": "Érythrée",
+  "drapeau": "er",
+  "region": "est"
+ },
+ {
+  "id": "kenya",
+  "nom": "Kenya",
+  "drapeau": "ke",
+  "region": "est"
+ },
+ {
+  "id": "maurice",
+  "nom": "Maurice",
+  "drapeau": "mu",
+  "region": "est"
+ },
+ {
+  "id": "ouganda",
+  "nom": "Ouganda",
+  "drapeau": "ug",
+  "region": "est"
+ },
+ {
+  "id": "rwanda",
+  "nom": "Rwanda",
+  "drapeau": "rw",
+  "region": "est"
+ },
+ {
+  "id": "seychelles",
+  "nom": "Seychelles",
+  "drapeau": "sc",
+  "region": "est"
+ },
+ {
+  "id": "somalie",
+  "nom": "Somalie",
+  "drapeau": "so",
+  "region": "est"
+ },
+ {
+  "id": "soudansud",
+  "nom": "Soudan du Sud",
+  "drapeau": "ss",
+  "region": "est"
+ },
+ {
+  "id": "tanzanie",
+  "nom": "Tanzanie",
+  "drapeau": "tz",
+  "region": "est"
+ },
+ {
+  "id": "afriquesud",
+  "nom": "Afrique du Sud",
+  "drapeau": "za",
+  "region": "australe"
+ },
+ {
+  "id": "angola",
+  "nom": "Angola",
+  "drapeau": "ao",
+  "region": "australe"
+ },
+ {
+  "id": "botswana",
+  "nom": "Botswana",
+  "drapeau": "bw",
+  "region": "australe"
+ },
+ {
+  "id": "eswatini",
+  "nom": "Eswatini",
+  "drapeau": "sz",
+  "region": "australe"
+ },
+ {
+  "id": "lesotho",
+  "nom": "Lesotho",
+  "drapeau": "ls",
+  "region": "australe"
+ },
+ {
+  "id": "malawi",
+  "nom": "Malawi",
+  "drapeau": "mw",
+  "region": "australe"
+ },
+ {
+  "id": "mozambique",
+  "nom": "Mozambique",
+  "drapeau": "mz",
+  "region": "australe"
+ },
+ {
+  "id": "namibie",
+  "nom": "Namibie",
+  "drapeau": "na",
+  "region": "australe"
+ },
+ {
+  "id": "zambie",
+  "nom": "Zambie",
+  "drapeau": "zm",
+  "region": "australe"
+ },
+ {
+  "id": "zimbabwe",
+  "nom": "Zimbabwe",
+  "drapeau": "zw",
+  "region": "australe"
  }
 ]

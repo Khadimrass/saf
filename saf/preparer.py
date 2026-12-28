@@ -18,13 +18,19 @@ MEME_POIDS = {
     "fondant",
     "gras",
     "feuille",
-    "perles",
     "noisette",
     "galette",
     "crustace",
     "legumineuse",
     "farineux",
+    "boule",
+    "pain",
+    "lait",
+    "hache",
+    "perles",
+    "pates",
 }
+SECS = {"corete"}  # des feuilles séchées pèsent bien moins que des fraîches : le même poids n'aurait pas de sens
 AGRUMES = {"citron", "citron_vert"}  # entre eux, un pour un ; du vinaigre ou du tamarin à la place, cela se dose en goûtant
 
 
@@ -85,7 +91,9 @@ def _choix(c: moteur.Choix, de: list[str], ligne: dict, personnes: int) -> dict:
     combien = None
     if c.quantite:
         combien = (c.quantite, c.unite, personnes)
-    elif {*de, c.ids[0]} <= AGRUMES or any(n >= 2 and premier.get(r, 0) >= 2 for r, n in moteur.profil(de).items() if r in MEME_POIDS):
+    elif {*de, c.ids[0]} <= AGRUMES or (
+        not SECS & {*de, c.ids[0]} and any(n >= 2 and premier.get(r, 0) >= 2 for r, n in moteur.profil(de).items() if r in MEME_POIDS)
+    ):
         combien = (ligne["quantite"], ligne["unite"], personnes)
     q = quantite(*combien) if combien else None
     produits = [_produit(i, demande(i, *combien) if combien and n == 0 else None) for n, i in enumerate(c.ids)]
@@ -162,7 +170,8 @@ def plat(ident: str, personnes: int = 4, manque: set[str] | None = None) -> dict
         "nom": p["nom"],
         "pays": p["pays"],
         "local": p["local"],
-        "langue": donnees.pays()[p["pays"]]["langue"],
+        "langue": p["langue"],
+        "description": p["description"],
         "minutes": p["minutes"],
         "personnes": personnes,
         "resume": resume(lignes),
@@ -192,6 +201,7 @@ def liste() -> list[dict]:
                 "nom": p["nom"],
                 "pays": p["pays"],
                 "local": p["local"],
+                "description": p["description"],
                 "minutes": p["minutes"],
                 "a_remplacer": sum(not all(map(moteur.vendu_ici, i)) for i in ids),
             }

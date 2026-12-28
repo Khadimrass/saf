@@ -8,6 +8,8 @@ Lancer : python outils/base.py
 import json
 from pathlib import Path
 
+import afrique
+
 DATA = Path(__file__).resolve().parent.parent / "saf" / "data"
 
 # identifiant | français | avec article | wolof | à demander en turc | espèce | rôles | disponibilité | où | nœud FlavorGraph | allergènes
@@ -87,7 +89,6 @@ oseille|oseille|de l’oseille||kuzukulağı|Rumex acetosa|feuille3 acide2|cherc
 oseille_guinee|feuilles de bissap|des feuilles de bissap|||Hibiscus sabdariffa|feuille3 acide2|absent|||
 ndole|feuilles de ndolé|des feuilles de ndolé|||Vernonia amygdalina|feuille3 amer2 fondant1|absent|||
 feuilles_manioc|feuilles de manioc pilées|des feuilles de manioc pilées|||Manihot esculenta|feuille3 fondant2 corse1|absent|||
-bredes_mafane|brèdes mafane|des brèdes mafane|||Acmella oleracea|feuille3 picote2|absent|||
 plantain|banane plantain|des bananes plantains mûres||plantain|Musa paradisiaca|amidon2 sucre2 fondant2|cherche|manav|plantain|
 igname|igname|de l’igname|||Dioscorea|amidon3 fondant2 collant1|absent||yam|
 niebe|niébé|du niébé|ñebbe|börülce|Vigna unguiculata|legumineuse3 liant2 amidon1|partout|market|black_eyed_pea|
@@ -130,15 +131,8 @@ berbere|berbéré|du berbéré||||piquant3 chaud2 couleur2 parfum2|absent||berbe
 
 # Les pays, dans l'ordre où ils s'affichent. La langue sert à dire le nom du plat ; en Côte d'Ivoire, au Cameroun
 # et au Nigeria, le nom courant est déjà celui qu'on emploie en français ou en anglais.
-PAYS = [
-    {"id": "senegal", "nom": "Sénégal", "langue": "wolof"},
-    {"id": "maroc", "nom": "Maroc", "langue": "darija"},
-    {"id": "ivoire", "nom": "Côte d’Ivoire", "langue": None},
-    {"id": "cameroun", "nom": "Cameroun", "langue": None},
-    {"id": "nigeria", "nom": "Nigeria", "langue": None},
-    {"id": "ethiopie", "nom": "Éthiopie", "langue": "amharique"},
-    {"id": "madagascar", "nom": "Madagascar", "langue": "malgache"},
-]
+# La langue du nom local des plats ci-dessous
+LANGUES = {"senegal": "wolof", "maroc": "darija", "ethiopie": "amharique"}
 
 # Remplacements trouvés dans des recettes ou des fiches publiées. La quantité est donnée par personne.
 PUBLIES = [
@@ -228,11 +222,6 @@ PUBLIES = [
         "de": "niter_kibbeh",
         "vers": ["beurre"],
         "sources": [{"titre": "GypsyPlate, Doro wat", "url": "https://gypsyplate.com/doro-wat/"}],
-    },
-    {
-        "de": "bredes_mafane",
-        "vers": ["cresson"],
-        "sources": [{"titre": "Paperblog, Romazava gasy : épinards et cresson", "url": "https://www.paperblog.fr/8347777/romazava-gasy/"}],
     },
     {
         "de": "feuilles_manioc",
@@ -733,61 +722,14 @@ PLATS = [
             ("Sers tiède avec {injera}.", ["injera"]),
         ],
     },
-    {
-        "id": "romazava",
-        "nom": "Romazava",
-        "pays": "madagascar",
-        "local": "Romazava",
-        "minutes": 95,
-        "ingredients": """boeuf 200 g; bredes_mafane 75 g; epinards 50 g; tomate 0.5 pièce; oignon 0.25 pièce; ail 1 gousse; gingembre 5 g; huile 5 ml;
-            riz_long 90 g""",
-        "etapes": [
-            ("Fais dorer la viande avec l’oignon, l’ail et le gingembre.", ["boeuf", "oignon", "ail", "gingembre"]),
-            ("Ajoute la tomate, couvre largement d’eau et laisse mijoter une heure. Le bouillon doit rester clair.", ["tomate", "boeuf"]),
-            ("Ajoute les épinards, puis {bredes_mafane}, et cuis encore dix minutes.", ["epinards", "bredes_mafane"]),
-            ("Sers avec beaucoup de riz, arrosé de bouillon.", ["riz_long"]),
-        ],
-    },
-    {
-        "id": "ravitoto",
-        "nom": "Ravitoto au coco",
-        "pays": "madagascar",
-        "local": "Ravitoto sy voanio",
-        "minutes": 80,
-        "ingredients": "feuilles_manioc 150 g; lait_coco 100 ml; boeuf 120 g; oignon 0.5 pièce; ail 1.5 gousse; huile 10 ml; riz_long 90 g",
-        "etapes": [
-            (
-                "Fais dorer la viande dans l’huile avec l’oignon et l’ail, puis couvre d’eau et laisse-la s’attendrir.",
-                ["boeuf", "oignon", "ail"],
-            ),
-            ("Ajoute {feuilles_manioc} et laisse cuire à couvert, en remuant de temps en temps.", ["feuilles_manioc"]),
-            ("Verse le lait de coco et laisse réduire à feu doux jusqu’à ce que la sauce soit épaisse.", ["lait_coco"]),
-            ("Sers avec le riz.", ["riz_long"]),
-        ],
-    },
-    {
-        "id": "mofo",
-        "nom": "Mofo gasy",
-        "pays": "madagascar",
-        "local": "Mofo gasy",
-        "minutes": 40,
-        "ingredients": "farine_riz 60 g; lait_coco 50 ml; sucre 15 g; levure 0.25 sachet; vanille 0.25 sachet; huile 5 ml",
-        "etapes": [
-            (
-                "Mélange la farine de riz, la levure, le sucre et la vanille avec le lait de coco et de l’eau tiède.",
-                ["farine_riz", "levure", "sucre", "lait_coco"],
-            ),
-            ("Couvre et laisse lever plusieurs heures, ou une nuit : la pâte doit faire des bulles.", ["levure"]),
-            ("Huile un moule à petits creux, remplis-les aux trois quarts et couvre.", ["huile"]),
-            ("Retourne les galettes quand le dessus est pris. Sers chaud, avec un café.", ["farine_riz"]),
-        ],
-    },
 ]
 
 
 def lire_ingredients() -> dict[str, dict]:
     out = {}
-    for ligne in INGREDIENTS.strip().splitlines():
+    for ligne in (INGREDIENTS + afrique.INGREDIENTS).split("\n"):
+        if not ligne:
+            continue
         c = [x.strip() or None for x in ligne.split("|")]
         roles = {m.rstrip("0123456789"): int(m[-1]) for m in c[6].split()}
         out[c[0]] = {
@@ -806,24 +748,67 @@ def lire_ingredients() -> dict[str, dict]:
     return out
 
 
+def lire_quantites(texte: str, sauf: dict[str, list[str]]) -> list[dict]:
+    lignes = []
+    for morceau in texte.split(";"):
+        ids, quantite, unite = morceau.split(maxsplit=2)
+        lignes.append({"ids": ids.split("+"), "quantite": float(quantite), "unite": unite.strip()})
+        if jamais := sauf.get(lignes[-1]["ids"][0]):
+            lignes[-1]["sauf"] = jamais
+    return lignes
+
+
+def lire_pays() -> list[dict]:
+    return [dict(zip(("id", "nom", "drapeau", "region"), l.split("|"), strict=True)) for l in afrique.PAYS.strip().splitlines()]
+
+
+def lire_afrique() -> list[dict]:
+    """Les plats au format court de afrique.py."""
+    plats, pays = [], None
+    for l in afrique.PLATS.strip().splitlines():
+        if l.startswith("@"):
+            pays = l[1:]
+        elif l.startswith("* "):
+            texte, montres = l[2:].split(" > ")
+            plats[-1]["etapes"].append({"texte": texte, "ingredients": montres.split()})
+        elif "|" in l:
+            ident, nom, local, langue, minutes, description = l.split("|")
+            plats.append(
+                {
+                    "id": ident,
+                    "nom": nom,
+                    "pays": pays,
+                    "local": local or None,
+                    "langue": langue or None,
+                    "minutes": int(minutes),
+                    "description": description,
+                    "etapes": [],
+                }
+            )
+        else:
+            plats[-1]["ingredients"] = lire_quantites(l, afrique.SAUF.get(plats[-1]["id"], {}))
+    return plats
+
+
 def lire_plats() -> list[dict]:
-    plats = []
-    for p in PLATS:
-        lignes = []
-        for morceau in p["ingredients"].split(";"):
-            ids, quantite, unite = morceau.split(maxsplit=2)
-            lignes.append({"ids": ids.split("+"), "quantite": float(quantite), "unite": unite.strip()})
-            if jamais := p.get("sauf", {}).get(lignes[-1]["ids"][0]):
-                lignes[-1]["sauf"] = jamais
-        etapes = [{"texte": t, "ingredients": i} for t, i in p["etapes"]]
-        plats.append({k: v for k, v in p.items() if k != "sauf"} | {"ingredients": lignes, "etapes": etapes})
+    plats = [
+        {k: v for k, v in p.items() if k != "sauf"}
+        | {
+            "langue": LANGUES.get(p["pays"]),
+            "description": afrique.DESCRIPTIONS[p["id"]],
+            "ingredients": lire_quantites(p["ingredients"], p.get("sauf", {})),
+            "etapes": [{"texte": t, "ingredients": i} for t, i in p["etapes"]],
+        }
+        for p in PLATS
+    ]
     # Les pays dans l'ordre du menu, et leurs plats dans l'ordre où ils sont écrits
-    ordre = [p["id"] for p in PAYS]
-    return sorted(plats, key=lambda p: ordre.index(p["pays"]))
+    ordre = [p["id"] for p in lire_pays()]
+    return sorted(plats + lire_afrique(), key=lambda p: ordre.index(p["pays"]))
 
 
 def main() -> None:
-    for nom, contenu in (("ingredients", lire_ingredients()), ("plats", lire_plats()), ("publies", PUBLIES), ("pays", PAYS)):
+    fichiers = {"ingredients": lire_ingredients(), "plats": lire_plats(), "publies": PUBLIES + afrique.PUBLIES, "pays": lire_pays()}
+    for nom, contenu in fichiers.items():
         (DATA / f"{nom}.json").write_text(json.dumps(contenu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
