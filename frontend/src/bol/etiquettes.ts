@@ -1,3 +1,5 @@
+import { etiquettesDe, recettes } from "./recettes";
+
 /** Les ingrédients qui portent une étiquette dans la scène, plat par plat. Les autres se touchent directement. */
 export const ETIQUETTES: Record<string, string[]> = {
   thieb: ["thiof", "gombo", "manioc", "riz_brise", "guedj", "netetou"],
@@ -25,8 +27,6 @@ export const ETIQUETTES: Record<string, string[]> = {
   doro: ["poulet", "oeuf", "berbere", "niter_kibbeh", "injera", "gingembre"],
   misir: ["lentilles_corail", "berbere", "niter_kibbeh", "injera", "ail"],
   atkilt: ["chou", "carotte", "pomme_de_terre", "injera", "curcuma"],
-  romazava: ["boeuf", "epinards", "tomate", "bredes_mafane", "riz_long", "gingembre"],
-  ravitoto: ["boeuf", "oignon", "feuilles_manioc", "lait_coco", "riz_long"],
-  mofo: ["farine_riz", "lait_coco", "sucre", "levure", "vanille"],
   bissap: ["menthe", "bissap", "gingembre", "sucre"],
 };
+for (const [plat, r] of recettes) ETIQUETTES[plat] = etiquettesDe(r);

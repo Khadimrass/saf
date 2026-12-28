@@ -15,15 +15,15 @@ export const agneau = () => {
   });
   return g;
 };
-export function plantain(): T.Group {
+export function plantain(couleur = 0xe3b52e, taches = 0x4a3318): T.Group {
   const un = (z: number, s: number) => {
     const g = groupe();
     const c = new T.CatmullRomCurve3([V(-1.35, 0, 0.42), V(-0.6, 0.02, -0.02), V(0.3, 0.02, -0.12), V(1.35, 0, 0.42)]);
     for (let i = 0; i <= 18; i++) {
       const p = c.getPoint(i / 18);
-      g.add(poser(forme(boule(0.13 + 0.24 * Math.sin((Math.PI * (i + 1.2)) / 20.4) ** 0.5), 0xe3b52e, i % 18 ? 0.035 : 0.03), p.x, p.y, p.z));
+      g.add(poser(forme(boule(0.13 + 0.24 * Math.sin((Math.PI * (i + 1.2)) / 20.4) ** 0.5), couleur, i % 18 ? 0.035 : 0.03), p.x, p.y, p.z));
     }
-    for (const [x, zz, l] of [[-0.5, 0.05, 0.3], [0.25, -0.02, 0.45], [0.8, 0.18, 0.2]]) g.add(poser(forme(boule(l, 1, 0.12, 0.35), 0x4a3318, 0), x, 0.345, zz, 0, -0.2, 0));
+    for (const [x, zz, l] of [[-0.5, 0.05, 0.3], [0.25, -0.02, 0.45], [0.8, 0.18, 0.2]]) g.add(poser(forme(boule(l, 1, 0.12, 0.35), taches, 0), x, 0.345, zz, 0, -0.2, 0));
     g.add(poser(forme(cylindre(0.09, 0.12, 0.4, 7), 0x6b5a22, 0.035), 1.5, 0, 0.55, 0, -0.6, Math.PI / 2));
     g.scale.setScalar(s);
     return poser(g, 0, 0, z);
@@ -101,7 +101,7 @@ export const igname = () => {
 
 /* ------------------------------------------- Feuilles ------------------------------------------- */
 
-const botte = (couleurs: [number, number], long: number, tige = 0x5a9a42) => {
+export const botte = (couleurs: [number, number], long: number, tige = 0x5a9a42) => {
   const g = groupe();
   for (let i = 0; i < 11; i++) {
     const a = -1.1 + (i % 6) * 0.44 + (i > 5 ? 0.22 : 0);
@@ -117,11 +117,6 @@ export const ndole = () => botte([0x24502c, 0x2f6236], 1.35, 0x44703a);
 export const oseille = () => botte([0x5a9f3c, 0x74b34e], 1.5);
 export const oseilleDeGuinee = () => botte([0x3f7f3a, 0x4d9244], 1.1, 0xa3154f);
 export const cresson = () => o.persil(0x2f8a4a);
-export function bredesMafane(): T.Group {
-  const g = botte([0x3f8f42, 0x58a552], 0.95);
-  for (const [x, y] of [[-0.7, 1], [0.1, 1.3], [0.8, 0.8]]) g.add(poser(forme(boule(0.15, 0.9, 1.25, 0.9), 0xf0b429, 0.03), x, y, 0.42), poser(forme(boule(0.08), 0x9a4a1e, 0), x, y + 0.13, 0.5));
-  return g;
-}
 export const feuille = (couleur: number, long = 1) => groupe(forme(boule(0.42, long, 0.12, 0.62), couleur, 0.03), ligne([[-0.36 * long, 0.055, 0], [0.36 * long, 0.055, 0]], 0.016, 0xbfd9a0));
 export const feuillesPilees = (couleur: number) => o.coupelle(o.monticule(couleur), ...Array.from({ length: 16 }, (_, i) => poser(forme(boule(0.13, 1.4, 0.4, 0.8), i % 2 ? 0x4a7d3e : 0x24502c, 0.022), 0.62 * Math.cos(i * 2.4) * Math.sqrt(((i % 8) + 1) / 8), 1.13 - ((i % 8) / 8) * 0.24, 0.62 * Math.sin(i * 2.4) * Math.sqrt(((i % 8) + 1) / 8), hasard(0.5), hasard(3), 0)));
 
@@ -225,12 +220,13 @@ export const fleurOranger = () => o.bouteille(0xf7efe0, 0x2f7a62, (g, x) => {
   }
 });
 export const huileOlive = () => o.bouteille(0x8a9a2e, 0x2a1018, ronds("#5e7a2c", 38));
-export function laitDeCoco(): T.Group {
+/** Une boîte de conserve : trois ronds suffisent à dire ce qu'il y a dedans. */
+export function conserve(metal: number, fond: string, ronds3: readonly (readonly [number, string])[]): T.Group {
   const noix = dessin(512, 256, (g) => {
-    g.fillStyle = "#fbfdfb";
+    g.fillStyle = fond;
     g.fillRect(0, 0, 512, 256);
     o.imprimer(g, (_, x) => {
-      for (const [r, c] of [[80, "#6b4526"], [62, "#fffdf6"], [34, "#dfe8e1"]] as const) {
+      for (const [r, c] of ronds3) {
         g.fillStyle = c;
         g.beginPath();
         g.arc(x, 128, r, 0, 7);
@@ -238,8 +234,9 @@ export function laitDeCoco(): T.Group {
       }
     }, 0.41);
   });
-  return groupe(forme(cylindre(0.95, 0.95, 1.9, 36), 0x2f7a62), poser(forme(new T.CylinderGeometry(0.97, 0.97, 1.25, 40, 1, true), aplat(0xffffff, { map: noix }), 0), 0, 0, 0, 0, o.FACE, 0), ...[-0.62, 0.62].map((y) => poser(anneau(0.97, 0.022), 0, y, 0)), poser(forme(cylindre(1, 1, 0.12, 36), 0xd9dfda, 0.04), 0, 0.98, 0));
+  return groupe(forme(cylindre(0.95, 0.95, 1.9, 36), metal), poser(forme(new T.CylinderGeometry(0.97, 0.97, 1.25, 40, 1, true), aplat(0xffffff, { map: noix }), 0), 0, 0, 0, 0, o.FACE, 0), ...[-0.62, 0.62].map((y) => poser(anneau(0.97, 0.022), 0, y, 0)), poser(forme(cylindre(1, 1, 0.12, 36), 0xd9dfda, 0.04), 0, 0.98, 0));
 }
+export const laitDeCoco = () => conserve(0x2f7a62, "#fbfdfb", [[80, "#6b4526"], [62, "#fffdf6"], [34, "#dfe8e1"]]);
 export function sachet(): T.Group {
   const face = dessin(256, 320, (g) => {
     g.fillStyle = "#f0b63a";
@@ -283,12 +280,12 @@ export function rouleauInjera(): T.Group {
   };
   return groupe(un(), poser(un(), 0.1, 0, 0.9, 0, 0.12, 0), poser(un(), 0.05, 0.72, 0.42, 0, -0.08, 0));
 }
-export function lavas(): T.Group {
+export function lavas(couleur = 0xf0dcb4, taches: [number, number] = [0xb9823e, 0xcf9f58]): T.Group {
   const un = (r: number) => {
-    const g = groupe(forme(cylindre(1.5, 1.5, 0.09, 40).scale(1.15, 1, 0.8), 0xf0dcb4, 0.04));
+    const g = groupe(forme(cylindre(1.5, 1.5, 0.09, 40).scale(1.15, 1, 0.8), couleur, 0.04));
     for (let i = 0; i < 15; i++) {
       const q = 1.25 * Math.sqrt((i + 0.5) / 15);
-      g.add(poser(forme(boule(0.12 + (i % 3) * 0.05, 1.3, 0.12, 0.8), i % 2 ? 0xb9823e : 0xcf9f58, 0), q * 1.1 * Math.cos(i * 2.4), 0.05, q * 0.75 * Math.sin(i * 2.4), 0, i, 0));
+      g.add(poser(forme(boule(0.12 + (i % 3) * 0.05, 1.3, 0.12, 0.8), taches[i % 2], 0), q * 1.1 * Math.cos(i * 2.4), 0.05, q * 0.75 * Math.sin(i * 2.4), 0, i, 0));
     }
     return poser(g, 0, 0, 0, 0, r, 0);
   };

@@ -40,7 +40,6 @@ const smen = (place: Place) => echange("smen", place, m.smen(), beurreIci(), 0.6
 const grains = (id: string, pays: T.Object3D, ici: T.Object3D, ancre: Place) => ({ id, pays, ici, place: V(0, 0, 0), ancre: V(...ancre) });
 const attiekeEtCouscous = (ancre: Place, bombe = 0.55) =>
   grains("attieke", o.grains([0xf6ecce, 0xeadcb0, 0xfdf6e2], 1500, 0.01, { rayon: 0.075, relief: 0.08, bombe }), o.grains(COUSCOUS, 1900, 0.005, { rayon: 0.06, relief: 0.07, bombe }), ancre);
-const rizACote = (place: Place) => auSol("riz_long", place, o.riz(0.2));
 
 export const AILLEURS: Record<string, () => Decor> = {
   /* -------------------------------- Sénégal -------------------------------- */
@@ -340,46 +339,6 @@ export const AILLEURS: Record<string, () => Decor> = {
     echanges: [injera([-2.4, 0, 6.5])],
     ...VUE_LARGE,
   }),
-
-  /* ------------------------------- Madagascar ------------------------------- */
-  romazava: () => ({
-    fixe: [o.bol("madagascar"), o.contenu(0xb8a24e, 0.05)],
-    objets: [
-      objet("boeuf", [0.1, 1.7, -0.1], 1.7, ...cubes([[-0.8, -0.6], [0.6, 0.1], [-0.4, 1], [1.6, -1.2], [-1.9, 0.6]], 0.05)),
-      objet("epinards", [1.8, 1.3, 1.6], 1.2, ...semis([[1.8, 1.6], [0.6, 2.4], [-2.5, -0.8], [2.8, 0.2], [-1, -2.3], [0.7, -1.6]], (i) => m.feuille(i % 2 ? 0x2f7a3a : 0x3f9148, 1.4), 0.12, { bombe: 0.05 })),
-      objet("tomate", [-1.7, 1.3, 2], 1.2, ...semis([[-1.7, 2], [2.4, -1], [-1.9, -1.7]], () => m.tomateRondelle(), 0.06, { bombe: 0.05 })),
-      rizACote(B),
-      auSol("gingembre", C, leve(o.gingembre(), 0.32), 0.4),
-    ],
-    echanges: [echange("bredes_mafane", A, leve(couche(m.bredesMafane(), -Q + 0.15, 0.3, 0), 0.2), leve(couche(m.cresson(), -Q + 0.15, 0.3, 0), 0.2), 0.5)],
-    ...VUE,
-  }),
-  ravitoto: () => ({
-    fixe: [o.bol("madagascar"), o.contenu(0x3f5a2c, 0.35)],
-    objets: [
-      objet("boeuf", [-0.2, 2, 0.1], 1.7, ...cubes([[-0.8, -0.5], [0.6, 0.2], [-0.3, 1], [1.7, -1.1]], 0.35)),
-      objet("oignon", [2.1, 1.5, 1.5], 1.3, ...oignons([[2.1, 1.5], [-2.3, 1.2], [-1.4, -2], [0.4, 2.7]], 0.35)),
-      rizACote(B),
-      auSol("lait_coco", C, leve(taille(m.laitDeCoco(), 0.95), 0.92), 0.9),
-    ],
-    echanges: [echange("feuilles_manioc", A, m.feuillesPilees(0x2c4a26), leve(couche(m.epinards(), -Q + 0.15, 0.3, 0), 0.2), 0.6)],
-    ...VUE,
-  }),
-  mofo: () => ({
-    fixe: [o.bol("madagascar"), o.contenu(0xfbf6ea, 0.05)],
-    objets: [
-      objet("farine_riz", [-0.5, 2.3, 0.5], 1.6, ...Array.from({ length: 11 }, (_, i) => {
-        const [r, a, h] = i < 7 ? [2.3, i * 0.8976, 0.1] : i < 10 ? [1, i * 2.094, 0.12] : [0, 0, 0.62];
-        return sur(r * Math.cos(a), r * Math.sin(a), h, taille(m.mofo(), 1.18), i, hasard(-0.08, 0.08), hasard(-0.08, 0.08), 0.05);
-      })),
-      auSol("lait_coco", A, leve(m.laitDeCoco(), 0.96), 0.9),
-      auSol("sucre", B, o.poudre(0xffffff)),
-      auSol("levure", C, leve(taille(m.sachet(), 0.75), 0.12), 0.4),
-      auSol("vanille", D, leve(o.vanille(), 0.1), 0.2),
-    ],
-    echanges: [],
-    ...VUE_LARGE,
-  }),
 };
 
 const bouquet = (g: T.Object3D) => couche(g, -0.2, 0.25, 0);
@@ -402,7 +361,6 @@ export const PRODUITS_AILLEURS: Record<string, () => T.Object3D> = {
   oseille_guinee: () => bouquet(m.oseilleDeGuinee()),
   ndole: () => bouquet(m.ndole()),
   feuilles_manioc: () => m.feuillesPilees(0x2c4a26),
-  bredes_mafane: () => bouquet(m.bredesMafane()),
   plantain: () => couche(m.plantain(), 0, 0.2, 0),
   igname: () => couche(m.igname(), 0, 0.35, 0),
   niebe: m.niebe,

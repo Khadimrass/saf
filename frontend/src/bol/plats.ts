@@ -3,6 +3,9 @@ import { AILLEURS, PRODUITS_AILLEURS } from "./ailleurs";
 import { auSol, couche, type Decor, echange, objet, Q, sur } from "./composer";
 import { forme, groupe, hasard, poser, V } from "./materiaux";
 import * as o from "./objets";
+import { assembler } from "./assembler";
+import { PRODUITS_PLACARD } from "./placard";
+import { recettes } from "./recettes";
 
 export type { Decor } from "./composer";
 
@@ -180,4 +183,6 @@ export const PRODUITS: Record<string, () => T.Object3D> = {
   menthe: o.menthe,
   gingembre: o.gingembre,
   ...PRODUITS_AILLEURS,
+  ...PRODUITS_PLACARD,
 };
+for (const [plat, r] of recettes) DECORS[plat] = () => assembler(r, PRODUITS);

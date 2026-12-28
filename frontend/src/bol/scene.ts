@@ -19,6 +19,7 @@ const HAUT = 0.88;
 const COTE = 0.42;
 const [BAS_MIN, BAS_MAX] = [0.35, 1.35];
 const [ZOOM_MIN, ZOOM_MAX] = [0.7, 3];
+const BOLS_GARDES = 6;
 
 type Cadre = { x0: number; x1: number; y0: number; y1: number };
 /** La place que prend un nom, à droite ou à gauche de son point. */
@@ -255,6 +256,17 @@ export function installer({ toile, scene, plat, mode, choisi, surChoix }: Option
 
   function montrer(id: string) {
     if (!montes.has(id)) {
+      // Avec 83 plats, on ne garde que les derniers bols vus : le reste rend sa mémoire
+      for (const [k, m] of montes) {
+        if (montes.size < BOLS_GARDES) break;
+        if (m === actuel) continue;
+        montes.delete(k);
+        s.remove(m.racine);
+        m.racine.traverse((x) => {
+          if (x instanceof T.Mesh) (x.geometry as T.BufferGeometry).dispose();
+          if (x instanceof T.InstancedMesh) x.dispose();
+        });
+      }
       const m = monter(id);
       montes.set(id, m);
       s.add(m.racine);

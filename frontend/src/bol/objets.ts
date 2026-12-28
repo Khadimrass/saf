@@ -1,4 +1,5 @@
 import * as T from "three";
+import { FRISES } from "./frises";
 import { anneau, aplat, boule, cylindre, decoupe, dessin, ENCRE, forme, groupe, hasard, ligne, plein, poser, tour, V } from "./materiaux";
 
 /* -------------------------------------- Le bol -------------------------------------- */
@@ -8,138 +9,8 @@ const FOND = 1.02;
 /** Hauteur de la nourriture à la distance r du centre. */
 export const surface = (r: number, bombe = 0.55) => FOND + bombe * (1 - Math.min(1, (r / RAYON) ** 2));
 
-export type Style = "senegal" | "maroc" | "ivoire" | "cameroun" | "nigeria" | "ethiopie" | "madagascar";
-type Trait2D = CanvasRenderingContext2D;
-const encre = (g: Trait2D) => {
-  g.fill();
-  g.stroke();
-};
-function polygone(g: Trait2D, pts: readonly (readonly [number, number])[], couleur: string) {
-  g.fillStyle = couleur;
-  g.beginPath();
-  for (const [x, y] of pts) g.lineTo(x, y);
-  g.closePath();
-  encre(g);
-}
-function disque(g: Trait2D, x: number, y: number, r: number, couleur: string) {
-  g.fillStyle = couleur;
-  g.beginPath();
-  g.arc(x, y, r, 0, 7);
-  encre(g);
-}
-const losange = (x: number, y: number, l: number, h: number) => [[x - l, y], [x, y - h], [x + l, y], [x, y + h]] as const;
-
-/** Un motif par pays, répété autour du bol. `x` est le centre du motif, `l` la largeur qu'il occupe, `y` le milieu de la bande. */
-const FRISES: Record<Style, { bord: number; fond: string; n: number; motif: (g: Trait2D, x: number, y: number, l: number, i: number) => void }> = {
-  // Les fleurs des bols émaillés
-  senegal: {
-    bord: 0x17594a,
-    fond: "#fbfdfb",
-    n: 10,
-    motif(g, x, y, l, i) {
-      const [petale, coeur] = i % 2 ? ["#e9a71e", "#a3154f"] : ["#a3154f", "#f5be3b"];
-      for (const s of [-1, 1]) {
-        g.beginPath();
-        g.fillStyle = "#1f6b54";
-        g.moveTo(x + s * 22, y);
-        g.quadraticCurveTo(x + s * 48, y - 34, x + s * 80, y - 6);
-        g.quadraticCurveTo(x + s * 50, y + 26, x + s * 22, y);
-        encre(g);
-      }
-      for (let k = 0; k < 5; k++) {
-        const t = k * 1.2566 - 1.57;
-        g.beginPath();
-        g.fillStyle = petale;
-        g.ellipse(x + 22 * Math.cos(t), y + 24 * Math.sin(t), 19, 15, t, 0, 7);
-        encre(g);
-      }
-      disque(g, x, y, 12, coeur);
-      g.beginPath();
-      g.fillStyle = "#1f6b54";
-      g.arc(x + l / 2, y, 8, 0, 7);
-      g.fill();
-    },
-  },
-  // L'étoile à huit branches du zellige
-  maroc: {
-    bord: 0x1f4f8a,
-    fond: "#f3f8fb",
-    n: 14,
-    motif(g, x, y, l, i) {
-      const [a, b] = i % 2 ? ["#2f7a62", "#f3f8fb"] : ["#1f4f8a", "#f0b63a"];
-      const r = 46;
-      polygone(g, [[x - r * 0.72, y - r * 0.72], [x + r * 0.72, y - r * 0.72], [x + r * 0.72, y + r * 0.72], [x - r * 0.72, y + r * 0.72]], a);
-      polygone(g, losange(x, y, r, r), a);
-      polygone(g, losange(x, y, r * 0.5, r * 0.5), b);
-      for (const s of [-1, 1]) polygone(g, losange(x + l / 2, y + s * 44, 15, 20), "#f0b63a");
-    },
-  },
-  // Les triangles des toiles de Korhogo
-  ivoire: {
-    bord: 0x9a4a12,
-    fond: "#fdf5e6",
-    n: 16,
-    motif(g, x, y, l, i) {
-      const h = 58;
-      polygone(g, [[x - l / 2, y + h], [x, y - h], [x + l / 2, y + h]], i % 2 ? "#e07a1f" : "#8a4a1e");
-      polygone(g, [[x - l / 5, y + h - 12], [x, y - 2], [x + l / 5, y + h - 12]], "#fdf5e6");
-      disque(g, x + l / 2, y - 34, 11, "#2f7a45");
-    },
-  },
-  // Les losanges
-  cameroun: {
-    bord: 0x7a1f1f,
-    fond: "#fff8ea",
-    n: 14,
-    motif(g, x, y, l, i) {
-      polygone(g, losange(x, y, l * 0.5, 60), i % 2 ? "#1f6b45" : "#b3272d");
-      polygone(g, losange(x, y, l * 0.28, 34), "#f0b63a");
-      disque(g, x, y, 9, "#2a1018");
-    },
-  },
-  // Les cercles de l'adire, le tissu teint à l'indigo
-  nigeria: {
-    bord: 0x1c2f63,
-    fond: "#233a78",
-    n: 14,
-    motif(g, x, y, l) {
-      for (const [r, c] of [[52, "#eef2fb"], [38, "#233a78"], [24, "#eef2fb"], [10, "#233a78"]] as const) disque(g, x, y, r, c);
-      for (const s of [-1, 1]) disque(g, x + l / 2, y + s * 42, 9, "#eef2fb");
-    },
-  },
-  // Les bandes tressées du mesob
-  ethiopie: {
-    bord: 0x8a5a24,
-    fond: "#ecd19a",
-    n: 24,
-    motif(g, x, y, l, i) {
-      const c = ["#b3272d", "#1f6b45", "#e9a71e", "#6a2a7a"][i % 4];
-      polygone(g, [[x - l / 2, y - 55], [x, y - 18], [x + l / 2, y - 55], [x + l / 2, y - 22], [x, y + 15], [x - l / 2, y - 22]], c);
-      polygone(g, [[x - l / 2, y + 22], [x, y + 58], [x + l / 2, y + 22], [x + l / 2, y + 42], [x, y + 76], [x - l / 2, y + 42]], ["#1f6b45", "#e9a71e", "#6a2a7a", "#b3272d"][i % 4]);
-    },
-  },
-  // Les rayures du lamba, et la fleur de poinsettia
-  madagascar: {
-    bord: 0x8c2230,
-    fond: "#fdf7ee",
-    n: 12,
-    motif(g, x, y, l) {
-      for (const [d, c] of [[-0.42, "#1f6b54"], [-0.33, "#c4303c"], [0.33, "#c4303c"], [0.42, "#1f6b54"]] as const) polygone(g, [[x + l * d - 6, y - 80], [x + l * d + 6, y - 80], [x + l * d + 6, y + 80], [x + l * d - 6, y + 80]], c);
-      for (let k = 0; k < 6; k++) {
-        const t = k * 1.0472;
-        g.save();
-        g.translate(x, y);
-        g.rotate(t);
-        polygone(g, [[8, 0], [26, -13], [50, 0], [26, 13]], "#c4303c");
-        g.restore();
-      }
-      disque(g, x, y, 11, "#f0b63a");
-    },
-  },
-};
-
-const bandes = new Map<Style, T.CanvasTexture>();
-function frise(style: Style): T.CanvasTexture {
+const bandes = new Map<string, T.CanvasTexture>();
+function frise(style: string): T.CanvasTexture {
   const deja = bandes.get(style);
   if (deja) return deja;
   const { fond, n, motif } = FRISES[style];
@@ -155,7 +26,7 @@ function frise(style: Style): T.CanvasTexture {
   return t;
 }
 
-export function bol(style: Style = "senegal"): T.Group {
+export function bol(style = "senegal"): T.Group {
   const couleur = FRISES[style].bord;
   const dehors = forme(tour([[0, 0], [2.3, 0], [2.45, 0.12], [3.5, 0.62], [4.5, 1.18], [5.02, 1.58]], 72), 0xf3f7f3, 0.07);
   const aile = forme(tour([[4.98, 1.62], [3.72, 0.94]], 72), aplat(0xffffff, { map: frise(style), side: T.DoubleSide }), 0);
