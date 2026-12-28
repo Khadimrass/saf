@@ -96,3 +96,15 @@ it("une panne propose de réessayer, et ça marche", async () => {
   await u.click(encore);
   expect(await screen.findByRole("heading", { name: "Thiéboudienne" })).toBeVisible();
 });
+
+it("le nom du site ramène à l'accueil, même depuis une fiche ouverte", async () => {
+  const u = ouvrir("/plat/kandja");
+  await u.click(await screen.findByRole("button", { name: /huile de palme rouge/ }));
+  expect(screen.getByRole("heading", { name: "huile et paprika doux" })).toBeVisible();
+  const saf = screen.getByRole("link", { name: /^Saf/ });
+  await u.click(saf);
+  expect(await screen.findByRole("heading", { name: "Thiéboudienne" })).toBeVisible();
+  await u.click(await screen.findByRole("button", { name: /guedj et yét.*sauce de poisson/ }));
+  await u.click(saf);
+  expect(screen.queryByRole("heading", { name: "sauce de poisson" })).not.toBeInTheDocument();
+});

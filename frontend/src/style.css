@@ -156,9 +156,13 @@ main {
   background: var(--bissap);
   color: var(--blanc);
 }
-.nav__nom {
-  padding-bottom: 21px;
+.nav .nav__nom {
+  margin-bottom: 13px;
+  padding: 8px 0;
   font: 800 36px/1 var(--titre);
+}
+.nav .nav__nom:hover {
+  color: var(--soleil);
 }
 .nav a {
   width: 86px;
@@ -172,7 +176,7 @@ main {
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 160ms, transform 160ms var(--vif);
+  transition: background 160ms, color 160ms, transform 160ms var(--vif);
 }
 .nav a:active {
   transform: scale(0.95);
@@ -881,8 +885,10 @@ main {
 .plats {
   grid-area: plats;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(112px, 1fr));
   gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .plats button,
 .plats .os {
@@ -1383,12 +1389,14 @@ main {
 }
 
 /* ---------- Écrans moyens ---------- */
+@media (max-width: 1400px) and (min-width: 900px) {
+  .plats span {
+    font-size: 15px;
+  }
+}
 @media (max-width: 1180px) and (min-width: 900px) {
   .page-plat {
     grid-template-columns: minmax(0, 1fr) 360px;
-  }
-  .plats span {
-    font-size: 15px;
   }
   .recherche > span {
     display: none;
@@ -1416,7 +1424,7 @@ main {
     flex-direction: row;
     justify-content: space-around;
   }
-  .nav__nom {
+  .nav .nav__nom {
     display: none;
   }
   .nav a {
