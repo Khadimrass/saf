@@ -71,19 +71,34 @@ it("la recherche ouvre le bon plat au clavier", async () => {
   expect(await screen.findByRole("heading", { name: "huile et paprika doux" })).toBeVisible();
 });
 
-it("choisir un pays ouvre ses plats, et seulement les siens", async () => {
+it("toucher un pays de la rangée ouvre ses plats, et seulement les siens", async () => {
   const u = ouvrir("/plat/thieb");
-  await u.click(await screen.findByRole("button", { name: "Maroc" }));
-  expect(await screen.findByRole("heading", { name: "Tajine de poulet" })).toBeVisible();
-  const plats = within(screen.getByRole("group", { name: "Plats, Maroc" })).getAllByRole("button");
-  expect(plats.map((p) => p.textContent)).toEqual(["Tajine de poulet", "Couscous aux sept légumes", "Harira", "Thé à la menthe"]);
-  expect(screen.getByRole("button", { name: "Maroc" })).toHaveAttribute("aria-pressed", "true");
+  await u.click(await screen.findByRole("button", { name: "Ghana" }));
+  const plats = within(await screen.findByRole("group", { name: "Plats, Ghana" })).getAllByRole("button");
+  expect(plats.map((p) => p.textContent)).toEqual(["Waakye", "Kelewele"]);
+  expect(screen.getByRole("button", { name: "Ghana" })).toHaveAttribute("aria-pressed", "true");
   expect(screen.queryByRole("button", { name: "Mafé" })).not.toBeInTheDocument();
+});
+
+it("le menu des pays mène à une autre région", async () => {
+  const u = ouvrir("/plat/thieb");
+  await u.click(await screen.findByRole("button", { name: "Quel pays ?" }));
+  expect(screen.getAllByRole("option")).toHaveLength(53);
+  expect(screen.getByText("Afrique australe")).toBeVisible();
+  await u.type(screen.getByRole("combobox"), "maroc{Enter}");
+  expect(await screen.findByRole("heading", { name: "Tajine de poulet" })).toBeVisible();
+  const rangee = within(await screen.findByRole("group", { name: "Afrique du Nord" }));
+  expect(rangee.getAllByRole("button").map((b) => b.textContent)).toEqual(["Maroc", "Algérie", "Égypte", "Libye", "Soudan", "Tunisie"]);
+});
+
+it("un plat retiré ramène au premier plat, au lieu d'une panne", async () => {
+  ouvrir("/plat/romazava");
+  expect(await screen.findByRole("heading", { name: "Thiéboudienne" })).toBeVisible();
 });
 
 it("chercher un pays montre ses plats", async () => {
   const u = ouvrir("/plat/thieb");
-  await screen.findByRole("button", { name: "Maroc" });
+  await screen.findByRole("button", { name: "Ghana" });
   await u.click(screen.getByRole("button", { name: "Chercher un plat ou un ingrédient" }));
   await u.type(screen.getByRole("combobox"), "maroc");
   expect(screen.getAllByRole("option")).toHaveLength(4);

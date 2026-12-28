@@ -2,6 +2,8 @@ import { filtrer, type Option } from "../composants/Menu";
 import { cadre, elastique as retenir, placer, rebond } from "../bol/scene";
 import { DECORS, PRODUITS } from "../bol/plats";
 import { ETIQUETTES } from "../bol/etiquettes";
+import { FRISES } from "../bol/frises";
+import { recettes } from "../bol/recettes";
 import type { Plat } from "../lib/api";
 import { articles, retirer } from "../lib/donnees";
 import { elastique } from "../lib/glisser";
@@ -99,9 +101,21 @@ describe("le bol", () => {
   });
   it.each(Object.keys(ETIQUETTES))("%s : chaque étiquette a un objet où s'accrocher", (plat) => {
     const d = DECORS[plat]();
+    // Un produit remplacé peut être dans le bol et, à côté, dans son emballage : c'est là que va l'étiquette
+    for (const liste of [d.objets, d.echanges]) expect(new Set(liste.map((x) => x.id)).size, "deux objets portent le même nom").toBe(liste.length);
     const objets = [...d.objets, ...d.echanges].map((x) => x.id);
-    expect(new Set(objets).size, "deux objets portent le même nom").toBe(objets.length);
     for (const id of ETIQUETTES[plat]) expect(objets).toContain(id);
+  });
+  it("les pièces d'un bol assemblé restent dans le bol", () => {
+    for (const [plat, r] of recettes) {
+      if (r.vaisselle !== "bol") continue;
+      for (const x of DECORS[plat]().objets) if (x.leve) for (const p of x.parties) expect(Math.hypot(p.position.x, p.position.z), `${plat} : ${x.id}`).toBeLessThan(3.4);
+    }
+  });
+  it("chaque pays a son bol, aucun n'a celui d'un autre", () => {
+    for (const p of reponses.pays) expect(FRISES).toHaveProperty(p.id);
+    const pays = new Map(reponses.plats.map((p) => [p.id, p.pays]));
+    for (const [plat, r] of recettes) expect(r.pays, plat).toBe(pays.get(plat));
   });
   it("chaque produit de la recette est dessiné", () => {
     for (const p of [thieb, kandja]) for (const a of articles(p)) expect(PRODUITS).toHaveProperty(a.produit.id);
