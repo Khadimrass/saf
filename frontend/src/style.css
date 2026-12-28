@@ -917,6 +917,9 @@ main {
   flex: 1;
   min-width: 0;
 }
+.menu-plats__pays .est-avant {
+  left: 3px;
+}
 /* Une rangée qui défile. À la souris, deux boutons apparaissent quand il en reste de côté */
 .defile {
   position: relative;
@@ -1606,6 +1609,17 @@ main {
   .menu-plats {
     order: -4;
     margin: 0 -13px;
+  }
+  .entete p {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .menu-plats__pays {
+    padding-left: 13px;
+    gap: 5px;
+  }
+  .menu-plats__pays .bouton {
+    min-height: 44px;
   }
   .defile > [role="group"] {
     padding-inline: 13px;
