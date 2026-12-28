@@ -4,7 +4,7 @@ import { media } from "../lib/useMedia";
 import { Coche } from "./Boutons";
 import { Icone } from "./Icone";
 
-export type Option = { valeur: string; nom: string; detail?: string; image?: string; mots?: string };
+export type Option = { valeur: string; nom: string; detail?: string; langue?: string; image?: string; mots?: string };
 type Props = { titre: string; valeur?: string; options: Option[]; surChoix: (valeur: string) => void; children: ReactNode; recherche?: string; className?: string };
 
 export const simple = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/ı/g, "i").toLowerCase();
@@ -139,13 +139,13 @@ export function Menu({ titre, valeur, options, surChoix, children, recherche, cl
               </div>
             )}
             <ul ref={liste} id={`${id}-liste`} role="listbox" aria-label={titre} tabIndex={-1}>
-              {lignes.length === 0 && <li className="menu__vide">Rien ne correspond à « {saisie} ». Essaie le nom en français, en wolof ou en turc.</li>}
+              {lignes.length === 0 && <li className="menu__vide">Rien ne correspond à « {saisie} ». Essaie un pays, un plat ou un ingrédient, en français ou en turc.</li>}
               {lignes.map((o, i) => (
                 <li key={o.valeur} id={`${id}-${i}`} role="option" aria-selected={pris === null ? o.valeur === valeur : pris === i} data-actif={i === actif} onMouseMove={() => i !== actif && setActif(i)} onClick={() => prendre(i)} className={pris === i ? "est-pris" : ""}>
                   {o.image && <img src={o.image} alt="" width={55} height={45} loading="lazy" />}
                   <span className="menu__nom">
                     {o.nom}
-                    {o.detail && <small lang="tr">{o.detail}</small>}
+                    {o.detail && <small lang={o.langue}>{o.detail}</small>}
                   </span>
                   {(pris === null ? o.valeur === valeur : pris === i) && <Coche />}
                 </li>

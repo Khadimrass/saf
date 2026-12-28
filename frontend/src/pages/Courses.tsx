@@ -4,7 +4,7 @@ import { Bascule, Coche } from "../composants/Boutons";
 import { Icone } from "../composants/Icone";
 import { Menu } from "../composants/Menu";
 import { image } from "../lib/api";
-import { type Article, articles, usePlat, usePlats } from "../lib/donnees";
+import { type Article, articles, usePays, usePlat, usePlats } from "../lib/donnees";
 import { grandir } from "../lib/morph";
 import { panier, RIEN, usePanier } from "../lib/panier";
 import { Panne } from "./PagePlat";
@@ -16,6 +16,7 @@ export function Courses() {
   const { plat: id, pris, personnes } = usePanier();
   const { data: plat, isError, refetch } = usePlat(id);
   const { data: plats = [] } = usePlats();
+  const { data: pays = [] } = usePays();
   const aller = useNavigate();
   const tenus = pris[id] ?? RIEN;
   const [vide, setVide] = useState<{ plat: string; ids: string[] } | null>(null);
@@ -33,7 +34,7 @@ export function Courses() {
         <h1 className="masque">
           <span>Mes courses</span>
         </h1>
-        <Menu titre="Quel plat ?" valeur={id} options={plats.map((p) => ({ valeur: p.id, nom: p.nom, image: `/img/plat-${p.id}.webp` }))} surChoix={panier.plat} className="bouton bouton-contour">
+        <Menu titre="Quel plat ?" recherche="Tajine, Nigeria..." valeur={id} options={plats.map((p) => ({ valeur: p.id, nom: p.nom, detail: pays.find((x) => x.id === p.pays)?.nom, mots: p.local ?? "", image: `/img/plat-${p.id}.webp` }))} surChoix={panier.plat} className="bouton bouton-contour">
           <img src={`/img/plat-${id}.webp`} alt="" width={55} height={41} />
           <span key={id} className="net">
             {plat?.nom ?? "Ton plat"}

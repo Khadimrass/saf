@@ -38,8 +38,9 @@ export type Ligne = {
   ecartes: string[];
 };
 export type Etape = { ici: string; pays: string; ingredients: string[] };
-export type Plat = { id: string; nom: string; wolof: string; minutes: number; personnes: number; resume: string; ingredients: Ligne[]; etapes: Etape[] };
-export type PlatCourt = { id: string; nom: string; wolof: string; minutes: number; a_remplacer: number };
+export type Pays = { id: string; nom: string };
+export type Plat = { id: string; nom: string; pays: string; local: string | null; langue: string | null; minutes: number; personnes: number; resume: string; ingredients: Ligne[]; etapes: Etape[] };
+export type PlatCourt = { id: string; nom: string; pays: string; local: string | null; minutes: number; a_remplacer: number };
 export type IngredientCourt = { id: string; nom: string; wolof: string | null; turc: string | null; plats: string[] };
 type Mesure = { mrr: number; top1: number; top3: number; top10: number; paires: number };
 export type Methode = {
@@ -55,6 +56,7 @@ async function lire<T>(chemin: string): Promise<T> {
   return r.json() as Promise<T>;
 }
 
+export const lirePays = () => lire<Pays[]>("/api/pays");
 export const lirePlats = () => lire<PlatCourt[]>("/api/plats");
 export const lireIngredients = () => lire<IngredientCourt[]>("/api/ingredients");
 export const lireMethode = () => lire<Methode>("/api/methode");

@@ -13,7 +13,7 @@ export function App() {
   const [retours, setRetours] = useState(0);
   const ecran = pathname.split("/")[1];
   useEffect(() => {
-    const p = pathname.match(/^\/plat\/([a-z]+)$/)?.[1];
+    const p = pathname.match(/^\/plat\/([a-z_]+)$/)?.[1];
     if (p) panier.plat(p);
   }, [pathname]);
   // Changer d'écran ramène en haut ; ouvrir une fiche, non

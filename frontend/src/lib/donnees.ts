@@ -1,8 +1,9 @@
 import { keepPreviousData, queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { aAcheter, lireIngredients, lirePlat, lirePlats, type Plat, type Produit } from "./api";
+import { aAcheter, lireIngredients, lirePays, lirePlat, lirePlats, type Plat, type Produit } from "./api";
 import { RIEN, usePanier } from "./panier";
 
+export const usePays = () => useQuery({ queryKey: ["pays"], queryFn: lirePays });
 export const usePlats = () => useQuery({ queryKey: ["plats"], queryFn: lirePlats });
 export const useIngredients = () => useQuery({ queryKey: ["ingredients"], queryFn: lireIngredients });
 

@@ -64,7 +64,7 @@ export function Methode() {
 
       <section>
         <h2>Ce qui vient de moi, ce qui vient d’ailleurs</h2>
-        <p>Aucune base publique ne décrit le guedj, le yét ou le nététou. Les rôles, les recettes et les quantités sont donc écrits à la main, à partir de la cuisine sénégalaise. Goûte et corrige.</p>
+        <p>Aucune base publique ne décrit le guedj, le ndolé ou l’injera. Les rôles, les recettes et les quantités sont donc écrits à la main, à partir de la cuisine de chaque pays. Goûte et corrige.</p>
         <ul>
           <li>
             Noms scientifiques et noms turcs : <a href="https://www.gbif.org">GBIF</a>

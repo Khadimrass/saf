@@ -5,9 +5,10 @@ import type { Commandes, Mode } from "../bol/scene";
 import { Action, Compteur, Duo } from "../composants/Boutons";
 import { Fiche } from "../composants/Fiche";
 import { Icone } from "../composants/Icone";
-import { Menu } from "../composants/Menu";
+import { Menu, type Option } from "../composants/Menu";
+import { MenuPlats } from "../composants/MenuPlats";
 import { aAcheter, image, type Ligne, nomIci, type Plat } from "../lib/api";
-import { useIngredients, usePlat, usePlats } from "../lib/donnees";
+import { useIngredients, usePays, usePlat, usePlats } from "../lib/donnees";
 import { useTirer } from "../lib/glisser";
 import { grandir } from "../lib/morph";
 import { panier, RIEN, usePanier } from "../lib/panier";
@@ -35,12 +36,14 @@ export function PagePlat() {
   const [separe, setSepare] = useState(false);
   const [onglet, setOnglet] = useState<"change" | "etapes">("change");
   const vue = useRef<Pick<Commandes, "tourner" | "zoomer" | "recadrer">>(null);
+  const cadre = useRef<HTMLElement>(null);
   const aller = useNavigate();
   const ligne = plat?.ingredients.find((l) => l.ids.includes(choisi ?? ""));
 
   const choisir = (i: string | null) => {
     setParams(i ? { i } : {}, { replace: true, preventScrollReset: true });
-    if (i && petit) scrollTo({ top: 0, behavior: "smooth" });
+    // La fiche monte du bas : on amène le bol juste au-dessus d'elle
+    if (i && petit) scrollTo({ top: cadre.current?.offsetTop ?? 0, behavior: "smooth" });
   };
   const ouvrir = (i: string, de?: HTMLElement | null) => grandir(de?.querySelector("img") ?? null, () => choisir(i), `[data-grandit="${i}"]`);
   const changer = (p: string, i?: string) => {
@@ -51,7 +54,7 @@ export function PagePlat() {
   };
 
   if (isError) return <Panne surEssai={() => refetch()} />;
-  const contenu = ligne ? <Fiche key={ligne.id} plat={id} ligne={ligne} surRetour={() => choisir(null)} /> : null;
+  const contenu = ligne ? <Fiche key={ligne.id} plat={id} pays={plat!.pays} ligne={ligne} surRetour={() => choisir(null)} /> : null;
 
   return (
     <div className="page-plat">
@@ -63,12 +66,12 @@ export function PagePlat() {
           <p className="doux">{plat?.resume ?? <i className="os" style={{ width: 340, height: 20 }} />}</p>
         </div>
         <div className="entete__outils">
-          <Recherche surChoix={(p, i) => (p === id ? choisir(i) : changer(p, i))} plat={id} />
+          <Recherche surChoix={(p, i) => (p === id ? choisir(i ?? null) : changer(p, i))} plat={id} />
           <Compteur valeur={personnes} min={1} max={12} unite={(n) => `${n} personne${n > 1 ? "s" : ""}`} surChange={panier.personnes} />
         </div>
       </header>
 
-      <section aria-label="Le bol en 3D" className="page-plat__scene">
+      <section ref={cadre} aria-label="Le bol en 3D" className="page-plat__scene">
         <Bol ref={vue} plat={id} nom={plat?.nom ?? ""} lignes={plat?.ingredients ?? []} mode={mode} choisi={ligne?.id ?? null} separe={separe} surChoix={(i) => choisir(i)} />
         <div className="commandes">
           <Duo nom="Version du plat" valeur={mode} choix={MODES} surChange={setMode} />
@@ -130,7 +133,7 @@ export function PagePlat() {
         {plat && !petit && <AuMarche ligne={ligne ?? plat.ingredients.find((l) => l.statut !== "introuvable")!} />}
       </aside>
 
-      <Plats actuel={id} surChoix={changer} />
+      <MenuPlats actuel={id} surChoix={changer} />
       {petit && contenu && (
         <Feuille cle={ligne!.id} surFermer={() => choisir(null)}>
           {contenu}
@@ -180,7 +183,7 @@ function Etapes({ plat, mode, surChoix }: { plat: Plat; mode: Mode; surChoix: (i
   return (
     <>
       <p className="doux">
-        Compte {plat.minutes >= 60 ? `${Math.floor(plat.minutes / 60)} h${plat.minutes % 60 ? ` ${plat.minutes % 60}` : ""}` : `${plat.minutes} minutes`}, {plat.wolof} en wolof.
+        Compte {plat.minutes >= 60 ? `${Math.floor(plat.minutes / 60)} h${plat.minutes % 60 ? ` ${plat.minutes % 60}` : ""}` : `${plat.minutes} minutes`}.{plat.local && plat.langue && ` En ${plat.langue} : ${plat.local}.`}
       </p>
       <ol className="etapes">
         {plat.etapes.map((e) => (
@@ -223,33 +226,25 @@ function AuMarche({ ligne }: { ligne: Ligne }) {
   );
 }
 
-function Plats({ actuel, surChoix }: { actuel: string; surChoix: (id: string) => void }) {
-  const { data } = usePlats();
-  return (
-    <section aria-label="Les plats" className="plats">
-      {data
-        ? data.map((p) => (
-            <button key={p.id} type="button" aria-pressed={p.id === actuel} onClick={() => surChoix(p.id)}>
-              <img src={`/img/plat-${p.id}.webp`} alt="" width={92} height={69} />
-              <span>{p.nom}</span>
-            </button>
-          ))
-        : Array.from({ length: 6 }, (_, i) => <i key={i} className="os" />)}
-    </section>
-  );
-}
-
-function Recherche({ surChoix, plat }: { surChoix: (plat: string, ingredient: string) => void; plat: string }) {
-  const { data = [] } = useIngredients();
-  const options = data.map((i) => ({ valeur: i.id, nom: i.nom, detail: i.turc ?? undefined, mots: i.wolof ?? "", image: image(i.id) }));
+/** Une seule recherche pour tout : un pays montre ses plats, un ingrédient ouvre sa fiche. */
+function Recherche({ surChoix, plat }: { surChoix: (plat: string, ingredient?: string) => void; plat: string }) {
+  const { data: ingredients = [] } = useIngredients();
+  const { data: plats = [] } = usePlats();
+  const { data: pays = [] } = usePays();
+  const paysDe = (id: string) => plats.find((p) => p.id === id)?.pays;
+  const options: Option[] = [
+    ...plats.map((p) => ({ valeur: `plat:${p.id}`, nom: p.nom, detail: pays.find((x) => x.id === p.pays)?.nom, mots: p.local ?? "", image: `/img/plat-${p.id}.webp` })),
+    ...ingredients.map((i) => ({ valeur: i.id, nom: i.nom, detail: i.turc ?? undefined, langue: "tr", mots: i.wolof ?? "", image: image(i.id) })),
+  ];
   return (
     <Menu
-      titre="Chercher un ingrédient"
-      recherche="Gombo, kànja, bamya..."
+      titre="Chercher un plat ou un ingrédient"
+      recherche="Tajine, Nigeria, gombo..."
       options={options}
       surChoix={(v) => {
-        const dans = data.find((i) => i.id === v)!.plats;
-        surChoix(dans.includes(plat) ? plat : dans[0], v);
+        if (v.startsWith("plat:")) return surChoix(v.slice(5));
+        const dans = ingredients.find((i) => i.id === v)!.plats;
+        surChoix(dans.includes(plat) ? plat : (dans.find((p) => paysDe(p) === paysDe(plat)) ?? dans[0]), v);
       }}
       className="bouton bouton-contour recherche"
     >

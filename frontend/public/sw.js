@@ -1,6 +1,7 @@
 // Le site marche sans réseau après une première visite : on en a besoin au fond du supermarché.
-const CACHE = "saf-1";
-const ESSENTIEL = ["/", "/api/plats", "/api/ingredients"];
+// À changer quand les images de /img sont redessinées : elles gardent leur nom, et la copie serait l'ancienne
+const CACHE = "saf-2";
+const ESSENTIEL = ["/", "/api/pays", "/api/plats", "/api/ingredients"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ESSENTIEL)).then(() => self.skipWaiting()));
@@ -18,7 +19,7 @@ self.addEventListener("fetch", (e) => {
   const { request } = e;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin) return;
-  // Ces fichiers changent de nom à chaque version : la copie gardée est toujours la bonne
+  // Le nom des fichiers de /assets change à chaque version : la copie gardée est toujours la bonne
   if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/img/")) {
     e.respondWith(caches.match(request).then((r) => r ?? fetch(request).then((n) => garder(request, n))));
     return;

@@ -5,7 +5,7 @@ import { Bascule } from "./Boutons";
 import { Icone } from "./Icone";
 
 /** Ce qu'un ingrédient devient ici : quoi demander, combien, où, et pourquoi. */
-export function Fiche({ plat, ligne: l, surRetour }: { plat: string; ligne: Ligne; surRetour: () => void }) {
+export function Fiche({ plat, pays, ligne: l, surRetour }: { plat: string; pays: string; ligne: Ligne; surRetour: () => void }) {
   const { pris } = usePanier();
   const aller = useNavigate();
   const produits = aAcheter(l);
@@ -47,7 +47,7 @@ export function Fiche({ plat, ligne: l, surRetour }: { plat: string; ligne: Lign
       ) : (
         <>
           <div>
-            <p className="doux">{r ? `À la place de : ${l.pays}` : `Au pays : ${l.pays}${l.wolof && l.wolof !== l.pays ? `, en wolof ${l.wolof}` : ""}`}</p>
+            <p className="doux">{r ? `À la place de : ${l.pays}` : `Au pays : ${l.pays}${pays === "senegal" && l.wolof && l.wolof !== l.pays ? `, en wolof ${l.wolof}` : ""}`}</p>
             <h2 lang={r ? undefined : "tr"}>{r ? r.nom : l.ici!.turc}</h2>
           </div>
           <p>{r ? r.explication : l.preuve ? "Rien ne change : c’est le même produit sous un autre nom." : "Rien ne change, demande-le simplement par son nom turc."}</p>
