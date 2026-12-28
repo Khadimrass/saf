@@ -1,6 +1,6 @@
 # Saf
 
-Cuisiner un plat sénégalais avec les courses d'ici. « Saf » veut dire « savoureux » en wolof.
+Cuisiner un plat du pays avec les courses d'ici. « Saf » veut dire « savoureux » en wolof.
 
 Quand on vit en Turquie, la plupart des ingrédients d'un thiéboudienne existent au marché, mais sous un autre nom, et quelques-uns ne s'y vendent pas. Saf dit quoi demander au vendeur, en turc, et par quoi remplacer ce qui manque, en expliquant ce qu'on garde et ce qu'on perd.
 
@@ -15,7 +15,17 @@ Quand on vit en Turquie, la plupart des ingrédients d'un thiéboudienne existen
 - **Montrer le téléphone au vendeur** : une phrase en grand, en turc, que le téléphone peut lire à voix haute. S'il n'en a pas, Saf propose aussitôt autre chose.
 - **Continuer sans réseau** au fond du supermarché, après une première visite.
 
-Six plats : thiéboudienne, yassa au poulet, mafé, soupou kandja, thiakry et jus de bissap.
+- **Changer de pays** : toucher « Maroc » ouvre le tajine et les autres plats marocains. Chaque pays a son bol, décoré d'un motif de chez lui.
+
+| Pays | Plats |
+| --- | --- |
+| Sénégal | thiéboudienne, yassa au poulet, mafé, soupou kandja, thiakry, jus de bissap, thiébou yapp, domoda, kaldou, ngalakh |
+| Maroc | tajine de poulet, couscous aux sept légumes, harira, thé à la menthe |
+| Côte d'Ivoire | attiéké poisson, alloco, kedjenou de poulet |
+| Cameroun | ndolé, poulet DG, koki |
+| Nigeria | jollof rice, soupe d'égousi, suya |
+| Éthiopie | doro wat, misir wat, atakilt wat |
+| Madagascar | romazava, ravitoto au coco, mofo gasy |
 
 ## Comment il choisit
 
@@ -46,8 +56,9 @@ Ce que ces chiffres disent, et ce qu'ils ne disent pas :
 
 ## Limites
 
-- Les rôles, les recettes et les quantités sont écrits à la main : aucune base publique ne décrit le guedj, le yét ou le nététou.
+- Les rôles, les recettes et les quantités sont écrits à la main : aucune base publique ne décrit le guedj, le ndolé ou l'injera.
 - « Se trouve en Turquie » ne veut pas dire « dans ton quartier ». Les produits difficiles sont marqués « pas partout ».
+- Certains produits n'ont pas de vrai équivalent ici (l'injera, les brèdes mafane) : Saf dit ce qu'on perd.
 - Les allergènes sont ceux du produit courant. Il faut toujours lire l'emballage.
 
 ## Technique
@@ -75,4 +86,4 @@ Déploiement : le `Dockerfile` à la racine sert le site et l'API sur le même p
 - [FlavorGraph](https://github.com/lamypark/FlavorGraph), Apache 2.0 : ingrédients, recettes et composés.
 - [Recipe1MSubs / GISMo](https://github.com/facebookresearch/gismo), CC BY-NC 4.0 : remplacements racontés par des cuisiniers. **Pas d'usage commercial** du modèle appris dessus.
 - [GBIF](https://www.gbif.org) : noms scientifiques et noms courants.
-- Remplacements publiés : Explore Parts Unknown, Southern Foodways Alliance, Afrik.com, Wikipedia (liens dans la page Méthode).
+- Remplacements publiés : Congo Cookbook, Afrik.com, Explore Parts Unknown, Southern Foodways Alliance et d'autres (tous les liens sont dans la page Méthode).

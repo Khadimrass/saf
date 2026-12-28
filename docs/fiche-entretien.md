@@ -2,7 +2,7 @@
 
 ## L'idée en trois phrases
 
-Je vis en Turquie et je cuisine sénégalais : la plupart des ingrédients existent ici sous un autre nom, et quelques-uns manquent. Saf dit quoi demander au marché en turc, et par quoi remplacer ce qui manque en expliquant ce qu'on garde et ce qu'on perd. Il combine des règles lisibles (le rôle de chaque ingrédient) et un modèle appris sur 49 044 remplacements réels.
+Je vis en Turquie et je cuisine africain : la plupart des ingrédients existent ici sous un autre nom, et quelques-uns manquent. Saf dit quoi demander au marché en turc, et par quoi remplacer ce qui manque en expliquant ce qu'on garde et ce qu'on perd. Il combine des règles lisibles (le rôle de chaque ingrédient) et un modèle appris sur 49 044 remplacements réels.
 
 ## Les choix techniques
 
@@ -13,7 +13,10 @@ Je vis en Turquie et je cuisine sénégalais : la plupart des ingrédients exist
 - **three.js chargé à part.** Une image fixe s'affiche tout de suite, la 3D prend sa place quand elle est prête.
 - **Hors ligne avec un service worker**, parce qu'on s'en sert au fond d'un supermarché.
 
-## Cinq questions probables
+## Six questions probables
+
+**Comment passer de un à sept pays sans tout réécrire ?**
+Le moteur ne connaît pas les pays : il compare des rôles. Ajouter un pays, c'est ajouter des lignes de données. La relecture a quand même trouvé des absurdités (du beurre rance remplacé par de la sauce soja) : les rôles étaient trop vagues. Je les ai précisés, et des tests gardent les bons choix.
 
 **Comment as-tu évalué le modèle ?**
 Sur 10 747 paires mises de côté, avec le MRR et le taux dans les 10 premiers, face à trois méthodes simples. La plus dure à battre est la fréquence : 29,6 de MRR, contre 30,7 pour Saf.
@@ -28,12 +31,12 @@ Mes deux premières versions perdaient contre la fréquence (27,0 et 28,6). Je l
 Les données viennent surtout de recettes nord-américaines. Les ingrédients africains y sont rares ou absents. Si le modèle pouvait écarter un candidat, il écarterait ce qu'il ne connaît pas. J'ai donc interdit ce cas, et un test le vérifie.
 
 **Que ferais-tu ensuite ?**
-Faire goûter et noter les remplacements par des gens qui cuisinent, pour avoir de vraies données sur ces plats. Puis ajouter un deuxième pays d'accueil.
+Faire goûter et noter les remplacements par des gens qui cuisinent, pour avoir de vraies données sur ces plats. Puis ajouter un deuxième pays d'accueil : aujourd'hui, Saf couvre sept pays de cuisine, mais un seul pays où faire ses courses.
 
 ## Pour le CV
 
-Saf, assistant de cuisine sénégalaise en Turquie (Python, FastAPI, React, TypeScript, three.js) : moteur de remplacement d'ingrédients combinant règles et modèle appris sur 49 000 paires, 54,3 % de bonnes réponses dans les 10 premières parmi 6 653 ingrédients, bol 3D interactif, usage hors ligne, tests et déploiement Docker automatisés.
+Saf, assistant de cuisine africaine en Turquie (7 pays, 29 plats) (Python, FastAPI, React, TypeScript, three.js) : moteur de remplacement d'ingrédients combinant règles et modèle appris sur 49 000 paires, 54,3 % de bonnes réponses dans les 10 premières parmi 6 653 ingrédients, bol 3D interactif, usage hors ligne, tests et déploiement Docker automatisés.
 
 ## À relire avant un entretien
 
-Les recettes, les quantités, les noms wolof et les rôles de chaque ingrédient (`outils/base.py`). C'est ma cuisine : je dois pouvoir défendre chaque ligne.
+Les recettes, les quantités, les noms wolof et les rôles de chaque ingrédient (`outils/base.py`). Je dois pouvoir défendre chaque ligne, surtout pour les plats des autres pays : les faire relire par quelqu'un qui les cuisine.
