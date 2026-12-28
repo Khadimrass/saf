@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { usePays, usePlats } from "../lib/donnees";
+import { useAvance, usePays, usePlats } from "../lib/donnees";
 import { Drapeau } from "./Drapeau";
 import { Icone } from "./Icone";
 
@@ -76,6 +76,7 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
   const ici = plats?.find((p) => p.id === actuel)?.pays ?? pays?.[0]?.id ?? "";
   const rang = pays?.findIndex((p) => p.id === ici) ?? 0;
   const [sens, setSens] = useState(1);
+  useAvance(plats ? ici : "");
 
   if (!pays || !plats)
     return (

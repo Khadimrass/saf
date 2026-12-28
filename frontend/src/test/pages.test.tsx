@@ -14,6 +14,8 @@ const API: [RegExp, unknown][] = [
   [/^\/api\/plats\/thieb.*sans=sauce_poisson/, reponses.thieb_sans_sauce],
   [/^\/api\/plats\/thieb/, reponses.thieb],
   [/^\/api\/plats\/kandja/, reponses.kandja],
+  // Les plats chargés d'avance : leur contenu n'est pas regardé ici
+  [/^\/api\/plats\/\w+/, reponses.kandja],
 ];
 let coupe = false;
 

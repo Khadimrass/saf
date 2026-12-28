@@ -49,6 +49,24 @@ export function usePrevoir(id: string, manque: string[] | null) {
   }, [client, id, personnes, cle]);
 }
 
+/**
+ * Charge d'avance les plats qu'on peut toucher ensuite : ceux du pays affiché, et le premier de chaque autre pays.
+ * Le changement est immédiat, et ces plats restent lisibles sans réseau.
+ */
+export function useAvance(pays: string) {
+  const { data: plats } = usePlats();
+  const { personnes, sans } = usePanier();
+  const client = useQueryClient();
+  useEffect(() => {
+    if (!plats || !pays) return;
+    const voulus = plats.filter((p, i) => p.pays === pays || plats[i - 1]?.pays !== p.pays);
+    const t = setTimeout(() => {
+      for (const p of voulus) void client.prefetchQuery(demander(p.id, personnes, sans[p.id] ?? RIEN));
+    }, 400); // après le plat demandé, qui passe d'abord
+    return () => clearTimeout(t);
+  }, [client, plats, pays, personnes, sans]);
+}
+
 /** Le plat pour le nombre de personnes choisi, sans les produits que le marché n'avait pas. */
 export function usePlat(id: string) {
   const { personnes, sans } = usePanier();
