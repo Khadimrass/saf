@@ -80,7 +80,7 @@ tomate|tomate|des tomates|tamaate|domates|Solanum lycopersicum|tomate3 acide1|pa
 poivron|poivron rouge|des poivrons rouges||kapya biber|Capsicum annuum|croquant2 parfum2 sucre1|partout|manav|red_bell_pepper|
 navet|navet|des navets||şalgam|Brassica rapa|vegetal3 fondant1|partout|manav|turnip|
 potiron|courge|de la courge||bal kabağı|Cucurbita moschata|vegetal2 sucre2 fondant3|partout|manav|pumpkin|
-celeri|céleri branche|du céleri branche||sap kereviz|Apium graveolens|parfum2 vegetal1|partout|manav|celery|
+celeri|céleri branche|du céleri branche||sap kereviz|Apium graveolens|parfum2 vegetal1|partout|manav|celery| céleri
 haricots_verts|haricots verts|des haricots verts||taze fasulye|Phaseolus vulgaris|vegetal3 croquant1|partout|manav|green_bean|
 concombre|concombre|du concombre||salatalık|Cucumis sativus|frais3 croquant2|partout|manav|cucumber|
 epinards|épinards|des épinards||ıspanak|Spinacia oleracea|feuille3 fondant2|partout|manav|fresh_spinach|

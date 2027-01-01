@@ -1156,7 +1156,9 @@
   "dispo": "partout",
   "lieu": "manav",
   "noeud": "celery",
-  "allergenes": []
+  "allergenes": [
+   "céleri"
+  ]
  },
  "haricots_verts": {
   "id": "haricots_verts",

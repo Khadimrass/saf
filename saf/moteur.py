@@ -65,6 +65,7 @@ NOMS_ROLES = {
 }
 BONUS_MODELE, BONUS_PUBLIE = 0.1, 0.15
 ALLERGENES_EN = {
+    "céleri": "celery",
     "sésame": "sesame",
     "moutarde": "mustard",
     "soja": "soy",
