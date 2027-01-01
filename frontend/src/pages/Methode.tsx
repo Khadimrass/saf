@@ -90,6 +90,9 @@ export function Methode() {
             </li>
           ))}
         </ul>
+        <p>
+          {t("Tout le code est public, règles et mesures comprises :", "All the code is public, rules and measurements included:")} <a href="https://github.com/Khadimrass/saf">GitHub</a>
+        </p>
         <p className="alerte-simple">{t("Saf signale les allergènes qu’un remplaçant ajoute, mais il ne lit pas les étiquettes : vérifie toujours l’emballage.", "Saf points out allergens that a substitute adds, but it does not read labels: always check the packaging.")}</p>
       </section>
     </div>

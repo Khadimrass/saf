@@ -82,7 +82,7 @@ it("toucher un pays de la rangée ouvre ses plats, et seulement les siens", asyn
 
 it("le menu des pays mène à une autre région", async () => {
   const u = ouvrir("/plat/thieb");
-  await u.click(await screen.findByRole("button", { name: "Quel pays ?" }));
+  await u.click(await screen.findByRole("button", { name: /^Quel pays \?/ }));
   expect(screen.getAllByRole("option")).toHaveLength(53);
   expect(screen.getByText("Afrique australe")).toBeVisible();
   await u.type(screen.getByRole("combobox"), "maroc{Enter}");

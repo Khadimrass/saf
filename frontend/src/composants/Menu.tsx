@@ -6,7 +6,8 @@ import { Coche } from "./Boutons";
 import { Icone } from "./Icone";
 
 export type Option = { valeur: string; nom: string; detail?: string; langue?: string; image?: string; mots?: string; groupe?: string };
-type Props = { titre: string; valeur?: string; options: Option[]; surChoix: (valeur: string) => void; children: ReactNode; recherche?: string; className?: string; versLeHaut?: boolean };
+/** `vu` : le texte affiché sur le bouton, quand il diffère du titre. Le nom lu à voix haute contient les deux. */
+type Props = { titre: string; vu?: string; valeur?: string; options: Option[]; surChoix: (valeur: string) => void; children: ReactNode; recherche?: string; className?: string; versLeHaut?: boolean };
 
 export const simple = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/ı/g, "i").toLowerCase();
 const DEPART = 140;
@@ -27,7 +28,7 @@ export function filtrer(options: Option[], saisie: string): Option[] {
  * Une liste déroulante dessinée par le site. Le reste de la page s'efface derrière.
  * Sur téléphone, elle monte du bas de l'écran, près du pouce, et se ferme en la tirant. Clavier : flèches, Entrée, Échap.
  */
-export function Menu({ titre, valeur, options, surChoix, children, recherche, className = "", versLeHaut = false }: Props) {
+export function Menu({ titre, vu, valeur, options, surChoix, children, recherche, className = "", versLeHaut = false }: Props) {
   const id = useId();
   const bouton = useRef<HTMLButtonElement>(null);
   const champ = useRef<HTMLInputElement>(null);
@@ -105,7 +106,7 @@ export function Menu({ titre, valeur, options, surChoix, children, recherche, cl
   const montre = etat !== "ferme";
   return (
     <span className={`choix ${montre ? "est-ouvert" : ""} ${versLeHaut ? "vers-le-haut" : ""}`}>
-      <button ref={bouton} type="button" aria-haspopup="listbox" aria-expanded={etat === "ouvert"} aria-label={titre} onClick={() => (etat === "ouvert" ? fermer() : ouvrir())} className={className}>
+      <button ref={bouton} type="button" aria-haspopup="listbox" aria-expanded={etat === "ouvert"} aria-label={vu ? `${titre} ${vu}` : titre} onClick={() => (etat === "ouvert" ? fermer() : ouvrir())} className={className}>
         {children}
       </button>
       {montre && (

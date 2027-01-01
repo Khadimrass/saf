@@ -3,6 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Icone, type NomIcone } from "./composants/Icone";
 import { Langues } from "./composants/Langues";
 import { t, titrer, useLangue } from "./lib/langue";
+import { usePlats } from "./lib/donnees";
 import { panier, usePanier } from "./lib/panier";
 import { TELEPHONE, useMedia } from "./lib/useMedia";
 import { Courses } from "./pages/Courses";
@@ -24,9 +25,14 @@ export function App() {
   // Changer d'écran ramène en haut ; ouvrir une fiche, non
   useEffect(() => void scrollTo(0, 0), [ecran]);
 
+  const { data: plats } = usePlats();
+  const [, , id = plat] = pathname.split("/");
+  const nomPlat = plats?.find((p) => p.id === id)?.nom;
+  const pages: Record<string, string | undefined> = { plat: nomPlat, courses: t("Mes courses", "My shopping"), marche: nomPlat && t(`${nomPlat}, au marché`, `${nomPlat}, at the market`), methode: t("Méthode", "Method") };
+  const page = pages[ecran];
   useEffect(() => {
     titrer(
-      t("Saf : cuisiner loin du pays", "Saf: cooking far from home"),
+      page ? `${page} | Saf` : t("Saf : cuisiner loin du pays", "Saf: cooking far from home"),
       t("Saf : cuisiner un plat africain avec les courses d'ici. Quoi demander au marché turc, et par quoi remplacer ce qui manque.", "Saf: cook an African dish with what you can buy in Turkey. What to ask for at the market, and what to use when something is missing."),
     );
   });

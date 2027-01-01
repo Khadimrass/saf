@@ -36,7 +36,7 @@ export function Courses() {
         <h1 className="masque">
           <span>{t("Mes courses", "My shopping")}</span>
         </h1>
-        <Menu titre={t("Quel plat ?", "Which dish?")} recherche={t("Tajine, Nigeria...", "Tagine, Nigeria...")} valeur={id} options={plats.map((p) => ({ valeur: p.id, nom: p.nom, detail: pays.find((x) => x.id === p.pays)?.nom, mots: p.local ?? "", image: `/img/plat-${p.id}.webp` }))} surChoix={panier.plat} className="bouton bouton-contour">
+        <Menu titre={t("Quel plat ?", "Which dish?")} vu={plat?.nom} recherche={t("Tajine, Nigeria...", "Tagine, Nigeria...")} valeur={id} options={plats.map((p) => ({ valeur: p.id, nom: p.nom, detail: pays.find((x) => x.id === p.pays)?.nom, mots: p.local ?? "", image: `/img/plat-${p.id}.webp` }))} surChoix={panier.plat} className="bouton bouton-contour">
           <img src={`/img/plat-${id}.webp`} alt="" width={55} height={41} />
           <span key={id} className="net">
             {plat?.nom ?? t("Ton plat", "Your dish")}
@@ -71,7 +71,7 @@ export function Courses() {
               const tenu = tenus.includes(a.produit.id);
               return (
                 <div key={a.produit.id} className={`article ${tenu ? "est-tenu" : ""}`}>
-                  <button type="button" className="article__nom" onClick={(e) => montrer(a, e.currentTarget.querySelector("img"))} aria-label={t(`Montrer ${a.produit.turc} au vendeur`, `Show ${a.produit.turc} to the seller`)}>
+                  <button type="button" className="article__nom" onClick={(e) => montrer(a, e.currentTarget.querySelector("img"))}>
                     <img src={image(a.produit.id)} alt="" width={76} height={62} loading="lazy" />
                     <span>
                       <strong lang="tr">{a.produit.turc}</strong>
@@ -81,6 +81,7 @@ export function Courses() {
                       </small>
                     </span>
                     <span className="article__quantite">{a.quantite}</span>
+                    <span className="hors-ecran">{t("Montrer au vendeur", "Show the seller")}</span>
                   </button>
                   <label className="case">
                     <input type="checkbox" checked={tenu} onChange={() => panier.prendre(id, [a.produit.id], !tenu)} aria-label={t(`${a.produit.nom} dans le panier`, `${a.produit.nom} in the basket`)} />

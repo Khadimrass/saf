@@ -121,7 +121,7 @@ export function MenuPlats({ actuel, surChoix }: { actuel: string; surChoix: (id:
   return (
     <section aria-label={t("Les plats par pays", "Dishes by country")} className="menu-plats">
       <div className="menu-plats__pays">
-        <Menu titre={t("Quel pays ?", "Which country?")} recherche={t("Ghana, tajine...", "Ghana, tagine...")} valeur={ici} options={options} surChoix={choisir} versLeHaut className="bouton bouton-soleil">
+        <Menu titre={t("Quel pays ?", "Which country?")} vu={`${pays.length} ${t("pays", "countries")}`} recherche={t("Ghana, tajine...", "Ghana, tagine...")} valeur={ici} options={options} surChoix={choisir} versLeHaut className="bouton bouton-soleil">
           <Icone nom="monde" taille={20} />
           {pays.length} {t("pays", "countries")}
         </Menu>

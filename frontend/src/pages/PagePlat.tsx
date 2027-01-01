@@ -242,7 +242,7 @@ function Recherche({ surChoix, plat }: { surChoix: (plat: string, ingredient?: s
   ];
   return (
     <Menu
-      titre={t("Chercher un plat ou un ingrédient", "Find a dish or an ingredient")}
+      titre={t("Chercher un plat ou un ingrédient", "Search for a dish or an ingredient")}
       recherche={t("Tajine, Nigeria, gombo...", "Tagine, Nigeria, okra...")}
       options={options}
       surChoix={(v) => {
